@@ -1,0 +1,139 @@
+*** DRY RUN — builds the site here (production build into dist/) and reads production; nothing is deployed, rolled back or written to any database (only local files: the read-only snapshot, the build) ***
+== G. first gate: Batch 22 is the live version (no tag: https://kissansahyog.com/guide -> 200 and the live JS holds my_mitra_choice_open set_my_mitra_on_offer admin_mitra_statement mitra-statement)
++ curl -sL https://kissansahyog.com/guide -> 200
++ GET https://kissansahyog.com/ -> live main chunk /assets/index-sP14FvUl.js; then the live chunks, looking for: my_mitra_choice_open set_my_mitra_on_offer admin_mitra_statement mitra-statement
+  live chunk /assets/Post-CMf0Id0_.js holds set_my_mitra_on_offer
+  live chunk /assets/mitraApi-BDEfvLU8.js holds my_mitra_choice_open
+  live chunk /assets/mitraApi-BDEfvLU8.js holds admin_mitra_statement
+  live chunk /assets/PeopleTab-D4G3lp55.js holds mitra-statement
+  all four Batch 22 markers are in the live chunks (looked at 8 file(s))
+  = satisfied: Batch 22 is live (https://kissansahyog.com/guide answers 200 and its code holds the Batch 22 markers)
+== 0. preconditions
++ git branch --show-current -> release-31a
++ git status --porcelain --untracked-files=no  (only build output public/search-index.json and review documents docs/review/** may differ; nothing else)
++ git fetch origin
++ git rev-parse HEAD        -> baea1f29077f16963f365f15a1f64e213c39ec31
++ git rev-parse origin/main -> d923c6415dbb816211505bdc7852438a11e8c6bb
+WARNING (pending — a real run would STOP here): HEAD (baea1f29077f16963f365f15a1f64e213c39ec31) is not origin/main (d923c6415dbb816211505bdc7852438a11e8c6bb): what goes live must be exactly what was pushed (SHIP-31A.md step 2 pushes release-31a:main; then git fetch origin)
+== D12. read-only: GET https://kissansahyog.com/api/otp/config answers JSON; record the switches (must be otp_required=true, session_enforced=false)
++ curl -s https://kissansahyog.com/api/otp/config
+  switches before the deploy: otp_required=true session_enforced=false
+  = as expected (OTP ON, session enforcement OFF); the ship never changes them
+== DB. the Batch 22 + Batch 29 (KVK, 0079) + Batch 30 (e-mail admins, 0080) database functions are on production (read-only, cannot write; see the header).
++ POST https://eltmcznjcqiahqhjvpjg.supabase.co/rest/v1/rpc/{my_mitra_choice_open set_my_mitra_on_offer admin_mitra_statement admin_list_mitra_ads admin_kvk_list morning_kvk_answers admin_grant_admin app_register_email}  (anon key not shown; all-zero actor; no session)
+PASS  [db] my_mitra_choice_open exists on production (answered HTTP 200)
+PASS  [db] set_my_mitra_on_offer exists on production (answered HTTP 200)
+PASS  [db] admin_mitra_statement exists on production (answered HTTP 400)
+PASS  [db] admin_list_mitra_ads exists on production (answered HTTP 400)
+PASS  [db] admin_kvk_list exists on production (answered HTTP 400)
+PASS  [db] morning_kvk_answers exists on production (answered HTTP 200)
+PASS  [db] admin_grant_admin exists on production (answered HTTP 400)
+PASS  [db] app_register_email exists on production (answered HTTP 400)
+== PRICE. production price data is readable and current (read-only: one anonymous GET of the price table, newest price_date, limit 1; anon key not shown)
++ GET https://eltmcznjcqiahqhjvpjg.supabase.co/rest/v1/mandi_prices?select=price_date&order=price_date.desc&limit=1
+PASS  [price_data] newest price_date on production is 2026-12-23 (1 day(s) before today in India; limit 3)
++ timeout 120 npx wrangler pages deployment list --project-name kissansahyog-prod   (read-only)
+== 1. record the live production deployment (read-only)
+  Batch 11A close report found (docs/review/batch11a/CLOSE_REPORT.md): 11A production deployment 11f140ef-859d-419a-85ee-7f1309bb0256
+  expected live deployment (Batch 22): 38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68   (from --expect-live / KS_EXPECT_LIVE_ID38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68)
++ GET https://api.cloudflare.com/client/v4/accounts/9ad1ef464c60a7db797b4bb097d545e5/pages/projects/kissansahyog-prod   (Authorization: Bearer <token, not shown>)
+live now: deployment 38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68 (source d923c64), main chunk /assets/index-sP14FvUl.js
+  = live is the expected deployment: --expect-live / KS_EXPECT_LIVE_ID — rollback target 38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68
++ (would write) /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-ship/prod-deployment-before.txt  deployment_id=38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68
+== 2. read-only snapshot of the live deployment: /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-before.json
+  snapshot present, taken of 38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68 (the live deployment) — reused
++ timeout 900 node scripts/verify-batch9-live.mjs --base https://kissansahyog.com --out /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-ship/pre --label prod-pre-ship --checks compare --snapshot /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-before.json
++ timeout 600 node scripts/verify-batch9-live.mjs --base https://kissansahyog.com --out /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-ship/pre --label prod-pre-snapshot --checks snapshot --snapshot /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-ship/prod-before-ship.json
+== 3. build
++ timeout 1500 npm run build:prod   > /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-ship/build-prod-20261224-225733.log
++ node --env-file=.env.production scripts/check-prod-env.mjs --dist   (prod refs only; the two CSP img-src host tokens of _headers allowed)
++ node scripts/check-no-localhost-dist.mjs dist
++ staging ref 'wzxtqbqlahyahsnoqqva' nowhere in dist except as the exact CSP img-src host token in dist/_headers
++ dist/_headers Content-Security-Policy img-src contains https://eltmcznjcqiahqhjvpjg.supabase.co, and its media-src contains data:   (17B CSP, must be unchanged)
+PROD GUARD: OK — dist (453 files) points at production, no staging references, indexable
+check-no-localhost-dist: OK — 286 files checked (html, xml, sw.js, _headers, _redirects), no localhost/127.0.0.1.
+new main chunk (from dist/index.html): /assets/index-DnOs1YUq.js
+chunk(s) holding morning-post-admin / morning-share-video / morning-share-voice (the admin morning page, the 17E card+voice button and the voice backup) in dist: /assets/AdminMorning-Dbt7OssE.js / /assets/AdminMorning-Dbt7OssE.js / /assets/AdminMorning-Dbt7OssE.js
+chunk(s) still holding the OLD combined button morning-share-all in dist (must be none in 17E): none
+chunk(s) holding admin-morning-link (17B admin link) / mausam-rain-banner (17B rain banner) in dist: /assets/Admin-DSJmAn-t.js / /assets/Mausam-uXln_qfT.js
+guide chunks in dist: /assets/GuideHub-BRXz6MKo.js /assets/GuideDemoPage-CC9q1taO.js
+LiveStage chunk in dist (must be none in 10F): none
+chunk(s) calling app_register_phone in dist: /assets/PageShell-DwoNa_ry.js /assets/index-DnOs1YUq.js
+chunk(s) holding the /msp badge class (ks-date-badge; it lives in the app code, not in the static HTML) in dist: /assets/Msp-CExayEcK.js
+strings chunk(s) holding the 23 labels (mandi_view_today) in dist: /assets/LanguageProvider-C63LZiT_.js
+chunk(s) calling delete_my_listing (10G seller delete / disable) in dist: /assets/index-DnOs1YUq.js /assets/listingsApi-BIR3Rg8o.js
+chunk(s) calling app_login_otp (11A OTP sign-in) in dist: /assets/PageShell-DwoNa_ry.js
++ dist markers: nav-guide + data-testid="home-hero" data-testid="home-hero-demo" मुझे कुछ चाहिए मेरे पास कुछ है in dist/index.html, none of data-testid="home-live" data-testid="home-field" data-testid="home-band" data-testid="home-facts"; no LiveStage-*.js; snapshot-placeholder in dist/msp/ (and /msp/chana) and none of कल का भाव पिछला भाव ks-date-badge in dist/index.html, dist/msp/index.html, dist/msp/chana/index.html; no prerendered page with the two label texts; ks-date-badge in a JS chunk; the 23 labels in the strings chunk; guide chunks hold 'ksg-'; a chunk holds 'app_register_phone'
+  dist/index.html has nav-guide
+  dist/index.html has data-testid="home-hero"
+  dist/index.html has data-testid="home-hero-demo"
+  dist/index.html has मुझे कुछ चाहिए
+  dist/index.html has मेरे पास कुछ है
+  dist/index.html has no data-testid="home-live" (removed in 10F)
+  dist/index.html has no data-testid="home-field" (removed in 10F)
+  dist/index.html has no data-testid="home-band" (removed in 10F)
+  dist/index.html has no data-testid="home-facts" (removed in 10F)
+  dist/index.html has the WhatsApp channel link
+  dist/index.html has rel="noopener noreferrer"
+  dist/about/index.html has the WhatsApp channel link
+  dist/about/index.html has rel="noopener noreferrer"
+  dist/msp/index.html has data-testid="snapshot-placeholder"
+  dist/msp/chana/index.html has data-testid="snapshot-placeholder"
+  dist/index.html has data-testid="ticker-placeholder"
+  dist/index.html footer has '· भारत'
+== 3b. the compare gate's page sizes on the new dist, BEFORE deploying (a loading-state capture would fail after the deploy)
++ node scripts/batch10f/predeploy-size-check.mjs /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-ship/prod-before-ship.json dist --max-growth root=1.40,browse=1.40 --min-ratio root=0.70,browse=0.70,msp=0.60
+  on a failure: re-run the prerender (max 2 times): node --env-file=.env.production scripts/prerender.mjs && node --env-file=.env.production scripts/gen-sitemaps.mjs && node --env-file=.env.production scripts/check-prod-env.mjs --dist && node scripts/check-no-localhost-dist.mjs dist
+  (dry run: the same size check on the freshly built dist against the read-only snapshot of the live site, /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-before.json)
++ node scripts/batch10f/predeploy-size-check.mjs /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-before.json dist --max-growth root=1.40,browse=1.40 --min-ratio root=0.70,browse=0.70,msp=0.60
+    PASS  [predeploy_size] /: 104822 B vs live 105337 B = 0.995 (allowed 0.7–1.4; FAQ live no, new no) <- index.html
+    PASS  [predeploy_size] /mausam: 40770 B vs live 41651 B = 0.979 (allowed 0.85–1.15; FAQ live yes, new yes) <- mausam\index.html
+    PASS  [predeploy_size] /msp: 90681 B vs live 90164 B = 1.006 (allowed 0.6–1.15; FAQ live yes, new yes) <- msp\index.html
+    PASS  [predeploy_size] /browse: 104822 B vs live 105337 B = 0.995 (allowed 0.7–1.4; FAQ live no, new no) <- index.html
+    PASS  [predeploy_size] /sawaal: 26935 B vs live 27184 B = 0.991 (allowed 0.85–4; FAQ live no, new no) <- sawaal\index.html
+    PASS  [predeploy_size] /yojana: 41244 B vs live 41493 B = 0.994 (allowed 0.85–4; FAQ live no, new no) <- yojana\index.html
+    PASS  [predeploy_size] /cold-storage: 487183 B vs live 487432 B = 0.999 (allowed 0.85–1.15; FAQ live yes, new yes) <- cold-storage\index.html
+    PASS  [predeploy_size] /about: 40612 B vs live 41002 B = 0.990 (allowed 0.85–1.15; FAQ live no, new no) <- about\index.html
+    PASS  [predeploy_size] /privacy: 35605 B vs live 36612 B = 0.972 (allowed 0.85–1.15; FAQ live no, new no) <- privacy\index.html
+    PASS  [predeploy_size] /terms: 47493 B vs live 48508 B = 0.979 (allowed 0.85–1.15; FAQ live no, new no) <- terms\index.html
+== 4. deploy
++ timeout 900 npx wrangler pages deploy dist --project-name kissansahyog-prod --branch main --commit-dirty=true   > /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-ship/deploy-20261224-225733.log
+== 5. wait until https://kissansahyog.com/ serves the new main chunk (max 5 min)
+== 6. prod gates (read-only; the verifier refuses any POST/sign-up on production). The 'data' gate (the green strip must show a rupee price within 30 s of loading) is the REAL test of the new price code: the static HTML no longer holds any price, so a broken price read can no longer hide behind baked-in prices.
++ timeout 1500 node scripts/verify-batch9-live.mjs --base https://kissansahyog.com --out /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-ship/after --label prod-after --checks pages,compare,cors,functions,static,sw,data --snapshot /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-ship/prod-before-ship.json --max-growth root=1.40,browse=1.40 --min-ratio root=0.70,browse=0.70,msp=0.60
++ GET https://kissansahyog.com{/,/signup,/browse,/guide,/msp,/post,/guide/post,/mausam} -> 200 + new main chunk   (read-only, redirects followed)
++ (23) GET /, /msp, /msp/chana -> none of कल का भाव पिछला भाव ks-date-badge; / has ticker-placeholder, /msp and /msp/chana have snapshot-placeholder; the strings chunk holds the new labels; the main chunk is not the previous one; /api/otp/config is the same as before
++ GET / -> 'nav-guide' + the 10F hero markers, none of the removed 10D ones; GET /msp -> 'ks-date-badge'; GET badge chunk; GET guide chunks -> 200 + 'ksg-'; GET sign-up chunk -> 200 + 'app_register_phone'   (read-only)
++ curl -sI https://kissansahyog.com/ -> Content-Security-Policy img-src contains https://eltmcznjcqiahqhjvpjg.supabase.co; its media-src contains data:   (17B CSP, unchanged)
++ GET the chunk(s) holding admin-morning-link (admin link) and mausam-rain-banner (rain banner) -> 200 + marker   (17B regression, read-only)
++ GET chunk(s) calling 'app_login_otp' -> 200 + marker; node scripts/batch11a/prod-probes.mjs live https://kissansahyog.com   (GET /api/otp/config -> JSON; POST /api/otp/send {phone:'123'} -> 400 invalid_phone; no SMS); then /api/otp/config must equal the pre-deploy switches (otp_required=true session_enforced=false); GET / and /about -> the channel link with rel=noopener noreferrer
++ GET the AdminMorning chunk(s) -> 200 + morning-post-admin + morning-share-video + morning-share-voice and NOT morning-share-all; GET /sitemap.xml and /sitemap-pages.xml -> no /admin/morning; GET /admin/morning -> no admin content in the HTML; (19) GET each of the eight /pashupalan pages -> 200 + FAQPage + Hindi text, and /sitemap-pages.xml lists them; (17F) GET /install -> 200 + FAQPage; GET /images/install-qr.svg -> 200 svg; /sitemap-pages.xml lists /install; the strip chunk has flex-nowrap; the 17E admin button string is still in the chunk   (read-only)
+== 7. on any failure (a failed gate after the deploy rolls back by itself): bash scripts/rollback-prod-31.sh 38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68
++ (read-only check that the rollback path works)
+    [rollback dry-run] *** DRY RUN — nothing will be changed ***
+    [rollback dry-run] + timeout 120 npx wrangler pages deployment list --project-name kissansahyog-prod   (read-only; also refreshes wrangler's login token)
+    [rollback dry-run] + GET https://api.cloudflare.com/client/v4/accounts/9ad1ef464c60a7db797b4bb097d545e5/pages/projects/kissansahyog-prod/deployments/38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68   (read-only)
+    [rollback dry-run] target deployment: env=production status=success source=d923c64 created=2026-11-28T04:41:36.753519Z
+    [rollback dry-run] + GET https://api.cloudflare.com/client/v4/accounts/9ad1ef464c60a7db797b4bb097d545e5/pages/projects/kissansahyog-prod   (read-only: which deployment is live now)
+    [rollback dry-run] live production deployment now: 38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68
+    [rollback dry-run] (note: 38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68 is live right now, so a real run at this moment would stop with 'nothing to do'; the commands it runs after a ship are printed below)
+    [rollback dry-run] + GET https://kissansahyog.com/api/otp/config   (read-only; the switches stay as they are)
+    [rollback dry-run]   switches now: {"otp_required":true,"session_enforced":false}
+    [rollback dry-run] + POST https://api.cloudflare.com/client/v4/accounts/9ad1ef464c60a7db797b4bb097d545e5/pages/projects/kissansahyog-prod/deployments/38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68/rollback   (Authorization: Bearer <token, not shown>)
+    [rollback dry-run] + (then) poll GET https://api.cloudflare.com/client/v4/accounts/9ad1ef464c60a7db797b4bb097d545e5/pages/projects/kissansahyog-prod until canonical_deployment.id == 38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68 (max 3 min)
+    [rollback dry-run] + (then) node scripts/verify-batch9-live.mjs --base https://kissansahyog.com --out /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-ship/after-rollback --label prod-after-rollback --checks pages,compare --snapshot /c/Users/usdvi/projects/ks-b31/docs/review/batch31/evidence/prod-before.json
+    [rollback dry-run]   (no database step in this batch; no switch was changed)
+    [rollback dry-run] 
+    [rollback dry-run] ==================================================================
+    [rollback dry-run] DRY RUN OK — preconditions valid; rollback target 38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68 (source d923c64); nothing was changed
+    [rollback dry-run] ==================================================================
+
+##################################################################
+A real run would ship baea1f2 to https://kissansahyog.com,
+replacing deployment 38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68 (source d923c64; --expect-live / KS_EXPECT_LIVE_ID).
+Undo after a ship:  bash scripts/rollback-prod-31.sh 38f721fe-b5f4-4d0e-b92f-1eb2ed02fa68
+Nothing was changed.
+Pending before the real run (a real run stops until these are done):
+  - HEAD (baea1f29077f16963f365f15a1f64e213c39ec31) is not origin/main (d923c6415dbb816211505bdc7852438a11e8c6bb): what goes live must be exactly what was pushed (SHIP-31A.md step 2 pushes release-31a:main; then git fetch origin)
+##################################################################
+DRY RUN OK (1 pending)
