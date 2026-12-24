@@ -1,0 +1,363 @@
+[
+ {
+  "id": "gyaan-01",
+  "text_hi": "गेहूँ में जड़ का ताज बनने (CRI) और बाली आने के समय पानी की कमी सबसे ज़्यादा नुकसान करती है। इन दो सिंचाइयों को न टालें।",
+  "fact_en": "Crown root initiation and heading are the most moisture-sensitive wheat stages.",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "source_name": "Vikaspedia - Wheat (source: Directorate of Wheat Research)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/cereals-and-millets/wheat?lgn=en",
+  "evidence_quote": "Crown root initiation and heading stages are the most critical to moisture stress.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-02",
+  "text_hi": "चने में हल्की सिंचाई शाखा फूटते और घेंटी बनते समय करें। ज़्यादा पानी से पौधा बढ़ता है पर दाना कम होता है।",
+  "fact_en": "Chickpea irrigation at branching and pod formation; excess irrigation hurts.",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "source_name": "Vikaspedia - Chickpea (source: Directorate of Pulses Development)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/pulses/chick-pea?lgn=en",
+  "evidence_quote": "One irrigation at branching and one at pod formation stage. Excess of irrigation enhances vegetative growth and depresses yield.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-03",
+  "text_hi": "मसूर में घेंटी बनते समय नमी सबसे ज़रूरी है। ज़्यादा सिंचाई नुकसान करती है।",
+  "fact_en": "In lentil pod formation is the most critical moisture stage; excess irrigation is harmful.",
+  "months": [
+   1,
+   2
+  ],
+  "source_name": "Vikaspedia - Lentil (source: Directorate of Pulses Development)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/pulses/lentil-rabi?lgn=en",
+  "evidence_quote": "Most critical stage for moisture stress is pod formation followed by flower initiation.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Excess-irrigation line: 'More irrigation may affect the crop performance adversely.'"
+ },
+ {
+  "id": "gyaan-04",
+  "text_hi": "सरसों में फूल आने से पहले और फली भरते समय सिंचाई फ़ायदेमंद है।",
+  "fact_en": "Two irrigations at pre-bloom and pod filling are beneficial in mustard.",
+  "months": [
+   11,
+   12,
+   1
+  ],
+  "source_name": "Vikaspedia - Mustard and Rapeseed (source: KVK Peren)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/oilseeds/mustard-and-rapeseed?lgn=en",
+  "evidence_quote": "Two irrigations at pre-bloom and pod filling stages are beneficial.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-05",
+  "text_hi": "निराई-गुड़ाई या मिट्टी पर पलवार (मल्च) से नमी कम उड़ती है।",
+  "fact_en": "Inter-cultivation or mulching reduces soil moisture evaporation.",
+  "source_name": "Vikaspedia - Mustard and Rapeseed (source: KVK Peren)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/oilseeds/mustard-and-rapeseed?lgn=en",
+  "evidence_quote": "Inter-cultivation or mulching on the soil surface reduces moisture evaporation.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-06",
+  "text_hi": "सरसों की नई पत्तियाँ किनारे से पीली होकर कटोरी जैसी मुड़ें तो गंधक की कमी हो सकती है। KVK से पूछें।",
+  "fact_en": "Sulphur deficiency in mustard shows on young leaves as marginal chlorosis and cupping.",
+  "months": [
+   11,
+   12,
+   1
+  ],
+  "source_name": "NIPHM / DPPQS - AESA based IPM for Mustard/Rapeseed",
+  "source_url": "https://niphm.gov.in/IPMPackages/Mustard.pdf",
+  "evidence_quote": "Inward curling of young leaf lamina giving these leaves a cupped appearance",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Shown under 'Sulphur:' heading of the mustard package."
+ },
+ {
+  "id": "gyaan-07",
+  "text_hi": "दलहन फसल हवा की नाइट्रोजन मिट्टी में जमा करती है। इससे ज़मीन उपजाऊ बनी रहती है।",
+  "fact_en": "Chickpea maintains soil fertility through biological nitrogen fixation.",
+  "source_name": "NIPHM / DPPQS - IPM Package for Chickpea",
+  "source_url": "https://niphm.gov.in/IPMPackages/Chickpea.pdf",
+  "evidence_quote": "it also maintains soil fertility through biological nitrogen fixation.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-08",
+  "text_hi": "सोयाबीन भी नाइट्रोजन जोड़ती है, इसलिए अगली फसल में खाद की ज़रूरत घटती है।",
+  "fact_en": "Soybean fixes atmospheric nitrogen and reduces nitrogen fertiliser need in the next crop.",
+  "months": [
+   6,
+   7,
+   10,
+   11
+  ],
+  "source_name": "Vikaspedia - Soybean guide (source: ICAR-Indian Institute of Soybean Research)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/oilseeds/a-comprehensive-guide-to-soybean-cultivation?lgn=en",
+  "evidence_quote": "Soybean being a leguminous crop fixes atmospheric nitrogen, reduces consumption of synthetic nitrogenous fertilizer in the subsequent crop",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-09",
+  "text_hi": "चने में बिना दलहन वाली फसल से फेरबदल करें। इससे उकठा और जड़ सड़न कम होती है।",
+  "fact_en": "Rotating chickpea with non-leguminous crops reduces wilt and root rot.",
+  "months": [
+   6,
+   10
+  ],
+  "source_name": "NIPHM / DPPQS - IPM Package for Chickpea",
+  "source_url": "https://niphm.gov.in/IPMPackages/Chickpea.pdf",
+  "evidence_quote": "Crop rotation with non-leguminous crop to reduce soil-borne diseases such as wilt and root rot.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-10",
+  "text_hi": "जिस खेत में पिछले दो साल सरसों रही हो, वहाँ फिर सरसों न बोएँ।",
+  "fact_en": "Do not sow mustard in fields sown with it in the previous two years.",
+  "months": [
+   9,
+   10
+  ],
+  "source_name": "Vikaspedia - Mustard and Rapeseed (source: KVK Peren)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/oilseeds/mustard-and-rapeseed?lgn=en",
+  "evidence_quote": "should never be grown in fields which were sown with the same crops in previous two years",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-11",
+  "text_hi": "फसल चक्र और मिश्रित खेती से गेहूँ में रोग का ख़तरा घटाने में मदद मिलती है।",
+  "fact_en": "Mixed cropping and crop rotation are cultural controls against wheat rusts.",
+  "months": [
+   6,
+   10
+  ],
+  "source_name": "Vikaspedia - Wheat crop stage-wise IPM (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-cerels/ipm-strategies-for-wheat/wheat-crop-stage-wise-ipm?lgn=en",
+  "evidence_quote": "Mixed cropping and crop rotation",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Listed under rust cultural control."
+ },
+ {
+  "id": "gyaan-12",
+  "text_hi": "बिना जुताई बोए गेहूँ में दीमक का नुकसान कम देखा गया है।",
+  "fact_en": "Zero tillage shows less termite damage in wheat.",
+  "months": [
+   10,
+   11
+  ],
+  "source_name": "Vikaspedia - Wheat (source: Directorate of Wheat Research)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/cereals-and-millets/wheat?lgn=en",
+  "evidence_quote": "zero tillage shows less termite damage.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-13",
+  "text_hi": "दालें भंडारण से पहले धूप में सुखाकर नमी 11-12% से कम कर लें।",
+  "fact_en": "Commodities should be dried below 11-12% moisture before storage.",
+  "months": [
+   3,
+   4,
+   10
+  ],
+  "source_name": "Vikaspedia - Stored grain pests of pulses",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/post-harvest-technologies/technologies-for-agri-horti-crops/post-harvest-management-of-pulses/stored-grain-pests-and-their-control?lgn=en",
+  "evidence_quote": "below 11-12%, prior to storage.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-14",
+  "text_hi": "चना-मसूर के साफ़ दाने 3-4 दिन धूप में सुखाकर 9-10% नमी पर रखें।",
+  "fact_en": "Sun dry cleaned chickpea/lentil seed for 3-4 days to 9-10% moisture.",
+  "months": [
+   3,
+   4
+  ],
+  "source_name": "Vikaspedia - Lentil (source: Directorate of Pulses Development)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/pulses/lentil-rabi?lgn=en",
+  "evidence_quote": "The clean seed should be sun dried for 3-4 days to bring their moisture content at 9-10%.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-15",
+  "text_hi": "सरसों का दाना नमी 8% आने तक 4-5 दिन धूप में सुखाकर रखें।",
+  "fact_en": "Dry mustard seed to 8% moisture.",
+  "months": [
+   3,
+   4
+  ],
+  "source_name": "Vikaspedia - Mustard and Rapeseed (source: KVK Peren)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/oilseeds/mustard-and-rapeseed?lgn=en",
+  "evidence_quote": "Cleaned seed must be dried in the sun for four to five days or till the moisture content comes down to 8 percent.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-16",
+  "text_hi": "सोयाबीन भंडारण से पहले 10% नमी तक सुखाएँ, वरना फफूंद लग सकती है।",
+  "fact_en": "Dry soybean to 10% moisture to avoid fungal infection in storage.",
+  "months": [
+   10,
+   11
+  ],
+  "source_name": "Vikaspedia - Soybean guide (source: ICAR-Indian Institute of Soybean Research)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/oilseeds/a-comprehensive-guide-to-soybean-cultivation?lgn=en",
+  "evidence_quote": "bring down the moisture up to 10% which is essential to avoid fungal infection during storage.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-17",
+  "text_hi": "दाल की फसल ज़्यादा देर खेत में छोड़ने से दाने झड़ते हैं और चूहे-पक्षी नुकसान करते हैं।",
+  "fact_en": "Delaying pulse harvest raises shattering, bird and rodent losses.",
+  "months": [
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Pulse harvesting (source: Indian Institute of Pulses Research)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/post-harvest-technologies/technologies-for-agri-horti-crops/post-harvest-management-of-pulses/harvesting?lgn=en",
+  "evidence_quote": "the longer the grain remains in the field (for further drying of the product), the greater are the risks of losses due to shattering of grains, or from attacks by birds, rodents and other pests.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-18",
+  "text_hi": "सरसों की फली पीली-भूरी होते ही, चटकने से पहले काट लें।",
+  "fact_en": "Harvest mustard just before pods open to avoid shattering losses.",
+  "months": [
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Mustard and Rapeseed (source: KVK Peren)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/oilseeds/mustard-and-rapeseed?lgn=en",
+  "evidence_quote": "it should be harvested just before the pods open in order to avoid losses.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-19",
+  "text_hi": "चना पाले से फूल के समय नुकसान उठाता है, फूल से दाना नहीं बनता।",
+  "fact_en": "Frost at flowering stops chickpea flowers from setting seed.",
+  "months": [
+   12,
+   1
+  ],
+  "source_name": "Vikaspedia - Chickpea (source: Directorate of Pulses Development)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/pulses/chick-pea?lgn=en",
+  "evidence_quote": "Frost at the time of flowering results in the failure of the flowers to develop seeds.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-20",
+  "text_hi": "कटाई के बाद फसल के अवशेष मिट्टी में मिला दें। इससे खेत को जैविक पदार्थ मिलता है।",
+  "fact_en": "Incorporate crop residues into soil immediately after harvest.",
+  "months": [
+   3,
+   4,
+   10
+  ],
+  "source_name": "Vikaspedia - Pea crop stage-wise IPM (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-pulses/ipm-strategies-for-pea/pea-crop-stage-wise-ipm?lgn=en",
+  "evidence_quote": "Incorporate crop residues in soil immediately after harvest.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-21",
+  "text_hi": "सर्दी की रात में पशुओं को ढके बाड़े में बाँधें और बिछावन सूखा रखें।",
+  "fact_en": "Keep animals in a covered shed at night and bedding dry.",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "source_name": "Vikaspedia - Cattle management calendar (source: Dept. of Animal Husbandry, GoI)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/livestock/cattle-buffalo/calendar-of-activities-for-cattle-management?lgn=en",
+  "evidence_quote": "The bedding/hay in the animal sheds must be kept dry and changed/aired every day.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Night shelter: 'keep the animals in a covered shed/area during the night' on same page."
+ },
+ {
+  "id": "gyaan-22",
+  "text_hi": "कड़ी ठंड में पशुओं को गुनगुना पानी पिलाएँ।",
+  "fact_en": "Provide warm water to animals in very cold periods.",
+  "months": [
+   12,
+   1
+  ],
+  "source_name": "Vikaspedia - ICAR Rabi Agro-Advisory for Chhattisgarh (2021-22)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/tips-for-farmers/icar-agri-advisory-for-rabi-2021-22/icar-rabi-season-agro-advisory-for-chattisgarh?lgn=en",
+  "evidence_quote": "in very cold periods warm water must be provided.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-23",
+  "text_hi": "दूध निकालते समय थन पूरा खाली करें, इससे थनैला से बचाव होता है।",
+  "fact_en": "Complete milking helps prevent mastitis.",
+  "source_name": "Vikaspedia - Cattle management calendar (source: Dept. of Animal Husbandry, GoI)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/livestock/cattle-buffalo/calendar-of-activities-for-cattle-management?lgn=en",
+  "evidence_quote": "To prevent Mastitis in dairy cattle, they should be milked completely.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "gyaan-24",
+  "text_hi": "पशु के चारे में रोज़ खनिज मिश्रण मिलाएँ। मात्रा पशु चिकित्सक से पूछें।",
+  "fact_en": "Mineral mixture should be mixed with feed.",
+  "months": [
+   12,
+   1,
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Cattle management calendar (source: Dept. of Animal Husbandry, GoI)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/livestock/cattle-buffalo/calendar-of-activities-for-cattle-management?lgn=en",
+  "evidence_quote": "Essential salts / mineral mixture in appropriate quantities must be mixed with feed and given to the animals.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ }
+]

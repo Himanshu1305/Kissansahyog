@@ -1,0 +1,777 @@
+[
+ {
+  "id": "kh01",
+  "kahawat_hi": "उत्तम खेती जो हर गहा, मध्यम खेती जो सँग रहा।",
+  "meaning_hi": "जो खुद खेत में जुटे उसकी खेती सबसे अच्छी, जो साथ रहकर कराए उसकी बीच की।",
+  "farm_lesson_hi": "खेत पर खुद मौजूद रहकर काम देखें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "मधुर गुँजन ब्लॉग - कृषक कवि घाघ",
+    "url": "https://madhurgunjan.blogspot.com/2016/10/blog-post_15.html",
+    "quote": "उत्तम खेती जो हर गहा, मध्यम / खेती जो सँग रहा। 3।"
+   },
+   {
+    "name": "Hindwi - घाघ कहावतें",
+    "url": "https://www.hindwi.org/poets/ghagh/kahavaten",
+    "quote": "उत्तम खेती जो हर गहा, / मध्यम खेती जो संग रहा।"
+   }
+  ],
+  "source_name": "मधुर गुँजन ब्लॉग - कृषक कवि घाघ + Hindwi - घाघ कहावतें",
+  "source_url": "https://madhurgunjan.blogspot.com/2016/10/blog-post_15.html",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "आगे की पंक्तियाँ स्रोतों में अलग रूप में हैं।"
+ },
+ {
+  "id": "kh02",
+  "kahawat_hi": "खेती पाती बीनती, औ घोड़े की तंग। अपने हाथ सँवारिये, लाख लोग हों संग॥",
+  "meaning_hi": "खेती जैसे ज़रूरी काम अपने हाथ से करने चाहिए।",
+  "farm_lesson_hi": "खेत के ज़रूरी काम खुद देखें, केवल दूसरों के भरोसे न छोड़ें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "Hindwi - घाघ कहावतें",
+    "url": "https://www.hindwi.org/poets/ghagh/kahavaten",
+    "quote": "खेती पाती बीनती, / औ घोड़े की तंग। / अपने हाथ सँवारिये, / लाख लोग हों संग॥"
+   },
+   {
+    "name": "भारतीय धरोहर - कृषि, मौसमविज्ञान और कवि घाघ",
+    "url": "https://www.bhartiyadharohar.com/krashi-mausam-vigyan/",
+    "quote": "खेती पाती बिनती औ घोड़े की तंग, अपने हाथ सवाँरिये लाख लोग हों संग।"
+   }
+  ],
+  "source_name": "Hindwi - घाघ कहावतें + भारतीय धरोहर - कृषि, मौसमविज्ञान और कवि घाघ",
+  "source_url": "https://www.hindwi.org/poets/ghagh/kahavaten",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "दूसरे स्रोत में \"बिनती\" और \"सवाँरिये\" लिखा है।"
+ },
+ {
+  "id": "kh03",
+  "kahawat_hi": "खाद पड़े तो खेत, नहीं तो कूड़ा रेत।",
+  "meaning_hi": "खाद के बिना खेत कमज़ोर रह जाता है।",
+  "farm_lesson_hi": "खेत की मिट्टी को जैविक खाद से पोषण देते रहें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "हिन्दी विकिपीडिया - घाघ",
+    "url": "https://hi.wikipedia.org/wiki/घाघ",
+    "quote": "खाद पड़े तो खेत, नहीं तो कूड़ा रेत। 5।"
+   },
+   {
+    "name": "अमर उजाला - महाकवि घाघ की कहावतें",
+    "url": "https://www.amarujala.com/photo-gallery/lucknow/proverbs-of-great-poet-ghagh-are-guide-for-farmers",
+    "quote": "खाद पड़े तो खेत, नहीं तो कूड़ा रेत।"
+   }
+  ],
+  "source_name": "हिन्दी विकिपीडिया - घाघ + अमर उजाला - महाकवि घाघ की कहावतें",
+  "source_url": "https://hi.wikipedia.org/wiki/घाघ",
+  "last_checked": "2026-12-24",
+  "reviewed": false,
+  "note": "the two sources are not independent of each other"
+ },
+ {
+  "id": "kh04",
+  "kahawat_hi": "गोबर राखी पाती सड़ै, फिर खेती में दाना पड़ै।",
+  "meaning_hi": "गोबर, राख और पत्ते अच्छी तरह सड़ें तो खेत को लाभ होता है।",
+  "farm_lesson_hi": "गोबर और पत्तियों को अच्छी तरह सड़ाकर ही खेत में डालें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "हिन्दी विकिपीडिया - घाघ",
+    "url": "https://hi.wikipedia.org/wiki/घाघ",
+    "quote": "गोबर राखी पाती सड़ै, फिर खेती में दाना पड़ै। 6।"
+   },
+   {
+    "name": "अमर उजाला - महाकवि घाघ की कहावतें",
+    "url": "https://www.amarujala.com/photo-gallery/lucknow/proverbs-of-great-poet-ghagh-are-guide-for-farmers",
+    "quote": "गोबर राखी पाती सड़ै, फिर खेती में दाना पड़ै।"
+   }
+  ],
+  "source_name": "हिन्दी विकिपीडिया - घाघ + अमर उजाला - महाकवि घाघ की कहावतें",
+  "source_url": "https://hi.wikipedia.org/wiki/घाघ",
+  "last_checked": "2026-12-24",
+  "reviewed": false,
+  "note": "the two sources are not independent of each other"
+ },
+ {
+  "id": "kh05",
+  "kahawat_hi": "छोड़ै खाद जोत गहराई, फिर खेती का मजा दिखाई।",
+  "meaning_hi": "खाद के साथ गहरी जुताई से खेती निखरती है।",
+  "farm_lesson_hi": "खेत की तैयारी में खाद और जुताई दोनों पर ध्यान दें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "अमर उजाला - महाकवि घाघ की कहावतें",
+    "url": "https://www.amarujala.com/photo-gallery/lucknow/proverbs-of-great-poet-ghagh-are-guide-for-farmers",
+    "quote": "छोड़ै खाद जोत गहराई, फिर खेती का मजा दिखाई।"
+   },
+   {
+    "name": "हिन्दी विकिपीडिया - घाघ",
+    "url": "https://hi.wikipedia.org/wiki/घाघ",
+    "quote": "छोड़ै खाद जोत गहराई, फिर खेती का मजा दिखाई। 10।"
+   }
+  ],
+  "source_name": "अमर उजाला - महाकवि घाघ की कहावतें + हिन्दी विकिपीडिया - घाघ",
+  "source_url": "https://www.amarujala.com/photo-gallery/lucknow/proverbs-of-great-poet-ghagh-are-guide-for-farmers",
+  "last_checked": "2026-12-24",
+  "reviewed": false,
+  "note": "the two sources are not independent of each other"
+ },
+ {
+  "id": "kh06",
+  "kahawat_hi": "गहिर न जोतै बोवै धान। सो घर कोठिला भरै किसान।।",
+  "meaning_hi": "धान के खेत को बहुत गहरा न जोतकर बोने से कोठिला भरता है, ऐसा माना गया है।",
+  "farm_lesson_hi": "धान के लिए जुताई की गहराई फसल की ज़रूरत के हिसाब से रखें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "हिन्दी विकिसूक्ति - घाघ की कहावतें",
+    "url": "https://hi.wikiquote.org/wiki/घाघ_की_कहावतें",
+    "quote": "गहिर न जोतै बोवै धान। / सो घर कोठिला भरै किसान।।"
+   },
+   {
+    "name": "भारतीय धरोहर - कृषि, मौसमविज्ञान और कवि घाघ",
+    "url": "https://www.bhartiyadharohar.com/krashi-mausam-vigyan/",
+    "quote": "गहिर न जोते बोवे धान, सो घर कोठिला भरै किसान।"
+   }
+  ],
+  "source_name": "हिन्दी विकिसूक्ति - घाघ की कहावतें + भारतीय धरोहर - कृषि, मौसमविज्ञान और कवि घाघ",
+  "source_url": "https://hi.wikiquote.org/wiki/घाघ_की_कहावतें",
+  "last_checked": "2026-12-24",
+  "reviewed": false,
+  "note": "left out: speaks of filled grain stores (reads as a promise of harvest)"
+ },
+ {
+  "id": "kh07",
+  "kahawat_hi": "गेहूं बाहें। धान बिदाहें।।",
+  "meaning_hi": "गेहूं को अच्छी जुताई और धान को बिदाहने से लाभ होता है।",
+  "farm_lesson_hi": "हर फसल की अपनी देखभाल होती है, गेहूं का खेत अच्छे से तैयार करें और धान की निगरानी रखें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "हिन्दी विकिसूक्ति - घाघ की कहावतें",
+    "url": "https://hi.wikiquote.org/wiki/घाघ_की_कहावतें",
+    "quote": "गेहूं बाहें। / धान बिदाहें।।"
+   },
+   {
+    "name": "भागवत दर्शन - घाघ की कहावत (खेती)",
+    "url": "https://www.bhagwatdarshan.com/2026/01/ghagh-ki-kahawat-general-farming-vol-2.html",
+    "quote": "धान बिदाहें । गेहूँ बाहें ॥ ३७६ ॥"
+   }
+  ],
+  "source_name": "हिन्दी विकिसूक्ति - घाघ की कहावतें + भागवत दर्शन - घाघ की कहावत (खेती)",
+  "source_url": "https://hi.wikiquote.org/wiki/घाघ_की_कहावतें",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "दूसरे स्रोत में क्रम उलटा है: \"धान बिदाहें । गेहूँ बाहें\"।"
+ },
+ {
+  "id": "kh08",
+  "kahawat_hi": "रोहिनी बरसै मृग तपै, कुछ कुछ अद्रा जाय। कहै घाघ सुने घाघिनी, स्वान भात नहीं खाय।।",
+  "meaning_hi": "रोहिणी में बारिश, मृगशिरा में तपन और आर्द्रा में थोड़ी बारिश हो तो धान बहुत होता है, ऐसी मान्यता है।",
+  "farm_lesson_hi": "नक्षत्रों की लोक-मान्यता के साथ मौसम विभाग का पूर्वानुमान भी देखें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": true,
+  "sources": [
+   {
+    "name": "हिन्दी विकिसूक्ति - घाघ की कहावतें",
+    "url": "https://hi.wikiquote.org/wiki/घाघ_की_कहावतें",
+    "quote": "रोहिनी बरसै मृग तपै, कुछ कुछ अद्रा जाय। / कहै घाघ सुने घाघिनी, स्वान भात नहीं खाय।।"
+   },
+   {
+    "name": "वेबदुनिया - घाघ-भड्डरी",
+    "url": "https://hindi.webdunia.com/astrology-articles/ghagh-bhaddari-and-rain-predictions-115071700054_1.html",
+    "quote": "रोहनी बरसे मृग तपे, कुछ दिन आर्द्रा जाय। / कहे घाघ सुनु घाघिनी, स्वान भात नहिं खाय।।"
+   }
+  ],
+  "source_name": "हिन्दी विकिसूक्ति - घाघ की कहावतें + वेबदुनिया - घाघ-भड्डरी",
+  "source_url": "https://hi.wikiquote.org/wiki/घाघ_की_कहावतें",
+  "last_checked": "2026-12-24",
+  "reviewed": false,
+  "note": "left out: implies a bumper season (reads as a promise of harvest)"
+ },
+ {
+  "id": "kh09",
+  "kahawat_hi": "शुक्रवार की बादरी, रही सनीचर छाय। तो यों भाखै भड्डरी, बिन बरसे ना जाए।।",
+  "meaning_hi": "शुक्रवार के बादल शनिवार तक टिके रहें तो बरसते हैं, ऐसी मान्यता है।",
+  "farm_lesson_hi": "बादल टिके हों तो खेत के काम की योजना मौसम पूर्वानुमान देखकर बनाएँ।",
+  "attribution": "भड्डरी",
+  "is_weather_prediction": true,
+  "sources": [
+   {
+    "name": "हिन्दी विकिसूक्ति - घाघ की कहावतें",
+    "url": "https://hi.wikiquote.org/wiki/घाघ_की_कहावतें",
+    "quote": "शुक्रवार की बादरी, रही सनीचर छाय। / तो यों भाखै भड्डरी, बिन बरसे ना जाए।।"
+   },
+   {
+    "name": "आजतक - कवि घाघ",
+    "url": "https://www.aajtak.in/art-and-culture/folk-art/story/kavi-ghagh-and-the-ancient-art-of-predicting-rain-the-poet-who-predicted-rain-ntcpvp-dskc-2296858-2025-07-26",
+    "quote": "शुक्रवार की बादरी, रही सनीचर छाय, / तो यों भाखै भड्डरी, बिन बरसे ना जाए॥"
+   }
+  ],
+  "source_name": "हिन्दी विकिसूक्ति - घाघ की कहावतें + आजतक - कवि घाघ",
+  "source_url": "https://hi.wikiquote.org/wiki/घाघ_की_कहावतें",
+  "last_checked": "2026-12-24",
+  "reviewed": false,
+  "note": "the two sources are not independent of each other"
+ },
+ {
+  "id": "kh10",
+  "kahawat_hi": "जब बरखा चित्रा में होय। सगरी खेती जावै खोय।।",
+  "meaning_hi": "चित्रा नक्षत्र की बारिश फसल को नुकसान करती है, ऐसी मान्यता है।",
+  "farm_lesson_hi": "पकी फसल के समय बारिश के आसार पर नज़र रखें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": true,
+  "sources": [
+   {
+    "name": "हिन्दी विकिसूक्ति - घाघ की कहावतें",
+    "url": "https://hi.wikiquote.org/wiki/घाघ_की_कहावतें",
+    "quote": "जब बरखा चित्रा में होय। / सगरी खेती जावै खोय।।"
+   },
+   {
+    "name": "वेबदुनिया - घाघ-भड्डरी",
+    "url": "https://hindi.webdunia.com/astrology-articles/ghagh-bhaddari-and-rain-predictions-115071700054_1.html",
+    "quote": "जब बरखा चित्रा में होय। सगरी खेती जावै खोय।।"
+   }
+  ],
+  "source_name": "हिन्दी विकिसूक्ति - घाघ की कहावतें + वेबदुनिया - घाघ-भड्डरी",
+  "source_url": "https://hi.wikiquote.org/wiki/घाघ_की_कहावतें",
+  "last_checked": "2026-12-24",
+  "reviewed": false,
+  "note": "left out: predicts loss of the whole crop"
+ },
+ {
+  "id": "kh11",
+  "kahawat_hi": "उलटे गिरगिट ऊंचे चढ़ै। बरखा होई भूइं जल बुड़ै।।",
+  "meaning_hi": "गिरगिट उलटा होकर ऊँचे चढ़े तो भारी बारिश मानी जाती है।",
+  "farm_lesson_hi": "जीव-जंतुओं के संकेत रोचक हैं, पर निकासी की तैयारी पूर्वानुमान देखकर करें।",
+  "attribution": "घाघ/भड्डरी",
+  "is_weather_prediction": true,
+  "sources": [
+   {
+    "name": "वेबदुनिया - घाघ-भड्डरी",
+    "url": "https://hindi.webdunia.com/astrology-articles/ghagh-bhaddari-and-rain-predictions-115071700054_1.html",
+    "quote": "उलटे गिरगिट ऊंचे चढ़ै। बरखा होई भूइं जल बुड़ै।।"
+   },
+   {
+    "name": "आजतक - कवि घाघ",
+    "url": "https://www.aajtak.in/art-and-culture/folk-art/story/kavi-ghagh-and-the-ancient-art-of-predicting-rain-the-poet-who-predicted-rain-ntcpvp-dskc-2296858-2025-07-26",
+    "quote": "उलटे गिरगिट ऊंचे चढै. / बरखा होइ भूइं जल बुडै.."
+   }
+  ],
+  "source_name": "वेबदुनिया - घाघ-भड्डरी + आजतक - कवि घाघ",
+  "source_url": "https://hindi.webdunia.com/astrology-articles/ghagh-bhaddari-and-rain-predictions-115071700054_1.html",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "मौसम का पुराना लोक-अनुमान है, वैज्ञानिक पूर्वानुमान नहीं।"
+ },
+ {
+  "id": "kh12",
+  "kahawat_hi": "दिन में गरमी रात में ओस, कहे घाघ बरखा सौ कोस।",
+  "meaning_hi": "दिन गरम हो और रात में ओस पड़े तो बारिश दूर मानी जाती है।",
+  "farm_lesson_hi": "बारिश के आसार न दिखें तो खेत की नमी पर ध्यान रखें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": true,
+  "sources": [
+   {
+    "name": "अवधी विकिपीडिया - महाकवि घाघ",
+    "url": "https://awa.wikipedia.org/wiki/महाकवि_घाघ",
+    "quote": "दिन में गरमी रात में ओस, कहे घाघ बरखा सौ कोस।"
+   },
+   {
+    "name": "प्रभात खबर - जनकवि घाघ",
+    "url": "https://www.prabhatkhabar.com/top-stories/hindi-literature-story-on-javkavi-ghagh-of-bihar-rjh",
+    "quote": "दिन में गरमी रात में ओस, कहे घाघ बरखा सौ कोस !"
+   }
+  ],
+  "source_name": "अवधी विकिपीडिया - महाकवि घाघ + प्रभात खबर - जनकवि घाघ",
+  "source_url": "https://awa.wikipedia.org/wiki/महाकवि_घाघ",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "मौसम का पुराना लोक-अनुमान है, वैज्ञानिक पूर्वानुमान नहीं। प्रभात खबर में पंक्ति शीर्षक में है।"
+ },
+ {
+  "id": "kh13",
+  "kahawat_hi": "उत्तर चमकै बीजली, पूरब बहै जु बाव। घाघ कहै सुनु घाघिनी, बरधा भीतर लाव।।",
+  "meaning_hi": "उत्तर में बिजली चमके और पूर्वी हवा चले तो बारिश पास मानी जाती है।",
+  "farm_lesson_hi": "बिजली चमके तो पशुओं को सुरक्षित जगह पर ले आएँ।",
+  "attribution": "घाघ",
+  "is_weather_prediction": true,
+  "sources": [
+   {
+    "name": "वेबदुनिया - घाघ-भड्डरी",
+    "url": "https://hindi.webdunia.com/astrology-articles/ghagh-bhaddari-and-rain-predictions-115071700054_1.html",
+    "quote": "उत्तर चमकै बीजली, पूरब बहै जु बाव। / घाघ कहै सुनु घाघिनी, बरधा भीतर लाव।।"
+   },
+   {
+    "name": "Hindwi - घाघ कहावतें",
+    "url": "https://www.hindwi.org/poets/ghagh/kahavaten",
+    "quote": "उत्तर चमकै बीजली, पूरब बहनो बाउ। / घाघ कहैं भड्डर से, बरधा भीतर लाउ॥"
+   }
+  ],
+  "source_name": "वेबदुनिया - घाघ-भड्डरी + Hindwi - घाघ कहावतें",
+  "source_url": "https://hindi.webdunia.com/astrology-articles/ghagh-bhaddari-and-rain-predictions-115071700054_1.html",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "मौसम का पुराना लोक-अनुमान है, वैज्ञानिक पूर्वानुमान नहीं। हिन्दवी का पाठ थोड़ा अलग है।"
+ },
+ {
+  "id": "kh14",
+  "kahawat_hi": "का बर्षा जब कृषी सुखानी",
+  "meaning_hi": "फसल सूख जाने के बाद बारिश किसी काम की नहीं।",
+  "farm_lesson_hi": "सिंचाई और देखभाल समय पर करें।",
+  "attribution": "तुलसीदास",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "हिन्दी विकिसूक्ति - तुलसीदास",
+    "url": "https://hi.wikiquote.org/wiki/तुलसीदास",
+    "quote": "का बर्षा जब कृषी सुखानी"
+   },
+   {
+    "name": "we hindi ब्लॉग - लोकोक्ति",
+    "url": "https://wehindiblog.wordpress.com/2020/04/02/लोकोक्ति/",
+    "quote": "का वर्षा जब कृषी सुखाने"
+   }
+  ],
+  "source_name": "हिन्दी विकिसूक्ति - तुलसीदास + we hindi ब्लॉग - लोकोक्ति",
+  "source_url": "https://hi.wikiquote.org/wiki/तुलसीदास",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "मूल रामचरितमानस की पंक्ति; यहाँ केवल खेती वाला अंश लें।"
+ },
+ {
+  "id": "kh15",
+  "kahawat_hi": "अब पछताए होत क्या जब चिड़िया चुग गई खेत",
+  "meaning_hi": "मौका निकल जाने के बाद पछताने से कुछ नहीं होता।",
+  "farm_lesson_hi": "खेत की रखवाली और काम समय रहते करें।",
+  "attribution": null,
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "रेख़्ता डिक्शनरी - कहावतें",
+    "url": "https://www.rekhtadictionary.com/proverbs?lang=hi",
+    "quote": "अब पछताए होत क्या जब चिड़िया चुग गई खेत"
+   },
+   {
+    "name": "we hindi ब्लॉग - लोकोक्ति",
+    "url": "https://wehindiblog.wordpress.com/2020/04/02/लोकोक्ति/",
+    "quote": "अब पछताए होत क्या जब चिड़िया चुग गई खेत"
+   }
+  ],
+  "source_name": "रेख़्ता डिक्शनरी - कहावतें + we hindi ब्लॉग - लोकोक्ति",
+  "source_url": "https://www.rekhtadictionary.com/proverbs?lang=hi",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "kh16",
+  "kahawat_hi": "बूँद-बूँद से घड़ा भरता है",
+  "meaning_hi": "थोड़ा-थोड़ा जोड़ने से बहुत हो जाता है।",
+  "farm_lesson_hi": "पानी की हर बूँद बचाएँ और छोटी बचत की आदत रखें।",
+  "attribution": null,
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "GKTimeHindi - लोकोक्तियाँ संग्रह",
+    "url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+    "quote": "बूँद-बूँद से घड़ा भरता है"
+   },
+   {
+    "name": "MuhavareLokoktiyan - लोकोक्ति संग्रह",
+    "url": "https://muhavarelokoktiyan.com/lokoktiyan/letter/b/",
+    "quote": "बूँद-बूँद से घड़ा भरता है"
+   }
+  ],
+  "source_name": "GKTimeHindi - लोकोक्तियाँ संग्रह + MuhavareLokoktiyan - लोकोक्ति संग्रह",
+  "source_url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "kh17",
+  "kahawat_hi": "तेते पाँव पसारियै जैती लांबी सौर",
+  "meaning_hi": "अपनी सामर्थ्य के हिसाब से ही खर्च और काम करें।",
+  "farm_lesson_hi": "खेती का खर्च अपनी क्षमता देखकर तय करें।",
+  "attribution": "वृंद",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "Hindwi - वृंद के दोहे",
+    "url": "https://www.hindwi.org/poets/vrind/dohe",
+    "quote": "तेते पाँव पसारियै जैती लांबी सौर॥"
+   },
+   {
+    "name": "GKTimeHindi - लोकोक्तियाँ संग्रह",
+    "url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+    "quote": "तेते पाँव पसारिए, जेती लंबी सौर"
+   }
+  ],
+  "source_name": "Hindwi - वृंद के दोहे + GKTimeHindi - लोकोक्तियाँ संग्रह",
+  "source_url": "https://www.hindwi.org/poets/vrind/dohe",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "वर्तनी स्रोतों में अलग: पसारियै/पसारिए, जैती/जेती।"
+ },
+ {
+  "id": "kh18",
+  "kahawat_hi": "धीरे-धीरे रे मना, धीरे सब कुछ होय। माली सींचे सौ घड़ा, ऋतु आए फल होय॥",
+  "meaning_hi": "हर काम अपने समय पर पूरा होता है।",
+  "farm_lesson_hi": "फसल को समय दें, धैर्य से देखभाल करते रहें।",
+  "attribution": "कबीर",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "हिन्दी विकिसूक्ति - कबीर",
+    "url": "https://hi.wikiquote.org/wiki/कबीर",
+    "quote": "धीरे-धीरे रे मना, धीरे सब कुछ होय । / माली सींचे सौ घड़ा, ॠतु आए फल होय ॥"
+   },
+   {
+    "name": "SuccessCDs - कबीर के दोहे",
+    "url": "https://www.successcds.net/hindi/kabir-ke-dohe-arth-sahit",
+    "quote": "धीरे-धीरे रे मना, धीरे सब कुछ होय। / माली सींचे सौ घड़ा, ऋतु आए फल होय।।"
+   }
+  ],
+  "source_name": "हिन्दी विकिसूक्ति - कबीर + SuccessCDs - कबीर के दोहे",
+  "source_url": "https://hi.wikiquote.org/wiki/कबीर",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "kh19",
+  "kahawat_hi": "काल करे सो आज कर, आज करे सो अब।",
+  "meaning_hi": "काम को कल पर मत टालो।",
+  "farm_lesson_hi": "निराई और खेत की निगरानी जैसे काम टालें नहीं।",
+  "attribution": "कबीर",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "SuccessCDs - कबीर के दोहे",
+    "url": "https://www.successcds.net/hindi/kabir-ke-dohe-arth-sahit",
+    "quote": "काल करे सो आज कर, आज करे सो अब।"
+   },
+   {
+    "name": "भारतकोश - कबीर के दोहे",
+    "url": "https://bharatdiscovery.org/india/कबीर_के_दोहे",
+    "quote": "काल करै सो आज कर, आज करै सो अब।"
+   }
+  ],
+  "source_name": "SuccessCDs - कबीर के दोहे + भारतकोश - कबीर के दोहे",
+  "source_url": "https://www.successcds.net/hindi/kabir-ke-dohe-arth-sahit",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "दूसरी पंक्ति (पल में परलय) कॉलम में न लें तो बेहतर।"
+ },
+ {
+  "id": "kh20",
+  "kahawat_hi": "करत-करत अभ्यास के जड़मति होत सुजान",
+  "meaning_hi": "लगातार अभ्यास से सीखने में कमज़ोर भी निपुण हो जाता है।",
+  "farm_lesson_hi": "खेती का नया तरीका पहले छोटे हिस्से में आज़माएँ और बार-बार करके सीखें।",
+  "attribution": "वृंद",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "we hindi ब्लॉग - लोकोक्ति",
+    "url": "https://wehindiblog.wordpress.com/2020/04/02/लोकोक्ति/",
+    "quote": "करत-करत अभ्यास के जड़मति होत सुजान"
+   },
+   {
+    "name": "CBSE Tuts - अनुच्छेद लेखन",
+    "url": "https://www.cbsetuts.com/paragraph-on-karat-karat-abhyas-jadmati-hot-sujan-in-hindi/",
+    "quote": "करत करत अभ्यास के जड़मति होत सुजान"
+   }
+  ],
+  "source_name": "we hindi ब्लॉग - लोकोक्ति + CBSE Tuts - अनुच्छेद लेखन",
+  "source_url": "https://wehindiblog.wordpress.com/2020/04/02/लोकोक्ति/",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "कहीं-कहीं कबीर का भी बताया जाता है; दूसरे स्रोत में पंक्ति शीर्षक में है।"
+ },
+ {
+  "id": "kh21",
+  "kahawat_hi": "रहिमन देखि बड़ेन को, लघु न दीजिये डारि। जहाँ काम आवे सुई, कहा करे तलवारि॥",
+  "meaning_hi": "बड़ी चीज़ के आगे छोटी की अनदेखी न करें, हर एक का अपना काम है।",
+  "farm_lesson_hi": "छोटे औज़ार और छोटे काम भी खेती में ज़रूरी हैं, उन्हें न भूलें।",
+  "attribution": "रहीम",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "Hindwi - रहीम के दोहे",
+    "url": "https://www.hindwi.org/poets/rahim/dohe",
+    "quote": "रहिमन देखि बड़ेन को, लघु न दीजिये डारि। / जहाँ काम आवे सुई, कहा करे तलवारि॥"
+   },
+   {
+    "name": "GKTimeHindi - लोकोक्तियाँ संग्रह",
+    "url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+    "quote": "रहीम देखि बड़ेन को, लघु न दीजिए डारि"
+   }
+  ],
+  "source_name": "Hindwi - रहीम के दोहे + GKTimeHindi - लोकोक्तियाँ संग्रह",
+  "source_url": "https://www.hindwi.org/poets/rahim/dohe",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "GKTimeHindi में \"रहीम देखि\" और केवल पहली पंक्ति है।"
+ },
+ {
+  "id": "kh22",
+  "kahawat_hi": "रहिमन पानी राखिये, बिन पानी सब सून।",
+  "meaning_hi": "पानी के बिना सब सूना है; पानी को मान-सम्मान के अर्थ में भी कहा गया है।",
+  "farm_lesson_hi": "खेत और गाँव का पानी सहेजें।",
+  "attribution": "रहीम",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "हिन्दी विकिसूक्ति - रहीम",
+    "url": "https://hi.wikiquote.org/wiki/रहीम",
+    "quote": "रहिमन पानी राखिये, बिन पानी सब सून। / पानी गये न ऊबरे, मोती, मानुष, चून॥"
+   },
+   {
+    "name": "Hindwi - रहीम के दोहे",
+    "url": "https://www.hindwi.org/poets/rahim/dohe",
+    "quote": "रहिमन पानी राखिये, बिनु पानी सब सून। / पानी गए न ऊबरै, मोती, मानुष, चून॥"
+   }
+  ],
+  "source_name": "हिन्दी विकिसूक्ति - रहीम + Hindwi - रहीम के दोहे",
+  "source_url": "https://hi.wikiquote.org/wiki/रहीम",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "kh23",
+  "kahawat_hi": "एकै साधे सब सधै, सब साधै सब जाय।",
+  "meaning_hi": "एक काम ठीक से साधें, सब एक साथ पकड़ने से कुछ नहीं बनता।",
+  "farm_lesson_hi": "एक समय पर एक ज़रूरी काम पूरा ध्यान देकर करें।",
+  "attribution": "रहीम",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "Hindwi - रहीम के दोहे",
+    "url": "https://www.hindwi.org/poets/rahim/dohe",
+    "quote": "एकै साधे सब सधै, सब साधै सब जाय। / रहिमन मूलहिं सींचिबो, फूलै फलै अघाय॥"
+   },
+   {
+    "name": "we hindi ब्लॉग - लोकोक्ति",
+    "url": "https://wehindiblog.wordpress.com/2020/04/02/लोकोक्ति/",
+    "quote": "एकै साधे सब सधे, सब साधे सब जाय"
+   }
+  ],
+  "source_name": "Hindwi - रहीम के दोहे + we hindi ब्लॉग - लोकोक्ति",
+  "source_url": "https://www.hindwi.org/poets/rahim/dohe",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "kh24",
+  "kahawat_hi": "तरुवर फल नहिं खात है, सरवर पियहि न पान।",
+  "meaning_hi": "पेड़ और तालाब दूसरों के काम आते हैं, भले लोग भी ऐसा ही करते हैं।",
+  "farm_lesson_hi": "पेड़ और तालाब पूरे गाँव के काम आते हैं, मिलकर उनकी रक्षा करें।",
+  "attribution": "रहीम",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "हिन्दी विकिसूक्ति - रहीम",
+    "url": "https://hi.wikiquote.org/wiki/रहीम",
+    "quote": "तरुवर फल नहिं खात है, सरवर पियहि न पान। / कहि रहीम पर काज हित, संपति सँचहि सुजान॥"
+   },
+   {
+    "name": "Hindwi - रहीम के दोहे",
+    "url": "https://www.hindwi.org/poets/rahim/dohe",
+    "quote": "तरुवर फल नहिं खात हैं, सरवर पियहिं न पान। / कहि रहीम पर काज हित, संपति सँचहि सुजान॥"
+   }
+  ],
+  "source_name": "हिन्दी विकिसूक्ति - रहीम + Hindwi - रहीम के दोहे",
+  "source_url": "https://hi.wikiquote.org/wiki/रहीम",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "kh25",
+  "kahawat_hi": "अकेला चना भाड़ नहीं फोड़ सकता",
+  "meaning_hi": "अकेला आदमी बड़ा काम नहीं कर सकता।",
+  "farm_lesson_hi": "पानी, रखवाली और मशीन जैसे काम पड़ोसी किसानों के साथ मिलकर करें।",
+  "attribution": null,
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "SuccessCDs - कक्षा 10 लोकोक्तियाँ",
+    "url": "https://www.successcds.net/class10/hindi/proverbs.html",
+    "quote": "अकेला चना भाड़ नहीं फोड़ सकता"
+   },
+   {
+    "name": "GKTimeHindi - लोकोक्तियाँ संग्रह",
+    "url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+    "quote": "अकेला चना भाड़ नहीं फोड़ सकता"
+   }
+  ],
+  "source_name": "SuccessCDs - कक्षा 10 लोकोक्तियाँ + GKTimeHindi - लोकोक्तियाँ संग्रह",
+  "source_url": "https://www.successcds.net/class10/hindi/proverbs.html",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "kh26",
+  "kahawat_hi": "एक और एक ग्यारह होते हैं",
+  "meaning_hi": "एकता में बड़ी ताक़त है।",
+  "farm_lesson_hi": "किसान मिलकर काम करें तो कठिन काम भी आसान होता है।",
+  "attribution": null,
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "GKTimeHindi - लोकोक्तियाँ संग्रह",
+    "url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+    "quote": "एक और एक ग्यारह होते हैं"
+   },
+   {
+    "name": "we hindi ब्लॉग - लोकोक्ति",
+    "url": "https://wehindiblog.wordpress.com/2020/04/02/लोकोक्ति/",
+    "quote": "एक और एक ग्यारह होते हैं"
+   }
+  ],
+  "source_name": "GKTimeHindi - लोकोक्तियाँ संग्रह + we hindi ब्लॉग - लोकोक्ति",
+  "source_url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "kh27",
+  "kahawat_hi": "आग लगने पर कुआँ खोदना",
+  "meaning_hi": "मुसीबत आने के बाद तैयारी शुरू करना।",
+  "farm_lesson_hi": "पाला, सूखा या भारी बारिश से बचाव की तैयारी पहले से रखें।",
+  "attribution": null,
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "GKTimeHindi - लोकोक्तियाँ संग्रह",
+    "url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+    "quote": "आग लगने पर कुआँ खोदना"
+   },
+   {
+    "name": "MuhavareLokoktiyan - लोकोक्ति संग्रह",
+    "url": "https://muhavarelokoktiyan.com/lokoktiyan/letter/a/",
+    "quote": "आग लगने पर कुआँ खोदना"
+   }
+  ],
+  "source_name": "GKTimeHindi - लोकोक्तियाँ संग्रह + MuhavareLokoktiyan - लोकोक्ति संग्रह",
+  "source_url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "यह मुहावरा-रूप है, सीख उलटी दिशा में लें।"
+ },
+ {
+  "id": "kh28",
+  "kahawat_hi": "सहज पके सो मीठा होय",
+  "meaning_hi": "धैर्य से हुआ काम अच्छा होता है।",
+  "farm_lesson_hi": "फसल पूरी तरह पकने का इंतज़ार करें।",
+  "attribution": null,
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "SuccessCDs - कक्षा 10 लोकोक्तियाँ",
+    "url": "https://www.successcds.net/class10/hindi/proverbs.html",
+    "quote": "सहज पके सो मीठा होय"
+   },
+   {
+    "name": "we hindi ब्लॉग - लोकोक्ति",
+    "url": "https://wehindiblog.wordpress.com/2020/04/02/लोकोक्ति/",
+    "quote": "सहज पके सो मीठा होय"
+   }
+  ],
+  "source_name": "SuccessCDs - कक्षा 10 लोकोक्तियाँ + we hindi ब्लॉग - लोकोक्ति",
+  "source_url": "https://www.successcds.net/class10/hindi/proverbs.html",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "kh29",
+  "kahawat_hi": "हथेली पर सरसों नहीं जमती",
+  "meaning_hi": "हर काम में समय लगता है।",
+  "farm_lesson_hi": "मिट्टी सुधारने जैसे काम में समय लगता है, लगे रहें।",
+  "attribution": null,
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "GKTimeHindi - लोकोक्तियाँ संग्रह",
+    "url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+    "quote": "हथेली पर सरसों नहीं जमती"
+   },
+   {
+    "name": "SuccessCDs - कक्षा 10 लोकोक्तियाँ",
+    "url": "https://www.successcds.net/class10/hindi/proverbs.html",
+    "quote": "हथेली पर सरसों नहीं जमती"
+   }
+  ],
+  "source_name": "GKTimeHindi - लोकोक्तियाँ संग्रह + SuccessCDs - कक्षा 10 लोकोक्तियाँ",
+  "source_url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "kh30",
+  "kahawat_hi": "जैसा बोओगे वैसा काटोगे",
+  "meaning_hi": "जैसा काम करेंगे वैसा फल मिलेगा।",
+  "farm_lesson_hi": "बीज और खेत की तैयारी पर शुरू से ध्यान दें।",
+  "attribution": null,
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "GKTimeHindi - लोकोक्तियाँ संग्रह",
+    "url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+    "quote": "जैसा बोओगे, वैसा काटोगे"
+   },
+   {
+    "name": "AssamEduverse - SEBA हिन्दी लोकोक्तियाँ",
+    "url": "https://assameduverse.com/seba-hindi-grammar-lokoktiyan/",
+    "quote": "जैसा बोओगे वैसा काटोगे"
+   }
+  ],
+  "source_name": "GKTimeHindi - लोकोक्तियाँ संग्रह + AssamEduverse - SEBA हिन्दी लोकोक्तियाँ",
+  "source_url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "kh31",
+  "kahawat_hi": "मेहनत का फल मीठा होता है",
+  "meaning_hi": "परिश्रम का परिणाम अच्छा लगता है।",
+  "farm_lesson_hi": "खेत पर लगातार मेहनत और निगरानी रखें।",
+  "attribution": null,
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "GKTimeHindi - लोकोक्तियाँ संग्रह",
+    "url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+    "quote": "मेहनत का फल मीठा होता है"
+   },
+   {
+    "name": "AssamEduverse - SEBA हिन्दी लोकोक्तियाँ",
+    "url": "https://assameduverse.com/seba-hindi-grammar-lokoktiyan/",
+    "quote": "मेहनत का फल मीठा होता है"
+   }
+  ],
+  "source_name": "GKTimeHindi - लोकोक्तियाँ संग्रह + AssamEduverse - SEBA हिन्दी लोकोक्तियाँ",
+  "source_url": "https://gktimehindi.in/lokoktiyan-aur-kahawatein-mega-collection-pdf/",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ }
+]

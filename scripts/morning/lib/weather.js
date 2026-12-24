@@ -56,6 +56,23 @@ export async function getForecast(lat, lon, date, { fetchImpl = fetch, timeoutMs
   return null
 }
 
+// Batch 31 (W4): cloud cover and humidity are not in the saved forecast, so they are read live for the Sagar centre point,
+// three past days included (the "same rule for days in a row" check needs them). No database change. -> [day] or [] on failure.
+export async function getSkyDays(lat, lon, date, { fetchImpl = fetch, timeoutMs = 10000, retries = 1 } = {}) {
+  const shift = (n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10)
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+    '&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code,cloud_cover_mean,relative_humidity_2m_mean' +
+    `&timezone=Asia%2FKolkata&start_date=${shift(-3)}&end_date=${shift(2)}`
+  for (let a = 0; a <= retries; a++) {
+    try {
+      const d = (await getJson(url, fetchImpl, timeoutMs))?.daily
+      if (!d || !Array.isArray(d.time)) return []
+      return d.time.map((day, i) => ({ date: day, tmin: d.temperature_2m_min?.[i] ?? null, tmax: d.temperature_2m_max?.[i] ?? null, rainMm: d.precipitation_sum?.[i] ?? null, code: d.weather_code?.[i] ?? null, cloud: d.cloud_cover_mean?.[i] ?? null, rh: d.relative_humidity_2m_mean?.[i] ?? null }))
+    } catch { /* retry once, then give up */ }
+  }
+  return []
+}
+
 // ---- Batch 17B: the saved forecast (weather_cache_v2) -------------------------------------------------------------
 // -> weather object (days + hourly + daily, source 'cache') or null (missing / stale / unreadable). Never throws.
 export function weatherFromCacheRow(row, date, nowMs = Date.now()) {

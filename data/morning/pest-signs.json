@@ -1,0 +1,384 @@
+[
+ {
+  "id": "pest-01",
+  "see_hi": "गेहूँ की पत्तियों पर पीले-नारंगी चूर्ण की लंबी धारियाँ दिखें तो पीला रतुआ हो सकता है।",
+  "do_hi": "रोज़ खेत देखें और दिखते ही कृषि विभाग या KVK को बताएँ।",
+  "fact_en": "Yellow rust: bright yellow pustules in linear rows like stripes on leaves.",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "source_name": "Vikaspedia - Wheat diseases (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-cerels/ipm-strategies-for-wheat/wheat-diseases-and-symptoms?lgn=en",
+  "evidence_quote": "Bright yellow pustules (Uredia) appear on leaves at early stage of crop and pustules are arranged in linear rows as stripes.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Reporting advice: wheat package page asks for monitoring and state department advice."
+ },
+ {
+  "id": "pest-02",
+  "see_hi": "गेहूँ की पत्तियों पर गोल नारंगी-भूरे छोटे दाने बिखरे दिखें तो भूरा रतुआ हो सकता है।",
+  "do_hi": "पत्ती का नमूना लेकर कृषि विभाग या KVK को दिखाएँ।",
+  "fact_en": "Brown rust: small circular orange to orange-brown pustules, mostly on upper leaves.",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Wheat diseases (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-cerels/ipm-strategies-for-wheat/wheat-diseases-and-symptoms?lgn=en",
+  "evidence_quote": "The pustules are circular or slightly elliptical, smaller than those of stem rust, usually do not coalesce, and contain masses of orange to orange-brown Urediospores.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "pest-03",
+  "see_hi": "गेहूँ की बाली काले चूर्ण से भरी दिखे तो यह कंडुआ है।",
+  "do_hi": "ऐसे पौधे पहचानकर उखाड़ें और अगले साल के बीज के लिए KVK से सलाह लें।",
+  "fact_en": "Loose smut: inflorescence becomes a mass of olive-black spores; uproot such plants.",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Wheat diseases (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-cerels/ipm-strategies-for-wheat/wheat-diseases-and-symptoms?lgn=en",
+  "evidence_quote": "The entire inflorescence is commonly affected and appears as a mass of olive-black spores, initially covered by a thin gray membrane.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Uproot action: wheat stage-wise IPM page ('Uproot such plants before ear emergence')."
+ },
+ {
+  "id": "pest-04",
+  "see_hi": "गेहूँ की पत्ती और तने पर सफ़ेद पाउडर जैसे धब्बे दिखें तो चूर्णी फफूंद हो सकती है।",
+  "do_hi": "फैलाव पर नज़र रखें और कृषि विभाग या KVK से पूछें।",
+  "fact_en": "Powdery mildew: white powdery patches on upper leaf surface and stem.",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Wheat diseases (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-cerels/ipm-strategies-for-wheat/wheat-diseases-and-symptoms?lgn=en",
+  "evidence_quote": "Powdery mildew can easily be diagnosed by the white, powdery patches that form on the upper surface of leaves and stem.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "pest-05",
+  "see_hi": "गेहूँ के पौधे सूखें और खींचने पर आसानी से उखड़ जाएँ तो दीमक हो सकती है।",
+  "do_hi": "ऐसे पौधे गिनें और कृषि विभाग या KVK को बताएँ।",
+  "fact_en": "Termite: damaged plants dry up and are easily pulled out.",
+  "months": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "source_name": "NIPHM / DPPQS - AESA based IPM for Wheat",
+  "source_url": "https://niphm.gov.in/IPMPackages/Wheat.pdf",
+  "evidence_quote": "damaged plants dry up completely and are easily pulled out.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Counting affected plants for termites is advised in the chickpea package monitoring section."
+ },
+ {
+  "id": "pest-06",
+  "see_hi": "सरसों की फली, कली और पत्ती पर छोटे हरे कीट के झुंड, मुड़ी पत्तियाँ या चिपचिपा रस दिखे तो माहू है।",
+  "do_hi": "कुछ पौधों पर कीट गिनें और कृषि विभाग या KVK को बताएँ।",
+  "fact_en": "Mustard aphid: nymphs and adults suck sap from leaves, buds and pods; leaves curl, sooty mould on honeydew.",
+  "months": [
+   12,
+   1,
+   2,
+   3
+  ],
+  "source_name": "NIPHM / DPPQS - AESA based IPM for Mustard/Rapeseed",
+  "source_url": "https://niphm.gov.in/IPMPackages/Mustard.pdf",
+  "evidence_quote": "Both nymph and adults suck the sap from leaves, buds and pods.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Curling, honeydew and Dec-March timing are in the same section."
+ },
+ {
+  "id": "pest-07",
+  "see_hi": "सरसों की निचली पत्तियों पर गोल भूरे धब्बे, घेरे जैसे बनते दिखें तो झुलसा हो सकता है।",
+  "do_hi": "खेत देखें और कृषि विभाग या KVK को दिखाएँ।",
+  "fact_en": "Alternaria blight: small circular brown spots on lower leaves that enlarge.",
+  "months": [
+   12,
+   1,
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Mustard diseases (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-oilseeds/ipm-strategies-for-mustard-rapeseed/diseases-and-symptoms?lgn=en",
+  "evidence_quote": "The disease attacks on the lower leaves as small circular brown necrotic spots which slowly increase in size.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "pest-08",
+  "see_hi": "सरसों की पत्तियों पर सफ़ेद-क्रीम उभरे फफोले दिखें तो सफ़ेद रोली हो सकती है।",
+  "do_hi": "नमूना लेकर कृषि विभाग या KVK को दिखाएँ।",
+  "fact_en": "White rust: white creamy raised pustules on leaves.",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "source_name": "Vikaspedia - Mustard diseases (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-oilseeds/ipm-strategies-for-mustard-rapeseed/diseases-and-symptoms?lgn=en",
+  "evidence_quote": "white creamy yellow raised pustules appear on the leaves which later coalesce to form patches.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "pest-09",
+  "see_hi": "सरसों के तने के नीचे पानी भीगे धब्बे और रुई जैसी सफ़ेद फफूंद दिखे तो तना सड़न है।",
+  "do_hi": "रोगी पौधा पहचानें और कृषि विभाग या KVK को बताएँ।",
+  "fact_en": "Sclerotinia stem rot: water-soaked stem lesions with cottony growth.",
+  "months": [
+   1,
+   2
+  ],
+  "source_name": "Vikaspedia - Mustard diseases (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-oilseeds/ipm-strategies-for-mustard-rapeseed/diseases-and-symptoms?lgn=en",
+  "evidence_quote": "Elongated water soaked lesions appear on stem near to the crown region, covered with cottony mycelial growth later on.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "pest-10",
+  "see_hi": "सरसों पर काले-नारंगी-सफ़ेद धब्बेदार ढाल जैसे कीट रस चूसते दिखें तो पेंटेड बग है।",
+  "do_hi": "खलिहान और खेत देखें और कृषि विभाग या KVK को बताएँ।",
+  "fact_en": "Painted bug: adults and nymphs suck sap from all parts; also infests harvest at threshing floor.",
+  "months": [
+   11,
+   2,
+   3
+  ],
+  "source_name": "NIPHM / DPPQS - AESA based IPM for Mustard/Rapeseed",
+  "source_url": "https://niphm.gov.in/IPMPackages/Mustard.pdf",
+  "evidence_quote": "Adults and nymphs suck sap from all parts of the plant.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Colour/shape in the Adult biology paragraph of same package."
+ },
+ {
+  "id": "pest-11",
+  "see_hi": "चने या मटर की पत्तियाँ कटी-खाई और घेंटी में छेद दिखें तो फली छेदक इल्ली है।",
+  "do_hi": "रोज़ कुछ पौधों पर इल्ली गिनें और कृषि विभाग या KVK को बताएँ।",
+  "fact_en": "Pod borer (gram pest): early stage feeds on foliage, later bores pods and eats seed.",
+  "months": [
+   12,
+   1,
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Pea insect pests (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-pulses/ipm-strategies-for-pea/pea-insect-pests?lgn=en",
+  "evidence_quote": "At early stage they feed on the foliage and sometime cause serious defoliation.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Description is on the pea page for Helicoverpa armigera; chickpea package advises regular monitoring of gram pod borer."
+ },
+ {
+  "id": "pest-12",
+  "see_hi": "सुबह चना या मसूर के छोटे पौधे ज़मीन के पास से कटे पड़े मिलें तो कटुआ इल्ली है।",
+  "do_hi": "कटे पौधे गिनें और कृषि विभाग या KVK को बताएँ।",
+  "fact_en": "Cutworm: larvae cut plants at or just below ground level.",
+  "months": [
+   11,
+   12,
+   1
+  ],
+  "source_name": "Vikaspedia - Lentil insect pests (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-pulses/ipm-strategies-for-lentil/lentil-insect-pests?lgn=en",
+  "evidence_quote": "Larvae cut off the plant at or just below ground level.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Lentil page; chickpea package lists cutworm as a national pest."
+ },
+ {
+  "id": "pest-13",
+  "see_hi": "मसूर के ऊपरी पत्ते झुकें, पौधे पीले पड़कर सूखें और खेत में टुकड़ों में दिखें तो उकठा हो सकता है।",
+  "do_hi": "सूखे पौधे हटाएँ और कृषि विभाग या KVK को बताएँ।",
+  "fact_en": "Lentil fusarium wilt: patches, drooping uppermost leaflets, plants turn yellow and die.",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Lentil diseases (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-pulses/ipm-strategies-for-lentil/lentil-diseases?lgn=en",
+  "evidence_quote": "Symptoms include the drooping and wilting of the uppermost leaflets . Plants become completely yellow and die.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Removal of infected plants: lentil stage-wise IPM ('Removal and destruction of infected/infested plants')."
+ },
+ {
+  "id": "pest-14",
+  "see_hi": "मसूर की पत्ती, तने या घेंटी पर पीले से नारंगी-भूरे उभरे दाने दिखें तो रतुआ है।",
+  "do_hi": "खेत देखें और कृषि विभाग या KVK को दिखाएँ।",
+  "fact_en": "Lentil rust: yellowish raised pustules turning orange-brown.",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Lentil diseases (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-pulses/ipm-strategies-for-lentil/lentil-diseases?lgn=en",
+  "evidence_quote": "Minute yellowish slightly raised pustules, that as they enlarge change to orange-brown in colour",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "pest-15",
+  "see_hi": "मटर की पत्ती, तने और फली पर सफ़ेद-धूसर पाउडर फैलता दिखे तो चूर्णी फफूंद है।",
+  "do_hi": "खेत देखें और कृषि विभाग या KVK को बताएँ।",
+  "fact_en": "Pea powdery mildew: greyish white powder spreading over leaf, stem and pod.",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Pea diseases (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-pulses/ipm-strategies-for-pea/pea-diseases?lgn=en",
+  "evidence_quote": "Powdery growth spread over leaf, stem and pod.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "pest-16",
+  "see_hi": "मटर की पत्ती के अंदर टेढ़ी-मेढ़ी सफ़ेद सुरंगें दिखें तो पत्ती सुरंगक कीट है।",
+  "do_hi": "सुरंग वाली पत्तियाँ तोड़कर नष्ट करें और ज़्यादा हो तो KVK को बताएँ।",
+  "fact_en": "Pea leaf miner: remove and destroy leaves with mines.",
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Pea crop stage-wise IPM (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-pulses/ipm-strategies-for-pea/pea-crop-stage-wise-ipm?lgn=en",
+  "evidence_quote": "Remove and destroy the infested leaves identified by the mines and blotches.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "pest-17",
+  "see_hi": "आलू की पत्तियाँ झुलसकर भूरी-काली हों और नीचे की तरफ़ आटे जैसी सफ़ेदी दिखे तो पछेती झुलसा है।",
+  "do_hi": "यह बहुत तेज़ी से फैलता है, तुरंत कृषि विभाग या KVK को बताएँ।",
+  "fact_en": "Potato late blight: leaves turn brown/black; floury growth on underside; acts very quickly.",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "source_name": "Vikaspedia - Potato diseases",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-vegetables/ipm-strategies-for-potato/potato-diseases-and-symptoms?lgn=en",
+  "evidence_quote": "When infections are still active, spots appear on the underside of leaves blanketed in what looks like flour.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "pest-18",
+  "see_hi": "टमाटर के पौधे बौने रह जाएँ और पत्तियाँ नीचे मुड़कर सिकुड़ें तो पत्ती मरोड़ रोग है।",
+  "do_hi": "बीमार पौधे पहचानकर गिनें और KVK से सलाह लें।",
+  "fact_en": "Tomato leaf curl: severe stunting with downward rolling and crinkling of leaves.",
+  "months": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "source_name": "Vikaspedia - Tomato diseases",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-vegetables/ipm-strategies-for-tomato/tomato-diseases-and-symptoms?lgn=en",
+  "evidence_quote": "Leaf curl disease is characterized by severe stunting of the plants with downward rolling and crinkling of the leaves.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Removal not advised here because the fetched tomato page does not say so."
+ },
+ {
+  "id": "pest-19",
+  "see_hi": "रखी दाल के दानों पर छोटे सफ़ेद बिंदु, बुरादा या बदबू दिखे तो घुन लग रहा है।",
+  "do_hi": "अनाज तुरंत जाँचें और KVK से सलाह लें।",
+  "fact_en": "Stored pulse insects: white spots on seed coat are eggs; powder and foul smell are signs.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "source_name": "Vikaspedia - Stored grain pests of pulses",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/post-harvest-technologies/technologies-for-agri-horti-crops/post-harvest-management-of-pulses/stored-grain-pests-and-their-control?lgn=en",
+  "evidence_quote": "Presence of white spots on seed coat indicate the existence of eggs",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Powder and foul smell listed just above on the same page."
+ },
+ {
+  "id": "pest-20",
+  "see_hi": "पशु के मुँह-जीभ में छाले, लार टपकना, बुख़ार या लंगड़ाना दिखे तो खुरपका-मुंहपका हो सकता है।",
+  "do_hi": "बीमार पशु को तुरंत अलग करें और पशु चिकित्सक को बुलाएँ।",
+  "fact_en": "FMD: mouth ulcers, fever, blisters between toes, salivation; separate infected animals.",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "source_name": "Vikaspedia - Foot-and-Mouth Disease in cattle",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/livestock/foot-and-mouth-disease-in-cattle?lgn=en",
+  "evidence_quote": "Infected animals should be immediately separated since all excretions and secretions from infected animals contain the virus.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Signs listed under 'Symptoms of FMD' on the same page."
+ },
+ {
+  "id": "pest-21",
+  "see_hi": "पशु की नाक से पानी, छींक, खाँसी या साँस में तकलीफ़ दिखे तो ठंड का असर या बीमारी हो सकती है।",
+  "do_hi": "तुरंत पशु चिकित्सक को दिखाएँ।",
+  "fact_en": "Watch for nasal secretion, sneezing, cough, breathing difficulty; seek veterinary aid.",
+  "months": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "source_name": "Vikaspedia - ICAR Rabi Agro-Advisory for Chhattisgarh (2021-22)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/tips-for-farmers/icar-agri-advisory-for-rabi-2021-22/icar-rabi-season-agro-advisory-for-chattisgarh?lgn=en",
+  "evidence_quote": "Watch individual animal for symptoms of mucous secretion from muzzle, sneezing, cough or difficulty in breathing, in the event of which immediate veterinary aid should be sought.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ }
+]

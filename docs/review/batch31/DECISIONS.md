@@ -36,3 +36,137 @@ New: `tests/unit/morning-31a.test.mjs`, `tests/unit/helpers/preB31.mjs`, `tests/
 ## Tests
 Before (clean origin/main): 1080 tests, 1075 pass, 3 fail, 2 skipped. After Part A: see SHIP-31A.md. The two failures that remain
 (`mitra-22-ui` line endings on Windows; `ship-prod-22` needs a record file that is not in git) happen on a clean origin/main too.
+
+## Part B
+
+### What the old mandi headline was
+The headline price was the latest point of the 30-day "stable basket" series of `src/lib/mandi/basket.js` (the number `/msp` shows), via
+`scripts/morning/lib/mandi.js`. The old post's irrigation line (`calendar:irr1`) came from the stage dates in `crop-calendar.json` through
+`lib/workRules.js`; the daily fair block came from `events.json` through `pickMela` in `lib/content.js`.
+The new box shows, per crop, the median of the day's market prices and how many markets; the change counts only markets that reported on both days
+(fewer than 3: no figure). The previous day may be up to 3 days back (holidays). No "highest price" line. The old calculation stays for the kill switch.
+
+### Choices made that the batch file did not fix
+- **New bank files** (`gyaan-farm.json`, `saving-tips.json`, `kahawat.json`, `pest-signs.json`). The old `gyaan.json`, `tips.json` and `lines.json` are untouched
+  because the kill-switch post and its tests use them.
+- **No theme item repeats within 28 days:** the themes are replayed day by day from 1 Dec 2026, so no database is needed.
+- **Humidity and cloud** come from one extra Open-Meteo call for the Sagar centre point (same free-tier licence as before), with 3 past days for the "same risk again" check.
+- **Nearby listings** show only a place from `data/morning/places.json`. Village names typed by users are never printed. No link of its own (one link per post).
+- **One link:** a manual lead uses its own route; a farmer's question links to `/sawaal/<slug>`.
+- The blessing line and the rule-based task list are gone from the new post.
+- **Rain holds irrigation lines** (light rain or more within 48 hours), as the old post did. Found while updating tests.
+- **Rain in any district** now gives rain advice even if Sagar is dry (bug found by a new test).
+- **Teaser:** a deadline day is announced as such; a manual lead is never announced.
+- **KVK answers** (admin tab) now reach crop-stage lines through `kvk_stage`, and a late-sowing answer shows every third day.
+- **`npm run morning:content`** now shows the new post's crop line and theme/lead.
+- **Report `image:`** says "recommended" on lead days, else "optional".
+
+### Held back (never posted) and why
+Yellow rust rule (no official wheat threshold for this area); late-sown wheat, wheat tillering and pea irrigation lines; 7 sayings; 2 tips
+(one used "free", one carried a phone number).
+
+### Expert advice record (data/morning/expert-advice.json, shipped empty)
+`{ "id", "name", "designation", "institution", "location", "crop_stage", "text_hi", "approved_by_expert": true|false, "approval_note", "date_approved", "show_until" (optional) }`
+Shows for 7 days from `date_approved`. The name appears only when `approved_by_expert` is true; else only the institution.
+
+### Manual lead record (data/morning/manual-lead.json, shipped empty)
+`{ "id", "date", "reviewed": true, "text_hi" (at most 3 lines), "link" (a site page such as /mausam), "source_name" }` - rejected entries are named in report.txt.
+
+### Old tests changed in Part B, and why
+| Test file | Change | Why |
+|---|---|---|
+| morning-17d-message | Takes its 1200/1500 limits and drop order from the frozen old composer | Those tests prove the old post |
+| morning-21-approved | The work line is checked as a crop-stage item; limit 1400 | Calendar stage lines replaced |
+| morning-21-calendar | End-to-end tests use crop-stage items (rain hold and review gate kept) | Same |
+| morning-21-content | Sunday and review-gate tests use the new themes | New rhythm |
+| morning-21-data | New limits and drop order; preview tool columns; card and voice checked for the 7 themes (was: "voice unchanged") | New post, new voice |
+| morning-24-mela | Reads `theme` instead of `slot`; no deadline lead on the countdown day | New model |
+| morning-29-kvk | Scheme last date is checked in the deadline window | A date now shows when it is near |
+| morning-31a | Frost line comes from the advice rules; 3-line calm block; warning link tag `morning_warning` | Part W |
+
+New: `tests/unit/morning-31b.test.mjs`, `tests/unit/helpers/sim31.mjs`, `tests/fixtures/sim-31.json`.
+After Part B: 1118 tests, 1114 pass, 2 fail (the same two as before), 2 skipped. Build passes.
+
+### Limits worth knowing
+- Voice script: 490 to 815 characters in the simulation, so thin days may be a little under 35 seconds. No audio was made (no cost).
+- On a deadline week the deadline leads every day from 7 to 2 days before, so that week's themes are not seen.
+- No migration, no SQL, no new dependency. Nothing pushed.
+
+## Live read-only run, 24 Dec 2026
+
+Baseline (after Part A):
+
+```
+🙏 *सीताराम किसान भाइयो-बहनो!*
+📅 गुरुवार, 24 दिसंबर · *पूर्णिमा*
+_आपका दिन शुभ हो_
+
+☁️ *आज सागर का मौसम*
+🌡️ 16–29°C · बादल
+💧 आज बारिश नहीं
+कल: 17–28°C, बारिश नहीं
+परसों: 16–27°C, बारिश नहीं
+
+🗺️ *सागर संभाग के ज़िलों का मौसम*
+☀️ सागर 16–29° · बारिश नहीं
+☀️ दमोह 16–29° · बारिश नहीं
+☀️ पन्ना 15–27° · बारिश नहीं
+▫️ टीकमगढ़ · जानकारी अभी उपलब्ध नहीं
+☀️ छतरपुर 16–27° · बारिश नहीं
+▫️ निवाड़ी · जानकारी अभी उपलब्ध नहीं
+📲 अपने गाँव का मौसम: kissansahyog.com/mausam
+
+🌾 *आज का काम*
+✅ 29 नवंबर से 4 दिसंबर के बीच बोई गेहूं की पहली सिंचाई का समय अब है (बुवाई के 20-25 दिन बाद)
+
+🛒 *कल की मंडी · सागर संभाग*
+▪️ *गेहूं* ₹2,600/क्विंटल ▬
+    MSP (2026-27) से ₹15 ऊपर
+▪️ *मक्का* ₹2,555/क्विंटल ▲₹60
+    MSP (2026-27) से ₹145 ऊपर
+▪️ *सोयाबीन* ₹7,176/क्विंटल ▲₹171
+    MSP (2026-27) से ₹1,468 ऊपर
+▪️ *चना* ₹7,023/क्विंटल ▼₹27
+    MSP (2026-27) से ₹1,148 ऊपर
+🏆 सबसे ऊँचा गेहूं भाव: राहतगढ़ मंडी ₹2,955
+
+📈 *भाव का रुझान*
+मक्का पिछले 3 दिन में ऊपर-नीचे रहा है।
+_(यह रुझान है, पक्की बात नहीं।)_
+
+❓ *क्या आप जानते हैं?*
+भाव के साथ उसकी तारीख़ और मंडी का नाम ज़रूर देखें।
+
+🎪 *किसान मेला*
+भारत एग्री टेक: 16 दिन बाद (9 जनवरी से 11 जनवरी) · इंदौर
+फार्म-टेक इंडिया: 52 दिन बाद (14 फ़रवरी से 16 फ़रवरी) · भोपाल
+
+🗳️ आज का सवाल नीचे पोल में 👇
+🌐 kissansahyog.com/msp
+```
+
+New post:
+
+```
+🙏 *सीताराम किसान भाइयो-बहनो!*
+📅 गुरुवार, 24 दिसंबर · *पूर्णिमा*
+
+🌦 *मौसम और खेत सलाह · सागर संभाग*
+बादल, तापमान 14° से 29°C; आज बारिश नहीं।
+आज मौसम से कोई ख़ास ख़तरा नहीं; खेत के रोज़ के काम करें।
+
+⭐ *आज की सबसे जरूरी बात*
+प्रधानमंत्री फसल बीमा योजना: सिर्फ़ 7 दिन बाकी
+किसके लिए: फसल बीमा चाहने वाले किसान
+आख़िरी तारीख़: 31 दिसंबर
+आवेदन कहाँ: बैंक या CSC
+स्रोत: Krishak Jagat (MP agriculture dept announcement)
+
+🛒 *मंडी भाव · सागर संभाग* (23 दिसंबर के दर्ज भाव)
+▪️ गेहूं ₹2,600 · 26 मंडियों का औसत · ▬
+▪️ चना ₹7,030 · 10 मंडियों का औसत · ▼₹50
+▪️ सरसों ₹7,460 · 7 मंडियों का औसत · ▲₹30
+
+🔗 kissansahyog.com/yojana?utm_source=whatsapp&utm_medium=channel&utm_campaign=morning_deadline&utm_content=20261224
+👉 *कल:* प्रधानमंत्री फसल बीमा योजना की आख़िरी तारीख़ की याद
+```

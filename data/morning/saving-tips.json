@@ -1,0 +1,313 @@
+[
+ {
+  "id": "tip-01",
+  "text_hi": "बोने से पहले बीज का उपचार ज़रूर करें, इससे बीज से लगने वाले रोग से बचाव होता है। तरीका कृषि विभाग या KVK से पूछें।",
+  "fact_en": "Seed treatment should be done before sowing.",
+  "months": [
+   10,
+   11,
+   6
+  ],
+  "source_name": "Vikaspedia - Lentil (source: Directorate of Pulses Development)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/pulses/lentil-rabi?lgn=en",
+  "evidence_quote": "Seed treatment should be done before sowing.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "tip-02",
+  "text_hi": "खाद मिट्टी जाँच के हिसाब से डालें। बेवजह खाद का खर्च बचेगा।",
+  "fact_en": "Basing seed treatment, nutrient and fertiliser use on a soil test saves input use and cost.",
+  "source_name": "Vikaspedia - Summary of ICAR Agro-Advisory for Rabi (2021-22)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/tips-for-farmers/icar-agri-advisory-for-rabi-2021-22/summary-of-icar-agro-advisory-for-rabi?lgn=en",
+  "evidence_quote": "Seed treatment, nutrient management and fertilizer application in all crops based on soil test to save on input use and reduce cost of cultivation is advised.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "tip-03",
+  "text_hi": "मिट्टी स्वास्थ्य कार्ड बनवाएँ, उसमें खेत की ज़रूरत के हिसाब से खाद की सलाह मिलती है। नमूने के लिए कृषि विभाग से मिलें।",
+  "fact_en": "The Soil Health Card suggests the right amount of fertilisers and other inputs for the field.",
+  "source_name": "PIB - Soil Health Card (16 August 2025)",
+  "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025816613501.pdf",
+  "evidence_quote": "It also suggests the right amount of fertilisers, bio-fertilisers, organic inputs, and soil treatments",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Same page gives card cycle as both 2 and 3 years; cycle deliberately not stated."
+ },
+ {
+  "id": "tip-04",
+  "text_hi": "ज़ीरो टिलेज मशीन से बिना जुताई सीधी बुवाई हो सकती है। इससे खेत तैयारी का खर्च और डीज़ल बचता है।",
+  "fact_en": "Zero tillage reduces land preparation cost and diesel use.",
+  "months": [
+   10,
+   11
+  ],
+  "source_name": "Vikaspedia - Zero tillage",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/best-practices/sustainable-agriculture/crop-management/201czero-tillage201d-zero-worries?lgn=en",
+  "evidence_quote": "Zero tillage reduces cost of cultivation by nearly Rs 2,500-3,000/ha through reduction in cost of land preparation, and reduces diesel consumption by 50-60 litres per hectare.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Evidence mainly from rice-wheat system of Indo-Gangetic plains; residue-covered field needed."
+ },
+ {
+  "id": "tip-05",
+  "text_hi": "महँगी मशीन अपनी न हो तो भी काम हो सकता है: कस्टम हायरिंग सेंटर से किराए पर लें। पास का केंद्र कृषि विभाग से पूछें।",
+  "fact_en": "Custom Hiring Centres offer farm machinery for hire at affordable rates.",
+  "source_name": "PIB - SMAM / Custom Hiring Centres",
+  "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2282697&reg=3&lang=1",
+  "evidence_quote": "These are units comprising a set of farm machinery, implements, and equipment meant for hiring by farmers.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "tip-06",
+  "text_hi": "समय पर निराई करें, ताकि खरपतवार आपकी फसल का खाद-पानी न खा जाए। चना-मसूर में शुरू के हफ़्ते सबसे अहम हैं।",
+  "fact_en": "Weeds compete with the crop; a weed-free early period is important in lentil.",
+  "months": [
+   11,
+   12
+  ],
+  "source_name": "Vikaspedia - Lentil (source: Directorate of Pulses Development)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/pulses/lentil-rabi?lgn=en",
+  "evidence_quote": "A weed-free period of early 45 - 60 days is important.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Supports the timing; competition for nutrients/water is general agronomy."
+ },
+ {
+  "id": "tip-07",
+  "text_hi": "चने में बुवाई के 25-30 दिन बाद एक बार हाथ या हो से निराई-गुड़ाई करें।",
+  "fact_en": "One hand weeding or hoeing in chickpea at 25-30 days after sowing.",
+  "months": [
+   11,
+   12
+  ],
+  "source_name": "Vikaspedia - Chickpea (source: Directorate of Pulses Development)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/pulses/chick-pea?lgn=en",
+  "evidence_quote": "One hand weeding or inter-culture with hand hoe or wheel hoe at 25-30 days after sowing",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "tip-08",
+  "text_hi": "कतार में बुवाई करें। इससे बीच की गुड़ाई और निराई आसान होती है।",
+  "fact_en": "Line sowing facilitates inter-culture operations.",
+  "months": [
+   10,
+   11
+  ],
+  "source_name": "Vikaspedia - Pea crop stage-wise IPM (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-pulses/ipm-strategies-for-pea/pea-crop-stage-wise-ipm?lgn=en",
+  "evidence_quote": "Line sowing should be done to facilitate inter-culture operations.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "tip-09",
+  "text_hi": "साफ़ बीज बोएँ जिसमें खरपतवार के बीज न हों। कतारें थोड़ी पास रखने से खरपतवार कम पनपते हैं।",
+  "fact_en": "Clean weed-free seed, early sowing and closer rows give better weed control in wheat.",
+  "months": [
+   10,
+   11
+  ],
+  "source_name": "Vikaspedia - Wheat (source: Directorate of Wheat Research)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/cereals-and-millets/wheat?lgn=en",
+  "evidence_quote": "Use clean wheat seed that is free from weed seeds, sow early and adopt closer row spacing for better weed control.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "tip-10",
+  "text_hi": "बोने से पहले बीज की अंकुरण जाँच कर लें। ख़राब बीज का खर्च और दोबारा बुवाई बचेगी।",
+  "fact_en": "Test seed for germination before sowing season.",
+  "months": [
+   6,
+   10
+  ],
+  "source_name": "Vikaspedia - Soybean guide (source: ICAR-Indian Institute of Soybean Research)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/oilseeds/a-comprehensive-guide-to-soybean-cultivation?lgn=en",
+  "evidence_quote": "Test seed for germination before the start of the rainy season.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Source is soybean/kharif; rabi use is by extension."
+ },
+ {
+  "id": "tip-11",
+  "text_hi": "अनाज को कोठी में भरने से पहले धूप में अच्छी तरह सुखाएँ। गीला अनाज जल्दी ख़राब होता है।",
+  "fact_en": "Dry produce to safe moisture (below 11-12%) before storage.",
+  "months": [
+   3,
+   4,
+   10,
+   11
+  ],
+  "source_name": "Vikaspedia - Stored grain pests of pulses",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/post-harvest-technologies/technologies-for-agri-horti-crops/post-harvest-management-of-pulses/stored-grain-pests-and-their-control?lgn=en",
+  "evidence_quote": "Generally all agricultural commodities need to be dried to safe moisture level, below 11-12%, prior to storage.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "tip-12",
+  "text_hi": "दाल वाले अनाज को पक्की फ़र्श, चटाई, टाट या चादर पर धूप में सुखाएँ। धूप घुन से बचाव में मदद करती है।",
+  "fact_en": "Solar drying of pulses can be done on cemented platform, mat, jute cloth or metal sheets.",
+  "months": [
+   3,
+   4
+  ],
+  "source_name": "Vikaspedia - Stored grain pests of pulses",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/post-harvest-technologies/technologies-for-agri-horti-crops/post-harvest-management-of-pulses/stored-grain-pests-and-their-control?lgn=en",
+  "evidence_quote": "Solar drying of legumes can be done on cemented platform, mat, jute cloth or metal sheets.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "tip-13",
+  "text_hi": "थोड़ी दाल रखनी हो तो अनाज के ऊपर कागज़ बिछाकर सूखी रेत की परत डालें। इससे घुन का चलना रुकता है।",
+  "fact_en": "A 7-10 cm layer of dry sand on top of the grain mass restricts pulse beetle movement.",
+  "months": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "source_name": "Vikaspedia - Stored grain pests of pulses",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/post-harvest-technologies/technologies-for-agri-horti-crops/post-harvest-management-of-pulses/stored-grain-pests-and-their-control?lgn=en",
+  "evidence_quote": "Movement of adult pulse beetle can be prevented by placing a 7-10 cm layer of dry sand at the top of grain mass.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "tip-14",
+  "text_hi": "रबी की अनाज-तिलहन फसल के बीमे में किसान का हिस्सा बीमित रकम के 1.5% से ज़्यादा नहीं होता। आख़िरी तारीख कृषि विभाग से पूछें।",
+  "fact_en": "Under PMFBY the farmer premium is at most 1.5% of sum insured for Rabi crops.",
+  "months": [
+   10,
+   11,
+   12
+  ],
+  "source_name": "PIB - PMFBY premium rates",
+  "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2237736&reg=48&lang=2",
+  "evidence_quote": "maximum 1.5% of sum insured for Rabi crops",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Government scheme. Enrolment cut-off not stated here; 24 Dec is close to typical rabi cut-offs."
+ },
+ {
+  "id": "tip-15",
+  "text_hi": "KCC का छोटी अवधि का कर्ज़ समय पर चुकाएँ तो ब्याज में 3% तक की छूट से दर 4% तक आ सकती है। अपनी शर्तें बैंक शाखा से पक्की करें।",
+  "fact_en": "KCC short-term loans are at 7%; prompt repayment incentive of up to 3% makes it effectively 4%.",
+  "source_name": "PIB - Cabinet approval of Modified Interest Subvention Scheme FY 2025-26",
+  "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131989&reg=48&lang=2",
+  "evidence_quote": "Additionally, farmers repaying loans promptly are eligible for an incentive of up to 3% as Prompt Repayment Incentive (PRI) effectively reducing their interest rate on KCC loans to 4%.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Release states limit Rs 3 lakh; a later PIB KCC explainer says Rs 5 lakh, so no limit is stated."
+ },
+ {
+  "id": "tip-16",
+  "text_hi": "खुरपका-मुंहपका का टीका सरकारी कार्यक्रम में मुफ़्त लगता है। पास के पशु अस्पताल से संपर्क करें।",
+  "fact_en": "FMD vaccination under NADCP is fully funded by the Government of India, including vaccination charges.",
+  "source_name": "PIB - FMD vaccination under NADCP",
+  "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1908053",
+  "evidence_quote": "The program is 100% funded by Government of India which is centrally procuring vaccines against FMD and supplying to States and is also providing for vaccination charges",
+  "last_checked": "2026-12-24",
+  "reviewed": false,
+  "note": "contains a word the post may not use (free of cost) and a vaccine claim"
+ },
+ {
+  "id": "tip-17",
+  "text_hi": "खेती का कोई सवाल हो तो किसान कॉल सेंटर 1800-180-1551 पर मुफ़्त फ़ोन करें। अपनी बोली में जवाब मिलता है।",
+  "fact_en": "Kisan Call Centre toll-free number 1800-180-1551 answers farmers in their own dialect.",
+  "source_name": "PIB - Kisan Call Centre toll free number",
+  "source_url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=169384&reg=48&lang=2",
+  "evidence_quote": "A Toll Free No.1800-180-1551 has been allotted for this purpose.",
+  "last_checked": "2026-12-24",
+  "reviewed": false,
+  "note": "carries a phone number; only the KVK number may appear in a post"
+ },
+ {
+  "id": "tip-18",
+  "text_hi": "मेघदूत ऐप पर मौसम के हिसाब से खेती की सलाह देखें। सिंचाई से पहले मौसम देख लें।",
+  "fact_en": "Meghdoot app provides weather-based agromet advisories to farmers.",
+  "source_name": "PIB - Meghdoot app (11 December 2025)",
+  "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2202382&reg=48&lang=2",
+  "evidence_quote": "the Meghdoot mobile application, which provides weather-based agromet advisories to farmers",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Source supports the advisory; 'Check weather before irrigating' is a practical addition, not in quote."
+ },
+ {
+  "id": "tip-19",
+  "text_hi": "दीमक वाले खेत में सिर्फ़ अच्छी तरह सड़ी गोबर खाद डालें। कच्ची खाद से दीमक बढ़ती है।",
+  "fact_en": "Apply only well rotten FYM to discourage termites.",
+  "months": [
+   10,
+   11
+  ],
+  "source_name": "Vikaspedia - Wheat crop stage-wise IPM (source: NIPHM, DPPQS)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-cerels/ipm-strategies-for-wheat/wheat-crop-stage-wise-ipm?lgn=en",
+  "evidence_quote": "Apply well rotten farm yard manure only to discourage termite infestation.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "tip-20",
+  "text_hi": "गर्मी में गहरी जुताई करें। धूप और पक्षी मिट्टी में छिपे कीट ख़त्म करने में मदद करते हैं।",
+  "fact_en": "Deep summer ploughing exposes hibernating insects to heat and birds.",
+  "months": [
+   4,
+   5,
+   6
+  ],
+  "source_name": "Vikaspedia - Soybean guide (source: ICAR-Indian Institute of Soybean Research)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/oilseeds/a-comprehensive-guide-to-soybean-cultivation?lgn=en",
+  "evidence_quote": "Deep ploughing during summer facilitates exposing the hibernating insects to extreme heat and predatory birds.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ },
+ {
+  "id": "tip-21",
+  "text_hi": "चने के खेत में पक्षियों के बैठने के लिए T जैसी खूँटियाँ लगाएँ। पक्षी इल्लियाँ खा जाते हैं।",
+  "fact_en": "Bird perches in chickpea let predatory birds feed on pests; remove them at maturity.",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "source_name": "NIPHM / DPPQS - IPM Package for Chickpea",
+  "source_url": "https://niphm.gov.in/IPMPackages/Chickpea.pdf",
+  "evidence_quote": "Installation of bird perchers for predatory birds.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": "Remove perches at maturity (same package)."
+ },
+ {
+  "id": "tip-22",
+  "text_hi": "जानवरों के लिए बचा हरा चारा धूप में सुखाकर रख लें। कमी के दिनों में काम आएगा।",
+  "fact_en": "Surplus green fodder should be sun dried and stored for shortage periods.",
+  "months": [
+   12,
+   1,
+   2
+  ],
+  "source_name": "Vikaspedia - Cattle management calendar (source: Dept. of Animal Husbandry, GoI)",
+  "source_url": "https://agriculture.vikaspedia.in/viewcontent/agriculture/livestock/cattle-buffalo/calendar-of-activities-for-cattle-management?lgn=en",
+  "evidence_quote": "If there are adequate quantities of green fodder still available after feeding the animals, this must be dried in the sun and stored for periods of shortage.",
+  "last_checked": "2026-12-24",
+  "reviewed": true,
+  "note": ""
+ }
+]

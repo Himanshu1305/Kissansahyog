@@ -182,26 +182,26 @@ test('loader: no keys -> []; function missing (404 / PGRST202) -> []; ok -> rows
 const run = (date, loaders, env = {}) => { const fx = loadFixture('normal', date); return generate({ date, draft: false, data: DATA, loaders: { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }), ...loaders }, nowIso: `${date}T01:00:00Z`, env }) }
 
 test('generator: answers are used, reported, and the post is built', async () => {
-  const r = await run('2026-12-04', { kvk: async () => [PMFBY] })
+  const r = await run('2027-01-05', { kvk: async () => [PMFBY] }) // Batch 31: a last date leads the post in its final week
   assert.ok(r.report.includes('kvk: pmfby-rabi last date = 2027-01-10'), r.report)
-  assert.ok(r.message.includes('10 जनवरी'), 'the Friday how-to shows the KVK date')
+  assert.ok(r.message.includes('10 जनवरी'), 'the deadline lead shows the KVK date')
   assert.deepEqual(r.warnings.filter((w) => /kvk/.test(w)), [])
 })
 
 test('generator: a failing loader leaves the post on the repo data and adds ONE warning (also to the summary list)', async () => {
-  const r = await run('2026-12-04', { kvk: async () => { throw new Error('http 500') } })
+  const r = await run('2026-12-28', { kvk: async () => { throw new Error('http 500') } })
   assert.ok(r.message.includes('31 दिसंबर'))
   const w = r.warnings.filter((x) => /kvk/.test(x)); assert.equal(w.length, 1); assert.match(w[0], /^WARNING kvk: the saved KVK answers could not be read \(http 500\)/)
   assert.ok(r.report.includes(w[0]))
 })
 
 test('generator: a bad row is ignored with a warning; MORNING_CONTENT=off never calls the loader; no loader = no change', async () => {
-  const bad = await run('2026-12-04', { kvk: async () => [row('x', 'date', 'pmfby-rabi', { date: 'nope' })] })
+  const bad = await run('2026-12-28', { kvk: async () => [row('x', 'date', 'pmfby-rabi', { date: 'nope' })] })
   assert.ok(bad.message.includes('31 दिसंबर')); assert.equal(bad.warnings.filter((x) => /kvk/.test(x)).length, 1)
   let called = 0
-  await run('2026-12-04', { kvk: async () => { called++; return [PMFBY] } }, { MORNING_CONTENT: 'off' })
+  await run('2026-12-28', { kvk: async () => { called++; return [PMFBY] } }, { MORNING_CONTENT: 'off' })
   assert.equal(called, 0)
-  const none = await run('2026-12-04', {})
+  const none = await run('2026-12-28', {})
   assert.ok(none.message.includes('31 दिसंबर')); assert.deepEqual(none.warnings.filter((x) => /kvk/.test(x)), [])
 })
 

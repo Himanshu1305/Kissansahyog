@@ -1605,3 +1605,10 @@ SHIP_RETRY, CLOSE_REPORT, `evidence/prod-live/RESULT.md`), `src/features/guide/`
 - Admins sign in with e-mail only: app_sessions.via = 'email' for e-mail sign-ins; require_admin_session, require_admin and ks_session_admin need such a session; a trigger stops a profile without an e-mail login from being admin. Mobile logins of an admin get "admin_email_required".
 - People tab: "Make admin" for accounts with an e-mail (admin_grant_admin: any admin makes an editor, only a super makes a super). The people list now also returns the e-mail.
 - Ship: docs/review/batch30/SHIP.md (SQL first, then ship-30.sh, ship-prod-30.sh).
+
+## Batch 31 - state as of this ship (morning post redesign, built 24 Dec 2026)
+- Branches release-31a (runway, frozen irrigation line, MSP date, one weather line, one link) and release-31b (new post). Ship: docs/review/batch31/SHIP-31A.md, SHIP-31B.md.
+- Post order: greeting, date, weather and field advice (lib/advice.js), then ONE lead (lib/lead.js) or weekday theme (lib/themes.js), crop-stage line (lib/cropStage.js), mandi medians, one tagged link, tomorrow's teaser. Target 1100, hard 1400.
+- Data in data/morning: weather-advice, crop-stage, gyaan-farm, saving-tips, kahawat, pest-signs, manual-lead, expert-advice, places (.json). Only reviewed:true posts. Tables and sources in docs/review/batch31/.
+- `MORNING_CONTENT=off` still gives the pre-31 post (lib/composeLegacy.js).
+- No database change. Open: founder/KVK to read the builder-added items; a crop-stage check by KVK Sagar; scheme/money files run to 31 Mar 2027.

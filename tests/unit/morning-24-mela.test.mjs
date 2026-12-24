@@ -16,9 +16,9 @@ const day = async (date, { env = {}, draft = false, data = DATA } = {}) => {
 const fair = (n, o = {}) => ({ id: `f${n}`, kind: 'fair', title_hi: `मेला${n}`, date: '2027-01-09', date_to: '2027-01-11', place_hi: 'इंदौर', state: 'Madhya Pradesh', scope: 'near', reviewed: true, ...o })
 
 test('Tuesday 29 Dec 2026: the countdown block has name, place, dates, days left, the reason and the next fair line', async () => {
-  const data = { ...DATA, events: [fair(1, { why_hi: 'वजह' }), fair(2, { date: '2027-01-20', date_to: '2027-01-21' })] }
+  const data = { ...DATA, schemes: [], events: [fair(1, { why_hi: 'वजह' }), fair(2, { date: '2027-01-20', date_to: '2027-01-21' })] } // no deadline lead that day
   const r = await day('2026-12-29', { data })
-  assert.equal(r.model.slot.kind, 'mela')
+  assert.equal(r.model.theme.kind, 'mela')
   const l = r.message.split('\n'), i = l.indexOf(S.melaCountdownHeading)
   assert.ok(i > 0)
   assert.deepEqual(l.slice(i + 1, i + 7), ['मेला1 · इंदौर', '9 जनवरी से 11 जनवरी', 'सिर्फ़ 11 दिन बाकी', 'क्यों जाएँ: वजह', 'अगला मेला: मेला2 · इंदौर (20 जनवरी)', S.melaRemember])
@@ -72,7 +72,7 @@ test('festival from events.json: only the day itself, reviewed and near; far (Ch
 
 test('over the hard limit: the reminder is the LAST thing dropped, and the report names it', async () => {
   const r = await day('2027-01-02', { data: { ...DATA, events: [fair(1)] } })
-  const big = { ...r.model, tasks: ['क'.repeat(700), 'ख'.repeat(700), 'ग'.repeat(700)] }
+  const big = { ...r.model, lead: { type: 'theme' }, theme: { kind: 'gyaan', title: 'x', lines: ['क'.repeat(1500)], linkKey: 'sawaal' }, cropLine: { text_hi: 'काम' }, nearby: { lines: ['आसपास'] }, teaser: 'कल' }
   const c = compose(big)
   assert.deepEqual(c.dropped, [...DROP_STEPS, 'mela'])
   assert.ok(!c.text.includes('मेला1'))

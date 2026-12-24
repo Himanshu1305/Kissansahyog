@@ -1,4 +1,5 @@
 // Batch 21D - what the founder approved on 2026-11-10 is live-eligible; the exceptions are still blocked.
+import { showDays } from '../../scripts/morning/lib/cropStage.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -75,18 +76,19 @@ test('the unconfirmed kahawat never shows; the unverified pm-kisan and pmfby nev
   }
 })
 
-test('the calendar line is eligible live on 2026-12-02 and works after the banner date; tasks come from calendar:irrN or a static line', async () => {
+test('the calendar line is eligible live on 2026-12-02 and works after the banner date; the post itself shows the Batch 31 crop-stage line on its show days', async () => {
   for (const d of ['2026-12-02', '2026-12-05', '2027-01-10']) { const l = pickCalendarLine(DATA.cropCalendar, d); assert.ok(l, d); assert.equal(l.unreviewed, false) }
-  const date = '2026-11-14', fx = loadFixture('normal', date)
+  const wheat = DATA.cropStage.find((c) => c.id === 'wheat-first-irrigation')
+  const date = showDays(wheat)[0], fx = loadFixture('normal', date)
   const r = await generate({ date, data: DATA, nowIso: `${date}T01:00:00Z`, env: {}, loaders: { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }) } })
-  assert.equal(r.taskSource, 'calendar:irr1'); assert.match(r.message, /बोई गेहूं की पहली सिंचाई का समय अब है/); assert.equal(r.warn, null); assert.deepEqual(r.violations, [])
+  assert.equal(r.model.cropLine.id, 'wheat-first-irrigation'); assert.ok(r.message.includes(wheat.text_hi)); assert.equal(r.warn, null); assert.deepEqual(r.violations, [])
 })
 
 test('all seven sample live posts (11-17 Nov, gate on) pass lint and are under 1500 characters', async () => {
   for (let i = 0; i < 7; i++) {
     const date = addDays('2026-11-11', i), fx = loadFixture('normal', date)
     const r = await generate({ date, data: DATA, nowIso: `${date}T01:00:00Z`, env: {}, loaders: { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }) } })
-    assert.deepEqual(r.violations, [], date); assert.ok(r.message.length <= 1500, date); assert.equal(r.warn, null, date); assert.equal(weekday(date) >= 0, true)
+    assert.deepEqual(r.violations, [], date); assert.ok(r.message.length <= 1400, date); assert.equal(r.warn, null, date); assert.equal(weekday(date) >= 0, true)
   }
 })
 

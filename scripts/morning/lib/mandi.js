@@ -87,3 +87,62 @@ export function weekChange(item) {
   const older = [...item.series].reverse().find((p) => p.date <= cutoff)
   return older ? item.price - older.price : null
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Batch 31 (B4) - the daily box of the new post. Price = the median of the day's modal prices (one per market). A change is shown only
+// over markets that reported on BOTH days. No "best market", ever. summarize() above stays for the kill-switch post.
+export const BOX = {
+  crops: 3,            // lines in the box
+  preferred: ['gehun', 'chana', 'sarson'],
+  minCommon: 3,        // fewer common markets = no change figure
+  prevDays: 3,         // the previous reported day may be at most this many days back
+  outlierFactor: 1.6,  // a single market above this times the day's median is suspect (listed, never named)
+}
+
+// one price per market for a crop on a date -> Map(market -> price)
+export function marketPrices(rows, crop, date) {
+  const by = new Map()
+  for (const r of rows || []) {
+    if (r.commodity_en !== crop.mandi_en || r.price_date !== date || !(Number(r.modal_price) > 0)) continue
+    by.set(r.market, [...(by.get(r.market) || []), Number(r.modal_price)])
+  }
+  return new Map([...by].map(([m, list]) => [m, median(list)]))
+}
+
+// the change over the common markets between `date` and the newest earlier day in [date-maxBack-minBack+1, date-minBack] that has enough of them
+function commonChange(rows, crop, date, today, minBack) {
+  for (let i = minBack; i < minBack + BOX.prevDays; i++) {
+    const prevDate = addDays(date, -i)
+    const prev = marketPrices(rows, crop, prevDate)
+    const common = [...today.keys()].filter((m) => prev.has(m))
+    if (common.length < BOX.minCommon) continue
+    const now = median(common.map((m) => today.get(m))), before = median(common.map((m) => prev.get(m)))
+    return { prevDate, common: common.length, delta: now - before, prevPrice: before, pct: ((now - before) / before) * 100 }
+  }
+  return null
+}
+
+export function summarizeDivision(rows, date) {
+  const from = windowStart(WINDOW_DAYS, `${date}T12:00:00Z`)
+  const all = [], suspect = [], skipped = []
+  for (const crop of eligibleCrops(date)) {
+    const today = marketPrices(rows, crop, date)
+    if (today.size < MIN_MANDIS) { skipped.push({ crop: crop.en, reason: `only ${today.size} mandi(s) on ${date}` }); continue }
+    const price = median([...today.values()])
+    const past = [...new Set((rows || []).filter((r) => r.commodity_en === crop.mandi_en && r.price_date >= from && r.price_date < date).map((r) => r.price_date))]
+      .map((d) => marketPrices(rows, crop, d)).filter((m) => m.size >= MIN_MANDIS).map((m) => median([...m.values()]))
+    if (past.length >= 3) {
+      const med = median(past)
+      if (price < MEDIAN_BAND[0] * med || price > MEDIAN_BAND[1] * med) { suspect.push({ crop: crop.en, reason: `price ${price} outside ${MEDIAN_BAND[0]}x-${MEDIAN_BAND[1]}x of 30-day median ${med}` }); continue }
+    }
+    for (const [market, p] of today) if (p > BOX.outlierFactor * price) suspect.push({ crop: crop.en, reason: `${market} ${p} is above ${BOX.outlierFactor}x the day's median ${price}; not used in any named-mandi line` })
+    let change = commonChange(rows, crop, date, today, 1)
+    if (change && Math.abs(change.pct) > MAX_MOVE_PCT) { suspect.push({ crop: crop.en, reason: `change ${change.pct.toFixed(1)}% over common markets vs ${change.prevDate} (limit ${MAX_MOVE_PCT}%); not shown` }); change = null }
+    let week = commonChange(rows, crop, date, today, 7)
+    if (week && Math.abs(week.pct) > MAX_MOVE_PCT) week = null
+    all.push({ crop, name: crop.hi, price: Math.round(price), nMandis: today.size, date, prevDate: change?.prevDate ?? null, delta: change ? Math.round(change.delta) : null, pct: change?.pct ?? null, prevPrice: change ? Math.round(change.prevPrice) : null, common: change?.common ?? 0, weekDelta: week ? Math.round(week.delta) : null })
+  }
+  const rank = (c) => { const i = BOX.preferred.indexOf(c.crop.slug); return i < 0 ? BOX.preferred.length : i }
+  all.sort((a, b) => rank(a) - rank(b) || b.nMandis - a.nMandis || (a.crop.slug < b.crop.slug ? -1 : 1))
+  return { shown: all.slice(0, BOX.crops), extra: all.slice(BOX.crops), suspect, skipped }
+}

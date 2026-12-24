@@ -1,7 +1,7 @@
 // Batch 17A - the spoken Hindi script, built from the SAME model the written message uses (same data-date rules, same
 // reviewed/verified gates). Deterministic, no AI. Output is plain Devanagari words with only । , ! ? as marks.
 import { createHash } from 'node:crypto'
-import { S } from '../strings.hi.js'
+import { S, fmt } from '../strings.hi.js'
 import { weatherPhrase } from '../lib/weatherLine.js'
 import { divisionWeather } from '../lib/division.js'
 import { levelIndex } from '../../../src/lib/weather/rainVerdict.js'
@@ -92,7 +92,46 @@ export const DISTRICT_VOICE_MAX_GROWTH = 0.12 // the district sentence may make 
 export const DISTRICT_VOICE_MAX_CHARS = 765   // ... and never above this: at a conservative 17 characters a second that is 45 seconds (the 17E video follows the voice length)
 
 // -> { text, chars, dropped: [string], sha256 }
+// Batch 31: the new post - the weather advice (risk and action), then the theme block in full, then the prices with their date.
+export const VOICE_NEW_TARGET = [600, 850] // about 35 to 50 seconds
+function newScript(model) {
+  const d = divisionWeather(model)
+  const a = model.advice
+  const wx = [S.voiceWeather]
+  if (d) {
+    wx.push(`${fmt(S.divisionTemp, { tmin: degrees(d.tmin), tmax: degrees(d.tmax) })}।`.replace(/\u00b0C?/g, ''))
+    if (d.rainDay == null) wx.push(`${S.divisionDry}।`)
+    else wx.push(`${fmt(d.rainDay === 0 ? S.divisionRainToday : S.divisionRainTomorrow, { word: S.districtWord[d.level], mm: Math.max(1, Math.round(d.mm || 1)) })}।`)
+  }
+  const dontLine = a && a.risk && !a.reminder && a.dont ? fmt(S.voiceDont, { text: a.dont }) : null
+  if (a && a.risk) {
+    wx.push(a.ruleId === 'calm' ? a.risk : fmt(S.voiceRisk, { text: a.risk }))
+    if (!a.reminder && a.do) wx.push(fmt(S.voiceDo, { text: a.do }))
+  }
+  const lead = model.lead && model.lead.type !== 'theme' ? [S.leadTitle, ...model.lead.text_lines] : model.theme ? [model.theme.title, ...model.theme.lines] : []
+  // source names are for reading, not for the ear; a semicolon becomes a pause
+  const sourceMark = fmt(S.slotSchemeSource, { source: '' }).trim()
+  const block = lead.filter((l) => !l.startsWith(sourceMark)).map((l) => (/[।?!]\s*$/.test(l) ? l : `${l}।`)).map((l) => l.replace(/;/g, ','))
+  const crop = model.cropLine ? model.cropLine.text_hi : null
+  const m = model.mandi
+  const prices = (n) => (m && m.shown.length ? [m.isYesterday ? S.voicePricesYesterday : fmt(S.voicePrices, { date: dayMonth(m.date) }),
+    ...m.shown.slice(0, n).map((c) => `${fmt(S.voicePrice, { crop: c.name, price: rupeesPerQuintal(c.price) })}${c.delta ? `, ${fmt(c.delta > 0 ? S.voiceChangeUp : S.voiceChangeDown, { delta: rupees(Math.abs(c.delta)) })}` : ''}।`)] : [])
+  const opts = { dont: true, crop: true, crops: 3, block: block.length }
+  const build = () => speakable([S.voiceHello, fmt(S.voiceToday, { date: weekdayDate(model.date) }), ...wx.map((l) => l.replace(/;/g, ',')), ...(opts.dont && dontLine ? [dontLine] : []),
+    ...block.slice(0, opts.block), ...(opts.crop && crop ? [crop] : []), ...prices(opts.crops), CLOSING].join(' '))
+  let text = build()
+  const dropped = []
+  const steps = [['crop-line', () => { opts.crop = false }], ['dont', () => { opts.dont = false }], ['crop3', () => { opts.crops = 2 }],
+    ...block.slice(3).map(() => ['theme-line', () => { opts.block -= 1 }])]
+  for (const [step, apply] of steps) {
+    if (text.length <= VOICE_NEW_TARGET[1]) break
+    apply(); dropped.push(step); text = build()
+  }
+  return { text, chars: text.length, dropped, districtAdded: false, sha256: createHash('sha256').update(text, 'utf8').digest('hex') }
+}
+
 export function buildVoiceScript(model) {
+  if (!model.legacy && model.advice) return newScript(model)
   const wx = weatherSentences(model)
   const item = itemSentence(model, wx.usedTask)
   const dist = districtSentence(model.districts)

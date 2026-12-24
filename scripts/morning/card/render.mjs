@@ -3,6 +3,7 @@
 // one scheme/task box, one tip box, dark footer). All data comes from the same model the written message uses.
 import { readFileSync } from 'node:fs'
 import { chromium } from '@playwright/test'
+import { divisionWeather } from '../lib/division.js'
 import { S, fmt } from '../strings.hi.js'
 import { skyGroup } from '../lib/weather.js'
 import { weatherPhrase } from '../lib/weatherLine.js'
@@ -70,6 +71,23 @@ function districtStrip(items) {
   }
 }
 
+// Batch 31: the card of the new post - the headline of the day (lead or theme), the weather advice and the mandi lines.
+const plain = (t) => String(t).replace(/[*_]/g, '').replace(/^[^\p{L}\p{N}"(]+/u, '').trim()
+function newBoxes(model) {
+  const lead = model.lead && model.lead.type !== 'theme' ? { title: S.leadTitle, lines: model.lead.text_lines } : model.theme ? { title: model.theme.title, lines: model.theme.lines } : null
+  const scheme = lead ? { icon: '', title: plain(lead.title), body: lead.lines.slice(0, 2).map(plain).join(' \u00b7 ') } : null
+  const a = model.advice
+  const advice = a && a.risk ? [a.risk, a.reminder ? '' : a.do].filter(Boolean).join(' ') : ''
+  const tip = advice ? { icon: '', title: plain(S.adviceHeading), body: advice } : null
+  return { scheme, tip }
+}
+function adviceWeather(model) {
+  const box = weatherBox(model, () => true)
+  if (!box) return null
+  return { ...box, line2: '' }
+}
+const districtsDiffer = (model) => { const d = divisionWeather(model); return !!d && (d.spread >= 4 || d.rainDay != null) }
+
 // model = the compose model (see run.mjs); only sections with data are included, the layout stays complete without them.
 export function cardData(model) {
   const m = model.mandi
@@ -82,17 +100,18 @@ export function cardData(model) {
     }
   })
   const label = m && !m.isYesterday ? fmt(S.cardOldNote, { date: `${Number(m.date.slice(8))} ${S.months[Number(m.date.slice(5, 7)) - 1]}` }) : ''
-  const { scheme, tip } = infoBoxes(model)
+  const fresh = !model.legacy && model.advice
+  const { scheme, tip } = fresh ? newBoxes(model) : infoBoxes(model)
   const d = new Date(`${model.date}T00:00:00Z`)
   return {
     brand: S.cardBrand,
     greeting: `🙏 ${S.cardGreeting}`,
     dateText: fmt(S.cardSub, { day: S.weekdays[d.getUTCDay()], d: d.getUTCDate(), m: S.months[d.getUTCMonth()] }),
-    weather: weatherBox(model, (t) => [scheme && scheme.body, tip && tip.body].includes(t)),
+    weather: fresh ? adviceWeather(model) : weatherBox(model, (t) => [scheme && scheme.body, tip && tip.body].includes(t)),
     priceTitle: `📊 ${fmt(S.cardPriceTitle, { unit: S.cardUnit, date: m ? dm(m.date) : '' })}`,
     prices,
     priceNote: label,
-    districts: districtStrip(model.districts),
+    districts: fresh && !districtsDiffer(model) ? null : districtStrip(model.districts),
     scheme, tip,
     noData: S.cardNoData,
     footer: S.cardFooter,

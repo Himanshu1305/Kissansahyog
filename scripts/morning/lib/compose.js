@@ -1,8 +1,6 @@
 // Builds message.txt from a model of already-computed facts, applies the size caps and the lint.
 import { S, fmt } from '../strings.hi.js'
 import { strings } from '../../../src/lib/i18n/strings.js'
-import { mspFor, procurementFor, seasonShort } from './msp.js'
-import { trendHeadline } from './mandi.js'
 import { neutralSky } from './weatherLine.js'
 import { BANNED, BANNED_EN, RE_JI } from './lintWords.js'
 import { divisionWeather } from './division.js'
@@ -12,8 +10,8 @@ import { compose as composeLegacy } from './composeLegacy.js'
 // The KVK Sagar number is the site's own constant (src/lib/i18n/strings.js res_card_offices_1); never retyped here.
 export const KVK_PHONE = (strings.res_card_offices_1.hi.match(/\d{5}-\d{6}/) || [''])[0]
 
-export const TARGET_CHARS = 1200
-export const HARD_CHARS = 1500
+export const TARGET_CHARS = 1100
+export const HARD_CHARS = 1400
 
 const epochDays = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86400000)
 const dateLabel = (iso) => fmt(S.dataDateLabel, { d: Number(iso.slice(8)), m: S.months[Number(iso.slice(5, 7)) - 1] })
@@ -49,48 +47,6 @@ export function pickBlessing(lines, date, draft) {
   return ok.length ? ok[epochDays(date) % ok.length] : null
 }
 
-function mandiLines(model, opts) {
-  const m = model.mandi
-  if (!m || !m.shown.length) return { text: S.mandiNone, msp: [], belowAny: false }
-  const header = m.isYesterday ? S.mandiHeader : fmt(S.mandiHeaderOld, { date: dateLabel(m.date) })
-  const shown = m.shown.slice(0, opts.crops)
-  const out = [header]
-  const msp = []
-  let belowAny = false, procLines = [], best = null
-  for (const [i, it] of shown.entries()) {
-    const arrow = it.delta == null ? '' : it.delta > 0 ? S.mandiArrowUp : it.delta < 0 ? S.mandiArrowDown : S.mandiArrowFlat
-    const delta = it.delta == null || it.delta === 0 ? '' : `₹${rupees(Math.abs(it.delta))}`
-    out.push(fmt(S.mandiLine, { crop: it.name, price: rupees(it.price), arrow, delta }).replace(/ +$/, ''))
-    if (i === 0 && it.best) best = fmt(S.mandiBest, { crop: it.name, market: it.best.market, price: rupees(it.best.price) })
-    // Batch 17D: the MSP gap of this crop goes right under its price (one entry per crop)
-    const ref = mspFor(it.crop.mandi_en, it.crop.season, m.date, model.mspEntries)
-    if (!ref) continue
-    const gap = it.price - ref.msp
-    if (gap < 0) {
-      belowAny = true
-      const w = procurementFor(it.crop.mandi_en, m.date, model.procurement)
-      if (w) procLines.push(fmt(S.procurementActive, { details: w.details_hi || fmt(S.procurementUntil, { crop: it.name, date: dateLabel(w.end) }) }))
-    }
-    const line = fmt(gap < 0 ? S.mspBelow : gap > 0 ? S.mspAbove : S.mspAt, { season: seasonShort(ref.label), gap: rupees(Math.abs(gap)) })
-    msp.push(line); out.push(line)
-  }
-  if (best) out.push(best)
-  if (procLines.length) out.push(...procLines.map((l) => S.noteMark + l))
-  else if (belowAny) out.push(S.noteMark + fmt(S.procurementAsk, { phone: KVK_PHONE }))
-  return { text: out.join('\n'), msp, belowAny }
-}
-
-function rujhanBlock(model) {
-  const m = model.mandi
-  if (!m || !m.shown.length) return null
-  const top = trendHeadline(m.shown)
-  if (!top) return null
-  const key = top.direction === 'up' ? S.rujhanUp : top.direction === 'down' ? S.rujhanDown : S.rujhanMixed
-  const lines = [S.rujhanHeader, fmt(key, { crop: top.item.name })]
-  lines.push(`_${S.rujhanDisclaimer}_`)
-  return lines.join('\n')
-}
-
 // Batch 18: the six-district section. items = buildDistrictSummaries() output. One heading, one line per district (fixed order), one closing line.
 export function districtBlock(items) {
   const lines = [S.districtHeading]
@@ -104,94 +60,139 @@ export function districtBlock(items) {
 }
 const RAINY = ['light', 'moderate', 'heavy']
 
-// Batch 31: one block for the whole division. A district is named only when the minimums differ by 4 degrees or more;
-// "pala" only as a risk at 4 degrees or below; "IMD" never appears unless a real official warning text was supplied.
-export function weatherBlock(model) {
+// The tithi is on the date line only on Ekadashi, Purnima, Amavasya and on a verified festival day.
+export const showTithi = (tithi, festival) => !!tithi && (!!festival || tithi.n === 15 || tithi.n === 30 || tithi.idx === 10)
+
+// Batch 31 (Part W): the expert block. It is always there: the real weather in one line, one risk, what to do, and what not to do.
+export function weatherBlock(model, opts = {}) {
   const d = divisionWeather(model)
-  const warning = model.officialWarning || null
-  if (!d && !warning) return null
-  const lines = [S.divisionHeading]
-  if (warning) lines.push(fmt(S.officialWarningLine, { text: warning.text_hi }))
-  if (d) {
+  const a = model.advice || null
+  const lines = [S.adviceHeading]
+  if (!d) lines.push(S.adviceFallback)
+  else {
     const sky = d.code == null ? null : S.sky[neutralSky(d.code)]
     const temp = fmt(sky ? S.divisionLine : S.divisionTemp, { sky, tmin: d.tmin, tmax: d.tmax })
     const rain = d.rainDay == null ? S.divisionDry
       : fmt(d.rainDay === 0 ? S.divisionRainToday : S.divisionRainTomorrow, { word: S.districtWord[d.level], mm: Math.max(1, Math.round(d.mm || 1)) })
     lines.push(fmt(S.divisionSentence, { temp, rain }))
     if (d.coldest) lines.push(fmt(S.divisionColdest, { name: d.coldest.nameHi, tmin: d.coldest.tmin }))
-    if (d.pala) lines.push(fmt(S.palaLine, { tmin: d.tmin }))
+  }
+  if (a && a.risk) {
+    if (a.reminder) lines.push(fmt(S.adviceRemember, { text: a.risk }))
+    else {
+      lines.push(a.ruleId === 'calm' ? a.risk : fmt(S.adviceRisk, { text: a.risk }))
+      if (a.do) lines.push(fmt(S.adviceDo, { text: a.do }))
+      if (a.dont && opts.dont !== false) lines.push(fmt(S.adviceDont, { text: a.dont }))
+      if (a.also && opts.also !== false) lines.push(fmt(S.adviceAlso, { text: a.also.risk }))
+    }
+  }
+  for (const e of model.expert || []) {
+    lines.push(e.text_hi)
+    lines.push(fmt(S.expertSource, { who: e.who }))
   }
   return lines.join('\n')
 }
 
-// Batch 31: what leads the post decides the ONE link. -> { key, lead }
+export function themeBlock(model) {
+  const lead = model.lead
+  if (lead && lead.type !== 'theme') return [S.leadTitle, ...lead.text_lines].join('\n')
+  return model.theme ? [model.theme.title, ...model.theme.lines].join('\n') : null
+}
+
+export function mandiBox(model, opts = {}) {
+  const m = model.mandi
+  if (!m || !m.shown.length) return S.mandiNone
+  const out = [fmt(m.isYesterday ? S.boxHeader : S.boxHeaderOld, { date: dateLabel(m.date) })]
+  for (const c of m.shown.slice(0, opts.crops ?? 3)) {
+    const change = c.delta == null ? '' : c.delta === 0 ? S.boxSame : fmt(S.boxChange, { arrow: c.delta > 0 ? S.mandiArrowUp : S.mandiArrowDown, delta: rupees(Math.abs(c.delta)) })
+    out.push(fmt(S.boxLine, { crop: c.name, price: rupees(c.price), n: c.nMandis, change }))
+  }
+  return out.join('\n')
+}
+
+// What the theme block is about decides the ONE link. -> { key, lead, path }
 export function linkFor(model) {
-  const d = divisionWeather(model)
-  if (model.officialWarning || (d && d.pala)) return { key: 'weather', lead: 'weather' }
-  const slot = model.slot
-  if (slot && slot.linkKey) return { key: slot.linkKey, lead: slot.lead || slot.linkKey }
-  if (model.mela) return { key: 'mela', lead: 'mela' }
-  if (model.mandi && model.mandi.shown.length) return { key: 'mandi', lead: 'mandi' }
+  const lead = model.lead
+  if (lead && lead.type !== 'theme') return { key: lead.linkPath || lead.linkKey, lead: lead.type }
+  const t = model.theme
+  if (t) return { key: t.linkPath || t.linkKey, lead: t.kind }
   return { key: 'weather', lead: 'weather' }
 }
 
 export function render(model, opts) {
   const blocks = []
-  const head = [S.greeting, dateLine(model.date, model.tithi)]
+  const head = [S.greeting, dateLine(model.date, showTithi(model.tithi, model.festival) ? model.tithi : null)]
   if (model.festival) head.push(fmt(S.festival, { name: model.festival.name_hi }))
-  if (model.blessing) head.push(`_${model.blessing.text_hi}_`)
   if (model.pollYesterday) head.push(model.pollYesterday.label ? fmt(S.pollYesterday, { pct: model.pollYesterday.pct, answer: model.pollYesterday.label }) : fmt(S.pollYesterdayShort, { pct: model.pollYesterday.pct }))
   blocks.push(head.join('\n'))
-
-  const wb = weatherBlock(model)
-  if (wb) blocks.push(wb)
-  const tasks = (model.tasks || []).slice(0, opts.tasks)
-  if (tasks.length) blocks.push([S.workHeader, ...tasks.map((t, i) => fmt(S.workItem, { n: i + 1, text: t }))].join('\n'))
-
-  blocks.push(mandiLines(model, opts).text)
-  if (opts.rujhan) { const r = rujhanBlock(model); if (r) blocks.push(r) }
-  if (opts.slot && model.slot) blocks.push(model.slot.lines.join('\n'))
-  if (opts.mela && model.mela) blocks.push(model.mela.lines.join('\n')) // Batch 31: only the 7-day / 1-day fair reminder
+  blocks.push(weatherBlock(model, opts))
+  const tb = themeBlock(model)
+  if (tb) blocks.push(tb)
+  if (model.mela && opts.mela !== false) blocks.push(model.mela.lines.join('\n')) // the 7-day / 1-day fair reminder
+  if (opts.cropLine && model.cropLine) blocks.push([S.cropLineHeading, model.cropLine.text_hi].join('\n'))
+  blocks.push(mandiBox(model, opts))
+  if (opts.nearby && model.nearby) blocks.push(model.nearby.lines.join('\n'))
   const link = linkFor(model)
-  blocks.push([fmt(S.linkLine, { url: buildLink({ ...link, date: model.date }) }), S.closing1].join('\n'))
+  const foot = [fmt(S.linkLine, { url: buildLink({ ...link, date: model.date }) })]
+  if (opts.teaser && model.teaser) foot.push(fmt(S.teaser, { text: model.teaser }))
+  if (model.hasPoll) foot.push(S.closing1)
+  blocks.push(foot.join('\n'))
   return blocks.join('\n\n')
 }
 
-// Drop order when over the hard limit: rotating slot, next-two-days weather line, bhav ka rujhan, third task, fourth crop (then, Batch 24, the fair section LAST: the founder wants it kept).
-export const DROP_STEPS = ['slot', 'rujhan', 'task3', 'crop4']
-export const LAST_STEP = 'mela' // Batch 24: dropped after every step above (DROP_STEPS itself is unchanged)
+// Drop order when over the hard limit (B1): the nearby block, the crop-stage line, the teaser, the 3rd mandi line, the "do not" line.
+export const DROP_STEPS = ['nearby', 'cropLine', 'teaser', 'crop3', 'dont']
 export function compose(model) {
   if (model.legacy) return composeLegacy(model) // MORNING_CONTENT=off: the whole post as it was before Batch 31
-  const opts = { slot: true, rujhan: true, tasks: 3, crops: 4, mela: true }
+  const opts = { nearby: true, cropLine: true, teaser: true, crops: 3, dont: true, also: true }
   const dropped = []
   let text = render(model, opts)
-  for (const step of [...DROP_STEPS, ...(model.mela ? [LAST_STEP] : [])]) {
+  for (const step of DROP_STEPS) {
     if (text.length <= HARD_CHARS) break
-    if (step === 'slot') opts.slot = false
-    else if (step === 'rujhan') opts.rujhan = false
-    else if (step === 'task3') opts.tasks = 2
-    else if (step === 'crop4') opts.crops = 3
-    else if (step === 'mela') opts.mela = false
+    if (step === 'crop3') opts.crops = 2
+    else if (step === 'dont') { opts.dont = false; opts.also = false }
+    else opts[step] = false
     dropped.push(step)
+    text = render(model, opts)
+  }
+  if (text.length > HARD_CHARS && model.mela) { // the fair reminder is the last thing to go
+    opts.mela = false
+    dropped.push('mela')
     text = render(model, opts)
   }
   return { text, chars: text.length, dropped, opts, overTarget: text.length > TARGET_CHARS, overHard: text.length > HARD_CHARS }
 }
 
-// ---- lint (section 6). Returns the list of violations; the CLI and the tests fail on any.
-const DISCLAIMER = S.rujhanDisclaimer
-export function lint(text) {
+// ---- lint. Returns the list of violations; the CLI and the tests fail on any.
+const ALLOWED = [S.rujhanDisclaimer, S.kahawatNotForecast] // fixed sentences that contain a word of the banned list
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const DOSE = new RegExp(`\\d\\s*(?:${S.doseUnits.map(esc).join('|')})(?![A-Za-z\\u0900-\\u097f])`, 'i')
+// the words alone (also used on a manual lead before it is accepted)
+export function lintWords(text, { warning = false, expert = false } = {}) {
   const bad = []
-  const t = text.split(DISCLAIMER).join('') // the fixed disclaimer is explicitly allowed
+  let t = String(text)
+  for (const a of ALLOWED) t = t.split(a).join('')
   for (const w of BANNED) if (t.includes(w)) bad.push(`banned phrase: ${w}`)
   for (const r of BANNED_EN) if (r.test(t)) bad.push(`banned phrase: ${r}`)
   if (RE_JI.test(t)) bad.push('standalone ji')
+  const low = t.toLowerCase()
+  for (const w of S.bestPriceWords) if (low.includes(w.toLowerCase())) bad.push(`best-price wording: ${w}`)
+  if (!warning) for (const w of S.imdWords) if (t.replace(/kissansahyog\.com\S*/g, '').includes(w)) bad.push(`IMD named without an official warning: ${w}`)
+  for (const w of S.chemicalWords) if (low.includes(w.toLowerCase())) bad.push(`chemical name: ${w}`)
+  if (DOSE.test(t)) bad.push('a dose or quantity')
+  if (!expert && t.includes(S.expertPhrase)) bad.push('expert-review phrase without an expert record')
+  return bad
+}
+
+export function lint(text, opts = {}) {
+  const legacy = !text.includes('utm_source=') // the kill-switch post keeps its old shape and old rules
+  const bad = lintWords(text, opts).filter((b) => !legacy || /^(banned phrase|standalone ji)/.test(b))
   const links = text.match(/kissansahyog\.com\/?[^\s]*/g) || []
-  // the one-link rule is for the Batch 31 post (tagged links); the kill-switch post keeps its old shape
-  if (text.includes('utm_source=') && links.length > 1) bad.push(`more than one link (${links.length})`)
+  if (!legacy && links.length > 1) bad.push(`more than one link (${links.length})`)
   const first = text.split('\n')[0]
   if (first !== S.greeting) bad.push('greeting is not the exact required text')
   if (/\b0?\d{10}\b|\b[6-9]\d{9}\b/.test(text.replace(KVK_PHONE, ''))) bad.push('phone number other than the KVK constant')
-  if (text.length > HARD_CHARS) bad.push(`over hard limit (${text.length} > ${HARD_CHARS})`)
+  const limit = legacy ? 1500 : HARD_CHARS
+  if (text.length > limit) bad.push(`over hard limit (${text.length} > ${limit})`)
   return bad
 }

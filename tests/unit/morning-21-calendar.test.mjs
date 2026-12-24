@@ -1,5 +1,6 @@
 // Batch 21B - the task line says what comes AFTER sowing: a rolling cohort line computed from dates (irrigation stages irr1, irr2, irr3) and two static lines.
 // Irrigation (cohort) lines are hidden when the 48-hour rain level is light or higher; rain_hold is shown instead. Static lines are never hidden.
+import { showDays } from '../../scripts/morning/lib/cropStage.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -230,31 +231,32 @@ test('rain: no forecast (verdict null) cannot know about rain, so the cohort lin
   assert.ok(isCohort(pickCalendarLine(REVIEWED, d, { verdict: null })))
 })
 
-// ---- end to end through generate()
-const run = async (date, { tomorrowMm = 0, draft = false, data } = {}) => {
+// ---- end to end through generate(). Batch 31: the post takes its crop line from crop-stage.json, not from the calendar stages.
+const run = async (date, { tomorrowMm = 0, draft = false, data = loadData() } = {}) => {
   const fx = loadFixture('normal', date)
   const w = { ...fx.weather, days: fx.weather.days.map((d, i) => ({ ...d, rainMm: i === 1 ? tomorrowMm : d.rainMm, rainProb: i === 1 && tomorrowMm > 0 ? 70 : d.rainProb })) }
-  return generate({ date, draft, data: data || { ...loadData(OLD_DATA_DIR), cropCalendar: REVIEWED }, loaders: { weather: async () => w, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }) }, nowIso: `${date}T01:00:00Z`, env: {} })
+  return generate({ date, draft, data, loaders: { weather: async () => w, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }) }, nowIso: `${date}T01:00:00Z`, env: {} })
 }
-test('end to end: cohort line on a dry day; rain_hold when the 48-hour rain is light or more (report says so); drizzle keeps the cohort line', async () => {
-  const date = nextDay('2026-12-10', notThird)
+const WHEAT = loadData().cropStage.find((c) => c.id === 'wheat-first-irrigation')
+test('end to end: irrigation line on a dry day; hidden when the 48-hour rain is light or more (report says so); drizzle keeps it', async () => {
+  const date = showDays(WHEAT)[1]
   const dry = await run(date)
-  assert.equal(dry.model.verdict.windows.h48.level, 'dry'); assert.match(dry.message, /बोई गेहूं की .* सिंचाई का समय अब है/); assert.match(dry.report, /rules fired: calendar:irr\d/)
+  assert.equal(dry.model.verdict.windows.h48.level, 'dry'); assert.ok(dry.message.includes(WHEAT.text_hi))
   const wet = await run(date, { tomorrowMm: 6 })
   assert.ok(LEVELS.indexOf(wet.model.verdict.windows.h48.level) >= LEVELS.indexOf('light'))
-  assert.ok(!/सिंचाई का समय अब है/.test(wet.message)); assert.match(wet.report, /irrigation line hidden \(irr\d\)/)
-  assert.ok(wet.message.includes(HOLD) || wet.message.includes(S01) || wet.message.includes(S02) || wet.taskSource === null)
-  assert.deepEqual(wet.violations, []); assert.ok(wet.message.length <= 1500)
+  assert.ok(!wet.message.includes(WHEAT.text_hi)); assert.match(wet.report, /irrigation line hidden \(wheat-first-irrigation\)/)
+  assert.deepEqual(wet.violations, []); assert.ok(wet.message.length <= 1400)
   const drizzle = await run(date, { tomorrowMm: 1.5 })
-  assert.equal(drizzle.model.verdict.windows.h48.level, 'drizzle'); assert.match(drizzle.message, /सिंचाई का समय अब है/)
+  assert.equal(drizzle.model.verdict.windows.h48.level, 'drizzle'); assert.ok(drizzle.message.includes(WHEAT.text_hi))
 })
 
-test('end to end: live gate - the real seeded calendar (all unreviewed) shows nothing from the calendar; --draft shows the cohort line with the WARNING ids', async () => {
-  const date = nextDay('2026-12-02', notThird)
-  const live = await run(date, { data: loadData(OLD_DATA_DIR) })
-  assert.equal(live.taskSource, null); assert.ok(!/सिंचाई का समय अब है/.test(live.message)); assert.equal(live.warn, null)
-  const draft = await run(date, { draft: true, data: loadData(OLD_DATA_DIR) })
-  assert.match(draft.message, /सिंचाई का समय अब है/); assert.match(draft.warn, /calendar:sowing_dates, calendar:irr1/)
+test('end to end: live gate - an unreviewed crop-stage item never shows; --draft shows it with the WARNING id', async () => {
+  const date = showDays(WHEAT)[1]
+  const data = { ...loadData(), cropStage: [{ ...WHEAT, reviewed: false }] }
+  const live = await run(date, { data })
+  assert.equal(live.model.cropLine, null); assert.ok(!live.message.includes(WHEAT.text_hi)); assert.equal(live.warn, null)
+  const draft = await run(date, { data, draft: true })
+  assert.ok(draft.message.includes(WHEAT.text_hi)); assert.match(draft.warn, /crop-stage:wheat-first-irrigation/)
 })
 
 test('S01 and S02 are plain static lines (no dates computed) and are not irrigation lines', () => {

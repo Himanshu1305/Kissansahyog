@@ -1,4 +1,5 @@
 // Batch 31 Part A - runway warning (A1), MSP date (A3), one weather line for the division (A4), one tagged link (A6), provider label (A7).
+import { buildAdvice } from '../../scripts/morning/lib/advice.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -45,7 +46,7 @@ test('A3: the MSP date is 30 September 2026 in the data and on the site, never 1
 test('A4: a dry day is one line with sky and the real minimum and maximum; no district lines', async () => {
   const r = await day('2026-12-28', { loaders: { districts: async () => [] } })
   const block = weatherBlock(await withDistricts([9, 10, 11]))
-  assert.equal(block.split('\n').length, 2)
+  assert.equal(block.split('\n').length, 3, 'heading, the weather line, one calm line')
   assert.ok(block.includes('9') && block.includes('24'))
   assert.ok(!block.includes('ज़िला'), 'a spread under 4 degrees names no district')
   assert.ok(!r.message.includes(S.districtHeading))
@@ -57,8 +58,9 @@ test('A4: a spread of 4 degrees names the coldest district; 3 does not', async (
   assert.equal(divisionWeather(await withDistricts([7, 10])).coldest, null)
 })
 
-test('A4: the pala line at 4 degrees or below, not at 5; it names a risk and never IMD', async () => {
-  const at4 = weatherBlock(await withDistricts([4, 9])), at5 = weatherBlock(await withDistricts([5, 9]))
+test('A4: the frost line at 4 degrees or below, not at 5; it names a risk and never IMD', async () => {
+  const block = async (mins) => { const m = await withDistricts(mins); return weatherBlock({ ...m, advice: buildAdvice(m, DATA.weatherAdvice) }) }
+  const at4 = await block([4, 9]), at5 = await block([5, 9])
   assert.ok(at4.includes('पाले का खतरा')); assert.ok(!at5.includes('पाले का खतरा'))
   assert.doesNotMatch(at4, /IMD|आईएमडी|मौसम विभाग/)
 })
@@ -66,7 +68,7 @@ test('A4: the pala line at 4 degrees or below, not at 5; it names a risk and nev
 test('A4: a supplied official warning is shown and leads the link; without one there is no warning line', async () => {
   const warn = await day('2026-12-28', { loaders: { warnings: async () => ({ text_hi: 'परीक्षण चेतावनी', source_name: 'test' }) } })
   assert.ok(warn.message.includes('परीक्षण चेतावनी'))
-  assert.ok(warn.message.includes('utm_campaign=morning_weather'))
+  assert.ok(warn.message.includes('kissansahyog.com/mausam?') && warn.message.includes('utm_campaign=morning_warning'))
   assert.match(warn.report, /official warning: supplied/)
   const none = await day('2026-12-28')
   assert.match(none.report, /official warning: none supplied/)

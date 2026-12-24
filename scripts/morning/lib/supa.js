@@ -34,6 +34,14 @@ export async function fetchMandiRows({ url, key, fetchImpl = fetch, endDate }) {
   throw new Error('mandi read failed')
 }
 
+// Batch 31: the published farmer questions, the same public rows the /sawaal pages read
+export async function loadSawaal({ url, key, fetchImpl = fetch }) {
+  if (!url || !key) return []
+  const p = await getPage(url, key, fetchImpl, 'kisan_sawaal?select=id,slug,question_hi,answer_hi,season&is_published=eq.true&slug=not.is.null&order=id.asc', 0)
+  if (!p.ok || !Array.isArray(p.body)) throw new Error(`http ${p.status}`)
+  return p.body
+}
+
 export async function rpc({ url, key, fetchImpl = fetch, name, args }) {
   const r = await fetchImpl(`${url}/rest/v1/rpc/${name}`, { method: 'POST', headers: { ...headers(key), 'Content-Type': 'application/json' }, body: JSON.stringify(args) })
   const text = await r.text()

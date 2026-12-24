@@ -15,6 +15,7 @@ import { fileCounts, statusRows, main as statusMain } from '../../scripts/mornin
 import { buildVoiceScript } from '../../scripts/morning/voice/voiceScript.mjs'
 import { cardData, renderCard } from '../../scripts/morning/card/render.mjs'
 import { districtLoader, crlf } from './helpers/morning18.mjs'
+import { showDays } from '../../scripts/morning/lib/cropStage.js'
 import { OLD_DATA_DIR } from './helpers/contentOff.mjs'
 
 const j = (f) => JSON.parse(readFileSync(`data/morning/${f}`, 'utf8'))
@@ -127,27 +128,18 @@ test('the PM-किसान and फसल बीमा seeds: window, who_hi fo
   assert.equal(fb.howto.last_date, '2026-12-31'); assert.equal(fb.verified, true) /* Batch 28: approved by the founder 2026-11-27 on one source */; assert.equal(fb.howto.where_hi, 'बैंक या CSC')
 })
 
-// ---- length
-test('length: the worst case (6 districts, 4 crops, longest slot, 3 tasks) stays within 1500 and the drop order is unchanged', async () => {
-  assert.deepEqual(DROP_STEPS, ['slot', 'rujhan', 'task3', 'crop4']) // Batch 31: no next-days weather line, no district section to drop; assert.equal(TARGET_CHARS, 1200); assert.equal(HARD_CHARS, 1500)
+// ---- length (Batch 31: target 1100, hard 1400)
+test('length: the worst case (6 districts, rain, very long theme) stays within 1400 and the drop order holds', async () => {
+  assert.deepEqual(DROP_STEPS, ['nearby', 'cropLine', 'teaser', 'crop3', 'dont']); assert.equal(TARGET_CHARS, 1100); assert.equal(HARD_CHARS, 1400)
   const long = (n) => `${'वाक्य '.repeat(Math.ceil(n / 6))}`.slice(0, n)
-  const data = {
-    ...DATA,
-    lines: { ...DATA.lines, kahawat: [1, 2, 3, 4].map((n) => ({ id: `kx${n}`, text_hi: long(130), meaning_hi: long(130), source_name: long(60), reviewed: true })) },
-    cropCalendar: { ...CAL, sowing_dates: { ...CAL.sowing_dates, reviewed: true }, stages: CAL.stages.map((x) => ({ ...x, reviewed: true })), static: [{ id: 'sx', from: '2026-10-01', to: '2026-12-31', text_hi: long(140), reviewed: true }] },
-  }
   const fx = loadFixture('rain-f4')
-  const r = await generate({ date: fx.date, data, nowIso: fx.nowIso, env: {}, loaders: { weather: fx.weatherLoader, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }), districts: districtLoader('heavy') } })
-  assert.equal(r.model.slot.kind, 'kahawat'); assert.equal(r.model.tasks.length, 3); assert.equal(r.model.districts.length, 6); assert.ok(r.model.slot.lines.join('\n').length > 300, 'the slot is long')
-  assert.ok(r.message.length <= HARD_CHARS, `${r.message.length} characters`); assert.deepEqual(r.violations, [])
-  const order = DROP_STEPS
-  assert.deepEqual(r.compose.dropped, order.slice(0, r.compose.dropped.length), `dropped in the documented order: ${r.compose.dropped}`)
-  // force the whole chain: a model so long that every step is needed, still in order
-  const huge = { ...r.model, slot: { kind: 'kahawat', lines: ['x', long(1200)], usedUnreviewed: [] } }
-  const c = compose(huge); assert.deepEqual(c.dropped, order.slice(0, c.dropped.length)); assert.ok(c.dropped.includes('slot'))
+  const r = await generate({ date: fx.date, data: DATA, nowIso: fx.nowIso, env: {}, loaders: { weather: fx.weatherLoader, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }), districts: districtLoader('heavy') } })
+  assert.equal(r.model.districts.length, 6); assert.ok(r.message.length <= HARD_CHARS, `${r.message.length} characters`); assert.deepEqual(r.violations, [])
+  const huge = { ...r.model, lead: { type: 'theme' }, theme: { kind: 'kahawat', title: 'x', lines: [long(1400)], linkKey: 'sawaal' }, cropLine: { text_hi: long(150) }, nearby: { lines: [long(100)] }, teaser: long(40) }
+  const c = compose(huge); assert.deepEqual(c.dropped, DROP_STEPS)
 })
 
-test('length: the seven sample days with every seed shown (--draft) are within 1500 characters and pass lint', async () => {
+test('length: the seven sample days with every seed shown (--draft) are within 1400 characters and pass lint', async () => {
   for (let i = 0; i < 7; i++) {
     const date = addDays('2026-11-08', i)
     const fx = loadFixture('normal', date)
@@ -191,12 +183,11 @@ test('npm run morning:content: counts per data file and a day table with BLOCKED
   assert.equal(byName['crop-calendar.json'].total, 7); assert.equal(byName['lines.json (kahawat)'].total, 12); assert.equal(byName['gyaan.json'].total, 13)
   const rows = await statusRows({ from: '2026-11-09', days: 7, data: OLD, env: {} })
   assert.equal(rows.length, 7); assert.deepEqual(rows.map((r) => r.date), Array.from({ length: 7 }, (_, i) => addDays('2026-11-09', i)))
-  for (const r of rows) assert.match(r.task, r.date < '2026-11-15' ? /fallback:sowing_season \[BLOCKED \(unreviewed\): calendar:(irr\d|s0\d)\]/ : /none \[BLOCKED \(unreviewed\): calendar:(irr\d|s0\d)\]/, 'the old sowing rule runs only until the banner date (15 Nov)')
-  assert.ok(rows[1].slot.includes('BLOCKED (unreviewed:') && rows[1].slot.includes('upcoming'))
-  assert.match(rows[4].slot, /^none \[BLOCKED \(unreviewed: .*\): upcoming\]$/, 'Friday: the how-to is not even offered as a draft (last date unknown)')
-  const reviewed = { ...OLD, events: EVENTS.map((e) => ({ ...e, reviewed: true })), cropCalendar: { ...CAL, sowing_dates: { ...CAL.sowing_dates, reviewed: true }, stages: CAL.stages.map((x) => ({ ...x, reviewed: true })), static: CAL.static.map((x) => ({ ...x, reviewed: true })), rain_hold: { ...CAL.rain_hold, reviewed: true } } }
-  const ok = await statusRows({ from: '2026-11-10', days: 1, data: reviewed, env: {} })
-  assert.match(ok[0].task, /^calendar:(irr\d|s0\d)$/); assert.equal(ok[0].slot, 'upcoming')
+  for (const r of rows) assert.match(r.slot, /^(scheme|mela|sawaal|gyaan|pest|kahawat|recap|none|.+ \(lead\)) \+ weather:\w+$/)
+  // Batch 31: an unreviewed crop-stage item is shown as BLOCKED on its show day, not as a live line
+  const held = { ...DATA.cropStage.find((c) => c.id === 'wheat-first-irrigation'), reviewed: false }
+  const [blocked] = await statusRows({ from: showDays(held)[0], days: 1, data: { ...DATA, cropStage: [held] }, env: {} })
+  assert.equal(blocked.task, 'none [BLOCKED (unreviewed): wheat-first-irrigation]')
   const lines = []; const log = console.log; console.log = (...a) => lines.push(a.join(' '))
   try { await statusMain(['--from', '2026-11-09', '--days', '2'], {}) } finally { console.log = log }
   assert.ok(lines.some((l) => l.startsWith('events.json')) && lines.some((l) => l.startsWith('2026-11-10')))
@@ -208,7 +199,7 @@ test('npm run morning -- --draft --fixtures normal --date 2026-11-11 still works
   const res = execFileSync(process.execPath, ['scripts/morning/run.mjs', '--draft', '--fixtures', 'normal', '--date', '2026-11-11', '--no-image', '--out', out], { encoding: 'utf8', env: { ...process.env, MORNING_CONTENT: '' } })
   assert.ok(existsSync(join(out, 'message.txt'))); const m = readFileSync(join(out, 'message.txt'), 'utf8')
   assert.ok(m.startsWith(S.greeting)); assert.deepEqual(lint(m), []); assert.ok(typeof res === 'string')
-  assert.match(m, /⏳ \*अब आगे क्या\?\*/, 'one money fact shows once in 4 weeks (not on 11 Nov), so Wednesday falls back to the upcoming list')
+  assert.ok(m.includes(S.adviceHeading), 'the weather and field advice block is always there')
 })
 
 // ---- card and voice with the new slot kinds
@@ -221,29 +212,23 @@ const withData = (over) => ({
   ...DATA, schemes: [], events: rev(EVENTS), moneyFacts: [], gyaan: [], lines: { ...DATA.lines, kahawat: [] },
   cropCalendar: { ...CAL, sowing_dates: { ...CAL.sowing_dates, reviewed: true }, stages: CAL.stages.map((x) => ({ ...x, reviewed: true })), static: CAL.static.map((x) => ({ ...x, reviewed: true })), rain_hold: { ...CAL.rain_hold, reviewed: true } }, ...over,
 })
-const CASES = [
-  ['news (Mon)', 'scheme', '2026-11-09', { schemes: four({ ...pmNews, verified: true }) }],
-  ['scheme, old form (Mon)', 'scheme', '2026-12-07', { schemes: four({ ...pmfby, verified: true }) }],
-  ['upcoming (Tue)', 'upcoming', '2026-11-10', {}],
-  ['money (Wed)', 'money', '2026-11-11', { moneyFacts: four({ ...MONEY[0], reviewed: true }) }],
-  ['know (Thu)', 'know', '2026-11-12', { gyaan: four({ ...GYAAN.find((g) => g.id === 'k01'), reviewed: true }) }],
-  ['howto (Fri)', 'howto', '2026-12-04', { schemes: four({ ...pmfby, verified: true }) }], // Batch 28: the real pmfby-rabi entry, with its real last date (31 Dec); the dates are inside its 45-day window
-  ['kahawat (Sat)', 'kahawat', '2026-11-14', { lines: { ...DATA.lines, kahawat: rev(LINES.kahawat) } }],
-]
-for (const [label, kind, date, over] of CASES) {
-  test(`card and voice with the new slot kind: ${label}: the card does not overflow and the voice script is unchanged`, async () => {
+// Batch 31: every theme of the week goes through the card and the voice
+const CASES = [['scheme', '2027-01-04'], ['mela', '2027-01-05'], ['sawaal', '2027-01-06'], ['gyaan', '2027-01-07'], ['pest', '2027-01-08'], ['kahawat', '2027-01-09'], ['recap', '2027-01-10']]
+for (const [kind, date] of CASES) {
+  test(`card and voice with the ${kind} theme: the card does not overflow and the voice reads the block and stays within its length`, async () => {
     browser ||= await chromium.launch()
     const fx = loadFixture('normal', date)
-    const r = await generate({ date, data: withData(over), nowIso: `${date}T01:00:00Z`, env: {}, loaders: { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }), districts: districtLoader('all-dry') } })
-    assert.equal(r.model.slot.kind, kind)
+    const sawaal = Array.from({ length: 8 }, (_, i) => ({ id: `q${i}`, slug: `s${i}`, season: 'all', question_hi: 'मिट्टी की जाँच कहाँ कराएँ?', answer_hi: 'कृषि विभाग या KVK से संपर्क करें। वे नमूना लेने का तरीका बताते हैं।' }))
+    const data = { ...DATA, schemes: DATA.schemes.map((s) => ({ ...s, deadline: null })) } // no deadline lead, so the theme leads
+    const r = await generate({ date, data, nowIso: `${date}T01:00:00Z`, env: {}, loaders: { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }), districts: districtLoader('all-dry'), sawaal: async () => sawaal } })
+    assert.equal(r.model.theme.kind, kind)
     const card = cardData(r.model)
-    assert.ok(card.scheme && card.scheme.body, 'the card has its info box')
+    assert.ok(card.scheme && card.scheme.body, 'the card has the headline box')
     const { overflow } = await renderCard(card, { browser })
     assert.deepEqual(overflow, [])
-    const withSlot = buildVoiceScript(r.model), without = buildVoiceScript({ ...r.model, slot: null })
-    if (kind === 'scheme') assert.match(withSlot.text, /आज की योजना है/)
-    else assert.equal(withSlot.text, without.text, 'a new kind does not change the voice script (no speech, no new length)')
-    assert.equal(withSlot.sha256 === without.sha256, kind !== 'scheme')
+    const voice = buildVoiceScript(r.model)
+    assert.ok(voice.chars >= 250 && voice.chars <= 850, `${voice.chars} characters`)
+    assert.doesNotMatch(voice.text, /[A-Za-z0-9]/, 'numbers and Latin words are spelled for the voice')
   })
 }
 

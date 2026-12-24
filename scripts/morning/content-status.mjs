@@ -19,6 +19,12 @@ export function fileCounts(data) {
     row('gyaan.json', data.gyaan || []),
     row('scheme-calendar.json', data.schemes || []),
     row('lines.json (kahawat)', data.lines?.kahawat || []),
+    row('kahawat.json', data.kahawat || []), // Batch 31 banks
+    row('gyaan-farm.json', data.gyaanFarm || []),
+    row('saving-tips.json', data.savingTips || []),
+    row('pest-signs.json', data.pests || []),
+    row('weather-advice.json', data.weatherAdvice || []),
+    row('crop-stage.json', data.cropStage || []),
     row('tips.json', data.tips || []),
     row('festivals.json', data.festivals || []),
     row('procurement-windows.json', data.procurement || []),
@@ -26,6 +32,15 @@ export function fileCounts(data) {
 }
 
 const weatherIds = (fired) => fired.filter((id) => !id.startsWith('calendar:') && !id.startsWith('fallback:'))
+
+// the new post: task = the crop-stage line, slot = what leads or the theme. -> { task, slot }
+function newRow(live, draft) {
+  const crop = live.model.cropLine?.id || null, cropDraft = draft.model.cropLine?.id || null
+  let task = crop || 'none'
+  if (cropDraft && cropDraft !== crop) task += ` [BLOCKED (unreviewed): ${cropDraft}]`
+  const name = (r) => (r.model.lead.type === 'theme' ? r.model.theme?.kind || 'none' : `${r.model.lead.type} (lead)`)
+  return { task, slot: `${name(live)} + weather:${live.model.advice.ruleId || 'none'}` }
+}
 
 // -> [{ date, weekday, task, slot }]
 export async function statusRows({ from, days, data = loadData(), env = process.env }) {
@@ -37,13 +52,15 @@ export async function statusRows({ from, days, data = loadData(), env = process.
     const nowIso = `${date}T01:00:00Z` // IST morning of that day, so the rain verdict reads the fixture days and not today's clock
     const live = await generate({ date, data, loaders, env, draft: false, nowIso })
     const draft = await generate({ date, data, loaders, env, draft: true, nowIso })
+    const weekday = S.weekdays[new Date(`${date}T00:00:00Z`).getUTCDay()]
+    if (!live.model.legacy) { rows.push({ date, weekday, ...newRow(live, draft) }); continue }
     const w = weatherIds(live.taskFired)
     let task = [...(w.length ? [`weather:${w.join('+')}`] : []), ...(live.taskSource ? [live.taskSource] : [])].join(' + ') || 'none'
     if (draft.taskSource && draft.taskSource !== live.taskSource) task += ` [BLOCKED (unreviewed): ${draft.taskSource}]`
     const ls = live.model.slot, ds = draft.model.slot
     let slot = ls ? ls.kind : 'none'
     if (ds && ds.usedUnreviewed.length && (!ls || ds.kind !== ls.kind)) slot = `${ls ? ls.kind : 'none'} [BLOCKED (unreviewed: ${ds.usedUnreviewed.join(', ') || '-'}): ${ds.kind}]`
-    rows.push({ date, weekday: S.weekdays[new Date(`${date}T00:00:00Z`).getUTCDay()], task, slot })
+    rows.push({ date, weekday, task, slot })
   }
   return rows
 }
@@ -61,7 +78,7 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   for (const r of fileCounts(data)) console.log(r.name.padEnd(28) + String(r.total).padStart(5) + String(r.reviewed).padStart(10) + String(r.unreviewed).padStart(12))
   console.log('')
   console.log(`Next ${days} days from ${from} (normal fixture weather):`)
-  console.log('date        day          task line                                     slot')
+  console.log('date        day          crop / task line                              theme or lead')
   for (const r of await statusRows({ from, days, data, env })) console.log(`${r.date}  ${r.weekday.padEnd(11)}  ${r.task.padEnd(44)}  ${r.slot}`)
   return 0
 }

@@ -51,7 +51,7 @@ test('headings are the exact founder text for all seven days (reviewed in-test d
 test('Sunday recap is still automatic (a full generate on a Sunday shows the recap heading)', async () => {
   const fx = loadFixture('normal', '2026-11-08')
   const r = await generate({ date: '2026-11-08', data: loadData(OLD_DATA_DIR), loaders: { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }) }, nowIso: '2026-11-08T01:00:00Z', env: {} })
-  assert.equal(r.model.slot.kind, 'recap'); assert.match(r.message, /📊 \*इस हफ़्ते का हाल\*/)
+  assert.equal(r.model.theme.kind, 'recap'); assert.ok(r.message.includes(S.themeRecap))
 })
 
 test('formats: scheme news, how-to, money, know (source only when present), kahawat (meaning and bracketed source)', () => {
@@ -83,14 +83,14 @@ test('review gate: unreviewed items never show without --draft; with --draft the
 })
 
 test('review gate end to end: --draft lists the unreviewed ids in the WARNING, a live run lists none', async () => {
-  const date = '2026-11-12' // Thursday: know
+  const date = '2026-11-12' // Thursday: gyaan
   const fx = loadFixture('normal', date)
   const loaders = { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }) }
-  const data = { ...loadData(OLD_DATA_DIR), gyaan: pool((n) => gy(n, { reviewed: false }), 4) }
+  const data = { ...loadData(), schemes: [], events: [], gyaanFarm: pool((n) => gy(n, { reviewed: false }), 4), pests: [], savingTips: [], kahawat: [], moneyFacts: [] }
   const live = await generate({ date, data, loaders, nowIso: `${date}T01:00:00Z`, env: {} })
-  assert.ok(!live.message.includes('ज्ञान'), 'not shown live'); assert.equal(live.warn, null)
+  assert.ok(!live.message.includes('ज्ञान1'), 'not shown live'); assert.equal(live.warn, null)
   const draft = await generate({ date, data, loaders, draft: true, nowIso: `${date}T01:00:00Z`, env: {} })
-  assert.match(draft.message, /❓ \*क्या आप जानते हैं\?\*\nज्ञान\d/); assert.match(draft.warn, /WARNING: --draft used \d+ UNREVIEWED item\(s\): .*know:g\d/)
+  assert.ok(draft.message.includes(S.themeGyaan)); assert.match(draft.message, /ज्ञान\d/); assert.match(draft.warn, /WARNING: --draft used \d+ UNREVIEWED item\(s\): .*gyaan:g\d/)
 })
 
 test('fallback chain: the wanted kind, then upcoming, then no slot', () => {
