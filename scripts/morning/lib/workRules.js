@@ -77,7 +77,8 @@ function staticPool(calendar, date, draft) {
 
 // the plain pick of one day under one rain state; yesterday (same state) is used so a static line never repeats two days running while k > 1
 function calPick(calendar, date, draft, rain, depth = 0) {
-  const due = dueStages(calendar, date).find((d) => calOk(d.stage, draft, date) && calOk(calendar.sowing_dates, draft, date))
+  // Batch 31: the stage (irrigation) lines are retired; the dated static lines still work
+  const due = calendar.stages_retired === true ? undefined : dueStages(calendar, date).find((d) => calOk(d.stage, draft, date) && calOk(calendar.sowing_dates, draft, date))
   const statics = staticPool(calendar, date, draft)
   const hidden = []
   let pool = statics

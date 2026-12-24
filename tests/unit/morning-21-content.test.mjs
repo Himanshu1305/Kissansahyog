@@ -32,8 +32,8 @@ test('kill switch: contentOff reads MORNING_CONTENT like districtsOff (any case,
   for (const v of [undefined, '', 'on', 'false', '0', 'offf', 'no']) assert.equal(contentOff(v === undefined ? {} : { MORNING_CONTENT: v }), false, JSON.stringify(v))
 })
 
-test('weekday map: Monday scheme, Tuesday upcoming, Wednesday money, Thursday know, Friday howto, Saturday kahawat, Sunday recap; the old map is kept for the OFF switch', () => {
-  assert.deepEqual(SLOT_BY_WEEKDAY_V2, { 1: 'scheme', 2: 'upcoming', 3: 'money', 4: 'know', 5: 'howto', 6: 'kahawat', 0: 'recap' })
+test('weekday map: Monday scheme, Tuesday mela, Wednesday money, Thursday know, Friday howto, Saturday kahawat, Sunday recap; the old map is kept for the OFF switch', () => {
+  assert.deepEqual(SLOT_BY_WEEKDAY_V2, { 1: 'scheme', 2: 'mela', 3: 'money', 4: 'know', 5: 'howto', 6: 'kahawat', 0: 'recap' })
   assert.deepEqual(SLOT_BY_WEEKDAY, { 1: 'scheme', 2: 'countdown', 3: 'saving', 4: 'gyaan', 5: 'scheme', 6: 'kahawat', 0: 'recap' })
 })
 

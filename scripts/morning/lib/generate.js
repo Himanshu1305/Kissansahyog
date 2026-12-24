@@ -15,6 +15,7 @@ import { pickSlot, pickMela, festivalToday, contentOff } from './content.js'
 import { pickPoll, pollText, yesterdayLine } from './poll.js'
 import { applyKvk, loadKvkAnswers } from './kvk.js'
 import { auditData, auditWarnings } from './freshness.js'
+import { divisionWeather } from './division.js'
 import { BANNERS } from '../../../src/content/kamPani.js'
 
 const DATA_DIR = new URL('../../../data/morning/', import.meta.url)
@@ -101,7 +102,9 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
     ;({ tasks, fired } = pickTasks(data.workRules, day0, { sowingOpen: open, verdict }))
     notes.push('content: OFF (MORNING_CONTENT=off) - old weekday slot map, old headings, old single sowing rule')
   } else {
-    const r = pickDayTasks(data.workRules, data.cropCalendar, date, day0, { sowingOpen: open, verdict }, { draft })
+    // Batch 31: the weather block carries the pala line now, so the old cold task is not repeated under it (the kill switch keeps it)
+    const rules = { ...data.workRules, rules: data.workRules.rules.filter((x) => x.id !== 'cold') }
+    const r = pickDayTasks(rules, data.cropCalendar, date, day0, { sowingOpen: open, verdict }, { draft })
     ;({ tasks, fired } = r); taskSource = r.source; taskCalendar = r.calendar
     for (const id of r.unreviewed) unreviewed.push(`calendar:${id}`)
     if (r.calendar && r.calendar.hidden.length) notes.push(`irrigation line hidden (${r.calendar.hidden.join(', ')}): 48-hour rain is light or more, the static rain line is shown instead`)
@@ -129,16 +132,24 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
   const pollYesterday = yesterdayLine(yRes, data.polls)
   notes.push(`poll: ${poll ? poll.id : 'none'}; yesterday result: ${pollYesterday ? `${pollYesterday.pct}%` : 'none'}`)
 
-  const model = { date, tithi, festival, blessing, pollYesterday, weather, verdict, tasks, mandi, mspEntries: data.msp, procurement: data.procurement, districts }
+  // Batch 31: an official weather warning, only when one is actually supplied (there is no feed yet, so this stays silent)
+  let officialWarning = null
+  try { officialWarning = loaders.warnings ? await loaders.warnings(date) : null } catch { officialWarning = null }
+  if (officialWarning && !officialWarning.text_hi) officialWarning = null
+  notes.push(`official warning: ${officialWarning ? `supplied (${officialWarning.source_name || 'no source named'})` : 'none supplied'}`)
+
+  const model = { legacy: off, officialWarning, date, tithi, festival, blessing, pollYesterday, weather, verdict, tasks, mandi, mspEntries: data.msp, procurement: data.procurement, districts }
   const slot = pickSlot(date, { draft, data, summary: mandi, sowingValidUntil: BANNERS.sowing.validUntil, env })
   model.slot = slot
   if (slot) for (const id of slot.usedUnreviewed) unreviewed.push(`${slot.kind}:${id}`)
   notes.push(`rotating slot: ${slot ? slot.kind : 'none today'}`)
-  const mela = pickMela(date, { draft, data, env }) // Batch 24: the fair section (null when MORNING_CONTENT=off or no fair is near)
+  const mela = pickMela(date, { draft, data, env, countdownShown: !!slot && slot.kind === 'mela' }) // Batch 31: the 7-day / 1-day reminder only
   model.mela = mela
   if (mela) for (const id of mela.usedUnreviewed) unreviewed.push(`mela:${id}`)
-  notes.push(off ? 'mela: OFF (MORNING_CONTENT=off)' : mela ? `mela: ${mela.ids.length} shown (${mela.ids.join(', ')})` : 'mela: none (no reviewed near fair within 90 days)')
+  notes.push(off ? 'mela: OFF (MORNING_CONTENT=off)' : mela ? `mela reminder: ${mela.ids.join(', ')}` : 'mela reminder: none (only 7 days and 1 day before a fair)')
 
+  const division = divisionWeather(model)
+  notes.push(division ? `pala watch: ${division.pala ? 'ON' : 'off'} (lowest district minimum ${division.tmin}, spread ${division.spread})` : 'pala watch: unknown (no weather)')
   const out = compose(model)
   const violations = lint(out.text)
 

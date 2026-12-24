@@ -11,6 +11,7 @@ import { pickSlot } from '../../scripts/morning/lib/content.js'
 import { auditData } from '../../scripts/morning/lib/freshness.js'
 import { generate, loadData } from '../../scripts/morning/lib/generate.js'
 import { loadFixture } from '../../scripts/morning/fixtures.js'
+import { OLD_CAL } from './helpers/preB31.mjs'
 
 const DATA = loadData()
 const SQL = readFileSync('supabase/migrations/0079_kvk_questions.sql', 'utf8')
@@ -136,8 +137,9 @@ test('applyKvk: the late-sowing line uses the strings file, ends at the last sow
 
 // ---------------------------------------------------------------------------------------------------------------- the real picks change
 test('effect: the 2nd irrigation cohort moves with the KVK days (the first irrigation still wins while it has sowers)', () => {
-  const r = applyKvk(DATA, [IRR2], '2027-02-05')
-  const was = pickCalendarLine(DATA.cropCalendar, '2027-02-05', {}), now = pickCalendarLine(r.data.cropCalendar, '2027-02-05', {})
+  const d0 = { ...DATA, cropCalendar: OLD_CAL } // Batch 31 retired the shipped stage lines
+  const r = applyKvk(d0, [IRR2], '2027-02-05')
+  const was = pickCalendarLine(d0.cropCalendar, '2027-02-05', {}), now = pickCalendarLine(r.data.cropCalendar, '2027-02-05', {})
   assert.equal(was.id, 'irr2'); assert.equal(now.id, 'irr2')
   assert.deepEqual(was.cohort, { from: '2026-12-12', to: '2026-12-17' })
   assert.deepEqual(now.cohort, { from: '2026-12-10', to: '2026-12-15' })

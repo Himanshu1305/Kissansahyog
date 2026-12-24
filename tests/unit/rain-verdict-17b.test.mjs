@@ -57,7 +57,10 @@ test('no rain statement is derived outside rainVerdict.js: /mausam, rules, alert
   const r = readFileSync('src/lib/weather/weatherRules.js', 'utf8')
   assert.ok(r.includes('rainVerdict') && !/rain24 > 0|rain72 > 0|rain6 >= 2/.test(r))
   assert.ok(readFileSync('src/lib/weather/rainAlert.js', 'utf8').includes('LIGHT_MIN_MM'))
-  for (const f of ['scripts/morning/lib/workRules.js', 'scripts/morning/lib/compose.js', 'scripts/morning/lib/weatherLine.js', 'scripts/morning/lib/generate.js']) assert.ok(readFileSync(f, 'utf8').includes('rainVerdict'), f)
+  // Batch 31: the composer takes its rain words from division.js, which is built on rainVerdict
+  const c = readFileSync('scripts/morning/lib/compose.js', 'utf8')
+  assert.ok(c.includes("from './division.js'") && !/\bnextRain\b/.test(c) && !/precip_mm\s*[<>]/.test(c))
+  for (const f of ['scripts/morning/lib/workRules.js', 'scripts/morning/lib/weatherLine.js', 'scripts/morning/lib/generate.js', 'scripts/morning/lib/division.js']) assert.ok(readFileSync(f, 'utf8').includes('rainVerdict'), f)
   assert.ok(!/rain_prob_gte|rain_mm_gte|rain_prob_lt/.test(readFileSync('data/morning/work-rules.json', 'utf8')))
 })
 

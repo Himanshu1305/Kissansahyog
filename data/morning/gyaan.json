@@ -74,10 +74,11 @@
   {
     "id": "k01",
     "text_hi": "इस बार MSP में सरसों सबसे ज़्यादा बढ़ी (+₹413), गेहूं सबसे कम (+₹25). चना +₹83, मसूर +₹390",
-    "source_name": "केंद्रीय मंत्रिमंडल का फ़ैसला (1 अक्तूबर 2026), Global Agriculture",
-    "source_url": "https://www.global-agriculture.com/india-region/cabinet-approves-msp-hike-for-all-six-rabi-crops-for-marketing-season-2027-28/",
-    "source_date": "2026-10-01",
+    "source_name": "केंद्रीय मंत्रिमंडल का फ़ैसला, 30 सितंबर 2026 (आकाशवाणी)",
+    "source_url": "https://newsonair.gov.in/cabinet-hikes-msp-for-all-rabi-crops-safflower-gets-%E2%82%B9675-increase/",
+    "source_date": "2026-09-30",
     "reviewed": true,
-    "approved_by": "founder, 2026-11-10"
+    "approved_by": "founder, 2026-11-10",
+    "last_checked": "2026-12-24"
   }
 ]

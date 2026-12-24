@@ -35,6 +35,18 @@ export const S = {
   districtSym: { dry: '☀️', drizzle: '🌦️', light: '🌧️', moderate: '🌧️', heavy: '⛈️' },
   districtWord: { dry: 'बारिश नहीं', drizzle: 'हल्की बूँदाबाँदी', light: 'हल्की बारिश', moderate: 'मध्यम बारिश', heavy: 'भारी बारिश' },
   districtClosing: '📲 अपने गाँव का मौसम: kissansahyog.com/mausam',   // plain URL, WhatsApp makes it a link; message and card only, never spoken
+  // ---- Batch 31: one weather block for the whole division, one link per post
+  divisionHeading: '☁️ *आज का मौसम · सागर संभाग*',
+  divisionLine: '{sky}, तापमान {tmin}° से {tmax}°C',
+  divisionTemp: 'तापमान {tmin}° से {tmax}°C',
+  divisionDry: 'आज बारिश नहीं',
+  divisionSentence: '{temp}; {rain}।',
+  divisionRainToday: 'आज कुछ जगह {word} हो सकती है (करीब {mm} मिमी)',
+  divisionRainTomorrow: 'कल कुछ जगह {word} हो सकती है (करीब {mm} मिमी)',
+  divisionColdest: 'सबसे ठंडा: {name} ({tmin}°)',
+  palaLine: '⚠️ पाले का खतरा: न्यूनतम तापमान {tmin}° तक जा सकता है। छोटी फसल और नर्सरी को ढकें।',
+  officialWarningLine: '🚨 {text}',
+  linkLine: '🔗 {url}',
   // ---- aaj ka kaam
   workHeader: '🌾 *आज का काम*',
   workItem: '✅ {text}',
@@ -87,6 +99,17 @@ export const S = {
   // ---- Batch 24: the fairs get their own heading (any weekday)
   slotMela: '🎪 *किसान मेला*',
   melaRunning: '{title}: आज चल रहा है ({date} तक)',
+  // ---- Batch 31: the Tuesday fair countdown and the 7-day / 1-day reminders (they replace the daily fair block)
+  melaCountdownHeading: '🎪 *किसान मेला काउंटडाउन*',
+  melaName: '{title} · {place}',
+  melaDates: '{date} से {date2}',
+  melaDaysLeft: 'सिर्फ़ {days} दिन बाकी',
+  melaWhy: 'क्यों जाएँ: {why}',
+  melaNext: 'अगला मेला: {title} · {place} ({date})',
+  melaRemember: 'तारीख़ नोट कर लें।',
+  melaReminder7: '🎪 7 दिन बाद {title}, {place} ({date} से)',
+  melaReminder1: '🎪 कल से {title}, {place}',
+  recapMelaLine: '🎪 {title}: {days} दिन बाद ({date})',
   schemeNews: '{title} - {news}',
   schemeAction: '{action}',
   sourceWithDate: 'स्रोत: {source}, {date}',
@@ -139,6 +162,7 @@ export const S = {
   voiceDistrictRain: 'आज या कल {names} में बारिश हो सकती है',
   voiceDistrictDry: 'सागर संभाग के किसी भी ज़िले में आज बारिश नहीं होगी',
   voiceDistrictAnd: ' और ',
+  voicePala: 'पाले का खतरा है, छोटी फसल और नर्सरी को ढकें।',
   voiceDistrictOthers: 'अन्य ज़िलों',
   // ---- poll file labels
   pollFileTitle: 'आज का सवाल',

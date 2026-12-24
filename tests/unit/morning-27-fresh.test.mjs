@@ -10,6 +10,7 @@ import { generate, loadData } from '../../scripts/morning/lib/generate.js'
 import { loadFixture } from '../../scripts/morning/fixtures.js'
 import { addDays } from '../../scripts/morning/lib/ist.js'
 import { S } from '../../scripts/morning/strings.hi.js'
+import { OLD_CAL } from './helpers/preB31.mjs'
 
 const DATA = loadData()
 const M = (n) => S.months[n - 1]
@@ -113,7 +114,9 @@ test('THE SWEEP: 120 days from 27 Nov 2026 with the real data - no generated mes
     const r = await generate({ date, draft: false, data: DATA, loaders: { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }) }, nowIso: `${date}T01:00:00Z`, env: {} })
     for (const d of staleDeadlines(r.message, date)) bad.push(`${date}: ${d.raw}`)
     for (const d of staleDeadlines(r.poll || '', date)) bad.push(`${date} (poll): ${d.raw}`)
-    if (!r.taskFired || !r.taskFired.some((f) => f.startsWith('calendar:')) && date <= '2027-03-31') noWork.push(date)
+    // Batch 31 (spec A2): the shipped file fires no stage line; the run-dry check moves to the engine with the old calendar
+    assert.ok(!(r.taskFired || []).some((f) => f.startsWith('calendar:irr')), `${date}: a retired stage line fired`)
+    if (date <= '2027-03-31' && !pickCalendarLine(OLD_CAL, date, {})) noWork.push(date)
   }
   assert.deepEqual(bad, [], 'past deadlines in generated posts')
   assert.deepEqual(noWork, [], 'days with no calendar line at all (the calendar has run dry - see the runway warning)')

@@ -19,7 +19,7 @@ export const lastCheckedText = (lang) => { const [y, m, d] = LAST_CHECKED.split(
 export const SOURCES = {
   crida: { hi: 'ICAR-CRIDA, सागर ज़िला आकस्मिक फसल योजना (2013)', en: 'ICAR-CRIDA, Sagar district contingency crop plan (2013)', url: 'https://crida.icar.gov.in' },
   nraa: { hi: 'NRAA, बुंदेलखंड रणनीति', en: 'NRAA, Bundelkhand strategy', url: 'https://nraa.gov.in' },
-  msp: { hi: 'केंद्रीय मंत्रिमंडल (CCEA) का MSP फैसला, 1 अक्तूबर 2026 (global-agriculture.com की रिपोर्ट)', en: 'Cabinet Committee on Economic Affairs MSP decision, 1 October 2026 (reported by global-agriculture.com)', url: 'https://global-agriculture.com' },
+  msp: { hi: 'केंद्रीय मंत्रिमंडल (CCEA) का MSP फैसला, 30 सितंबर 2026 (आकाशवाणी की खबर)', en: 'Cabinet Committee on Economic Affairs MSP decision, 30 September 2026 (reported by Akashvani News)', url: 'https://newsonair.gov.in/cabinet-hikes-msp-for-all-rabi-crops-safflower-gets-%E2%82%B9675-increase/' },
   ownmandi: { hi: 'हमारा मंडी डेटा (Agmarknet से), सागर मंडी, पिछले 14 दिन', en: 'Our mandi data (from Agmarknet), Sagar mandi, last 14 days', url: 'https://agmarknet.gov.in' },
   ceda: { hi: 'Agmarknet (कृषि मंत्रालय, DMI), CEDA अशोका विश्वविद्यालय के माध्यम से, सागर संभाग', en: 'Agmarknet (Ministry of Agriculture, DMI) via CEDA, Ashoka University, Sagar division', url: 'https://ceda.ashoka.edu.in' },
   dte: { hi: 'IMD आँकड़े, Down To Earth, 15 अक्तूबर 2026', en: 'IMD data, Down To Earth, 15 October 2026', url: 'https://www.downtoearth.org.in' },
@@ -35,7 +35,7 @@ export const SOURCES = {
 }
 
 // ---- constants (carried exactly) ------------------------------------------------------------------------------------
-// MSP of marketing season 2027-28, Rs per quintal. Announced 1 October 2026 (source msp). Not read from msp_prices.
+// MSP of marketing season 2027-28, Rs per quintal. Announced 30 September 2026 (source msp). Not read from msp_prices.
 export const MSP_2027_28 = { wheat: 2610, barley: 2286, gram: 5958, lentil: 7390, mustard: 6613 }
 // Sagar normal yield, quintal per hectare (CRIDA 2013). None exists for mustard or barley: none is shown.
 export const SAGAR_YIELD_Q = { gram: 7.65, wheat: 11.23, lentil: 4.32 }
@@ -379,7 +379,7 @@ export const LABELS = {
   colGap: { hi: 'फ़र्क', en: 'Gap' },
   sourcesH: { hi: 'स्रोत', en: 'Sources' },
   lastChecked: { hi: `आख़िरी जाँच: ${lastCheckedText('hi')}`, en: `Last checked: ${lastCheckedText('en')}` },
-  mspNote: { hi: 'MSP: केंद्रीय मंत्रिमंडल का फैसला, 1 अक्तूबर 2026 (2027-28 के लिए)।', en: 'MSP: Cabinet decision of 1 October 2026 (for 2027-28).' },
+  mspNote: { hi: 'MSP: केंद्रीय मंत्रिमंडल का फैसला, 30 सितंबर 2026 (2027-28 के लिए)।', en: 'MSP: Cabinet decision of 30 September 2026 (for 2027-28).' },
   seeToday: { hi: 'आज का मंडी भाव देखें', en: 'See today\'s mandi price' },
   seeBazaar: { hi: 'बीज / पंप / ट्रैक्टर ढूँढें', en: 'Find seed / pump / tractor' },
   perHa: { hi: 'हेक्टेयर', en: 'hectare' },

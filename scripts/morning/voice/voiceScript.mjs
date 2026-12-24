@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto'
 import { S } from '../strings.hi.js'
 import { weatherPhrase } from '../lib/weatherLine.js'
+import { divisionWeather } from '../lib/division.js'
 import { levelIndex } from '../../../src/lib/weather/rainVerdict.js'
 import { toHindiWords, rupeesPerQuintal, rupees, degrees, percent, dayMonth, weekdayDate } from './hindiNumber.mjs'
 
@@ -48,6 +49,7 @@ function weatherSentences(model) {
   const out = [`${phrase.text}। दिन में तापमान ${degrees(d.tmax)} तक जाएगा।`]
   const hint = (model.tasks || []).find((t) => t.includes('छिड़काव'))
   if (hint) out.push(`${hint}।`)
+  if (!model.legacy && divisionWeather(model)?.pala) out.push(S.voicePala)
   return { text: out, usedTask: hint || null }
 }
 

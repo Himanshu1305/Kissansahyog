@@ -543,3 +543,7 @@ Live: deployment `8c6a66f2-ad48-444c-8730-67a072c49e0c`, commit `e7432c8`. See P
 - **KVK Sagar phone (07582-288228)** is the existing string res_card_offices_1; the owner should confirm it is current.
 - **MSP table problems** (3 identical rows per crop on staging, mustard 5950 vs 6200, 2027-28 not loaded): see docs/review/batch15b/BACKLOG.md.
 - **Source links** on the page point to the publisher site, not the exact article.
+
+## Morning post: weather provider licence (Batch 31)
+
+Open-Meteo is used on its FREE tier (non-commercial use only) as the backup behind the saved forecast. **Switch to the paid API Standard plan the day the first ad, sponsored listing or fee goes live.**

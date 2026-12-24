@@ -10,9 +10,11 @@ import { loadFixture } from '../../scripts/morning/fixtures.js'
 import { addDays, weekday } from '../../scripts/morning/lib/ist.js'
 import { S } from '../../scripts/morning/strings.hi.js'
 
-const DATA = loadData()
+const ALL = loadData()
 const j = (f) => JSON.parse(readFileSync(`data/morning/${f}`, 'utf8'))
+import { OLD_CAL, founderOnly, isB31 } from './helpers/preB31.mjs'
 const AP = 'founder, 2026-11-10'
+const DATA = { ...founderOnly(ALL), cropCalendar: OLD_CAL } // what the founder approved; Batch 31 additions are checked at the end
 const live = (date, over = {}) => pickSlot(date, { data: DATA, env: {}, ...over })
 
 test('approved: calendar (sowing_dates, irr1-irr3, s01, s02, rain_hold), near events, m01, k01 and g01-g12, pm-kisan-24, kcc, 11 kahawats', () => {
@@ -86,4 +88,12 @@ test('all seven sample live posts (11-17 Nov, gate on) pass lint and are under 1
     const r = await generate({ date, data: DATA, nowIso: `${date}T01:00:00Z`, env: {}, loaders: { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }) } })
     assert.deepEqual(r.violations, [], date); assert.ok(r.message.length <= 1500, date); assert.equal(r.warn, null, date); assert.equal(weekday(date) >= 0, true)
   }
+})
+
+test('Batch 31 additions: each names its source and check date; the shipped wheat calendar fires no stage line', () => {
+  const added = [...ALL.events, ...ALL.schemes, ...ALL.moneyFacts].filter(isB31)
+  assert.ok(added.length >= 10)
+  for (const x of added) { assert.ok(x.source_name, x.id); assert.match(x.source_url, /^https:\/\//, x.id); assert.match(x.last_checked, /^2026-\d\d-\d\d$/, x.id) }
+  assert.equal(ALL.cropCalendar.stages_retired, true)
+  for (const d of ['2026-12-02', '2027-01-10', '2027-02-05']) assert.ok(!String(pickCalendarLine(ALL.cropCalendar, d)?.id || '').startsWith('irr'), d)
 })

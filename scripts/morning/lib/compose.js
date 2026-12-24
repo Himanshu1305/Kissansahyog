@@ -3,9 +3,11 @@ import { S, fmt } from '../strings.hi.js'
 import { strings } from '../../../src/lib/i18n/strings.js'
 import { mspFor, procurementFor, seasonShort } from './msp.js'
 import { trendHeadline } from './mandi.js'
-import { weatherParts, dayPhrase } from './weatherLine.js'
-import { LIGHT_MIN_MM } from '../../../src/lib/weather/rainVerdict.js'
+import { neutralSky } from './weatherLine.js'
 import { BANNED, BANNED_EN, RE_JI } from './lintWords.js'
+import { divisionWeather } from './division.js'
+import { buildLink } from './links.js'
+import { compose as composeLegacy } from './composeLegacy.js'
 
 // The KVK Sagar number is the site's own constant (src/lib/i18n/strings.js res_card_offices_1); never retyped here.
 export const KVK_PHONE = (strings.res_card_offices_1.hi.match(/\d{5}-\d{6}/) || [''])[0]
@@ -41,8 +43,6 @@ export function dateLine(iso, tithi) {
   const tl = tithiShort(tithi)
   return tl ? `${base}${S.dateTithiSep}${tl}` : base
 }
-
-const SHORT_LINE = 45 // the two "tomorrow / day after" clauses share one line only when it stays this short
 
 export function pickBlessing(lines, date, draft) {
   const ok = (lines || []).filter((l) => l.reviewed === true || draft)
@@ -87,12 +87,6 @@ function rujhanBlock(model) {
   if (!top) return null
   const key = top.direction === 'up' ? S.rujhanUp : top.direction === 'down' ? S.rujhanDown : S.rujhanMixed
   const lines = [S.rujhanHeader, fmt(key, { crop: top.item.name })]
-  const v = model.verdict
-  if (v) {
-    // Batch 17B: only an expected AMOUNT of rain is mentioned, never a bare chance (%)
-    const mm = Math.max(v.days[1]?.mm ?? 0, v.days[2]?.mm ?? 0)
-    if (mm >= LIGHT_MIN_MM) lines.push(fmt(S.rujhanWeather, { mm: Math.max(1, Math.round(mm)) }))
-  }
   lines.push(`_${S.rujhanDisclaimer}_`)
   return lines.join('\n')
 }
@@ -110,6 +104,37 @@ export function districtBlock(items) {
 }
 const RAINY = ['light', 'moderate', 'heavy']
 
+// Batch 31: one block for the whole division. A district is named only when the minimums differ by 4 degrees or more;
+// "pala" only as a risk at 4 degrees or below; "IMD" never appears unless a real official warning text was supplied.
+export function weatherBlock(model) {
+  const d = divisionWeather(model)
+  const warning = model.officialWarning || null
+  if (!d && !warning) return null
+  const lines = [S.divisionHeading]
+  if (warning) lines.push(fmt(S.officialWarningLine, { text: warning.text_hi }))
+  if (d) {
+    const sky = d.code == null ? null : S.sky[neutralSky(d.code)]
+    const temp = fmt(sky ? S.divisionLine : S.divisionTemp, { sky, tmin: d.tmin, tmax: d.tmax })
+    const rain = d.rainDay == null ? S.divisionDry
+      : fmt(d.rainDay === 0 ? S.divisionRainToday : S.divisionRainTomorrow, { word: S.districtWord[d.level], mm: Math.max(1, Math.round(d.mm || 1)) })
+    lines.push(fmt(S.divisionSentence, { temp, rain }))
+    if (d.coldest) lines.push(fmt(S.divisionColdest, { name: d.coldest.nameHi, tmin: d.coldest.tmin }))
+    if (d.pala) lines.push(fmt(S.palaLine, { tmin: d.tmin }))
+  }
+  return lines.join('\n')
+}
+
+// Batch 31: what leads the post decides the ONE link. -> { key, lead }
+export function linkFor(model) {
+  const d = divisionWeather(model)
+  if (model.officialWarning || (d && d.pala)) return { key: 'weather', lead: 'weather' }
+  const slot = model.slot
+  if (slot && slot.linkKey) return { key: slot.linkKey, lead: slot.lead || slot.linkKey }
+  if (model.mela) return { key: 'mela', lead: 'mela' }
+  if (model.mandi && model.mandi.shown.length) return { key: 'mandi', lead: 'mandi' }
+  return { key: 'weather', lead: 'weather' }
+}
+
 export function render(model, opts) {
   const blocks = []
   const head = [S.greeting, dateLine(model.date, model.tithi)]
@@ -118,50 +143,31 @@ export function render(model, opts) {
   if (model.pollYesterday) head.push(model.pollYesterday.label ? fmt(S.pollYesterday, { pct: model.pollYesterday.pct, answer: model.pollYesterday.label }) : fmt(S.pollYesterdayShort, { pct: model.pollYesterday.pct }))
   blocks.push(head.join('\n'))
 
-  const w = model.weather
-  if (w && model.verdict) {
-    const d0 = w.days[0]
-    const tmin = Math.round(d0.tmin), tmax = Math.round(d0.tmax)
-    const parts = weatherParts(model.verdict, d0.code)
-    const lines = [S.weatherHeading, fmt(parts.sky ? S.weatherTempSky : S.weatherTemp, { tmin, tmax, sky: parts.sky }), fmt(S.weatherRain, { rain: parts.rain })]
-    if (opts.weatherNext && w.days[1] && w.days[2]) {
-      // a next-day temperature range is shown only when it differs from today's, so no number appears twice
-      const f = (d, i) => {
-        const same = Math.round(d.tmin) === tmin && Math.round(d.tmax) === tmax
-        return fmt(same ? S.weatherDayRainOnly : S.weatherDay, { tmin: Math.round(d.tmin), tmax: Math.round(d.tmax), wx: dayPhrase(model.verdict.days[i]).text })
-      }
-      const a = f(w.days[1], 1), b = f(w.days[2], 2)
-      const one = fmt(S.weatherNext, { a, b })
-      if ([...one].length <= SHORT_LINE) lines.push(one)
-      else lines.push(fmt(S.weatherNextTwo[0], { a }), fmt(S.weatherNextTwo[1], { b }))
-    }
-    blocks.push(lines.join('\n'))
-  }
-  if (model.districts && opts.districts !== false) blocks.push(districtBlock(model.districts))
+  const wb = weatherBlock(model)
+  if (wb) blocks.push(wb)
   const tasks = (model.tasks || []).slice(0, opts.tasks)
   if (tasks.length) blocks.push([S.workHeader, ...tasks.map((t, i) => fmt(S.workItem, { n: i + 1, text: t }))].join('\n'))
 
   blocks.push(mandiLines(model, opts).text)
   if (opts.rujhan) { const r = rujhanBlock(model); if (r) blocks.push(r) }
   if (opts.slot && model.slot) blocks.push(model.slot.lines.join('\n'))
-  if (opts.mela && model.mela) blocks.push(model.mela.lines.join('\n')) // Batch 24: its own heading, after the slot
-  blocks.push([S.closing1, S.closing2].join('\n'))
+  if (opts.mela && model.mela) blocks.push(model.mela.lines.join('\n')) // Batch 31: only the 7-day / 1-day fair reminder
+  const link = linkFor(model)
+  blocks.push([fmt(S.linkLine, { url: buildLink({ ...link, date: model.date }) }), S.closing1].join('\n'))
   return blocks.join('\n\n')
 }
 
 // Drop order when over the hard limit: rotating slot, next-two-days weather line, bhav ka rujhan, third task, fourth crop (then, Batch 24, the fair section LAST: the founder wants it kept).
-export const DROP_STEPS = ['slot', 'weatherNext', 'rujhan', 'task3', 'crop4']
+export const DROP_STEPS = ['slot', 'rujhan', 'task3', 'crop4']
 export const LAST_STEP = 'mela' // Batch 24: dropped after every step above (DROP_STEPS itself is unchanged)
 export function compose(model) {
-  const opts = { slot: true, weatherNext: true, rujhan: true, tasks: 3, crops: 4, districts: true, mela: true }
+  if (model.legacy) return composeLegacy(model) // MORNING_CONTENT=off: the whole post as it was before Batch 31
+  const opts = { slot: true, rujhan: true, tasks: 3, crops: 4, mela: true }
   const dropped = []
   let text = render(model, opts)
-  // Batch 18: if the message is over the hard limit, the new district section goes FIRST, so the post is then exactly what it was before this batch.
-  for (const step of [...(model.districts ? ['districts'] : []), ...DROP_STEPS, ...(model.mela ? [LAST_STEP] : [])]) {
+  for (const step of [...DROP_STEPS, ...(model.mela ? [LAST_STEP] : [])]) {
     if (text.length <= HARD_CHARS) break
-    if (step === 'districts') opts.districts = false
-    else if (step === 'slot') opts.slot = false
-    else if (step === 'weatherNext') opts.weatherNext = false
+    if (step === 'slot') opts.slot = false
     else if (step === 'rujhan') opts.rujhan = false
     else if (step === 'task3') opts.tasks = 2
     else if (step === 'crop4') opts.crops = 3
@@ -180,6 +186,9 @@ export function lint(text) {
   for (const w of BANNED) if (t.includes(w)) bad.push(`banned phrase: ${w}`)
   for (const r of BANNED_EN) if (r.test(t)) bad.push(`banned phrase: ${r}`)
   if (RE_JI.test(t)) bad.push('standalone ji')
+  const links = text.match(/kissansahyog\.com\/?[^\s]*/g) || []
+  // the one-link rule is for the Batch 31 post (tagged links); the kill-switch post keeps its old shape
+  if (text.includes('utm_source=') && links.length > 1) bad.push(`more than one link (${links.length})`)
   const first = text.split('\n')[0]
   if (first !== S.greeting) bad.push('greeting is not the exact required text')
   if (/\b0?\d{10}\b|\b[6-9]\d{9}\b/.test(text.replace(KVK_PHONE, ''))) bad.push('phone number other than the KVK constant')

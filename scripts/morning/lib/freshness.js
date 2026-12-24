@@ -91,7 +91,7 @@ export function runway(data, date) {
   const out = []
   const reviewed = (it) => it.reviewed === true || it.verified === true
   const cal = data.cropCalendar
-  if (cal && cal.sowing_dates && Array.isArray(cal.stages) && cal.stages.length) {
+  if (cal && cal.stages_retired !== true && cal.sowing_dates && Array.isArray(cal.stages) && cal.stages.length) {
     const maxDas = Math.max(...cal.stages.map((s) => s.das_to))
     const last = addDays(cal.sowing_dates.to, maxDas) // the last irrigation line is due this long after the last sowing date
     out.push({ file: 'crop-calendar.json (irrigation lines)', lastDay: last, daysLeft: daysBetween(date, last) })

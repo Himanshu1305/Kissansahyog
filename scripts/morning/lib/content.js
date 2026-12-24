@@ -8,7 +8,7 @@ import { hasStaleDeadline, approvalExpired } from './freshness.js'
 const epochDays = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86400000)
 const pick = (list, date) => (list.length ? list[Math.floor(epochDays(date) / 7) % list.length] : null) // same weekday cycles weekly
 export const SLOT_BY_WEEKDAY = { 1: 'scheme', 2: 'countdown', 3: 'saving', 4: 'gyaan', 5: 'scheme', 6: 'kahawat', 0: 'recap' } // the OFF map (Batch 16-18)
-export const SLOT_BY_WEEKDAY_V2 = { 1: 'scheme', 2: 'upcoming', 3: 'money', 4: 'know', 5: 'howto', 6: 'kahawat', 0: 'recap' }
+export const SLOT_BY_WEEKDAY_V2 = { 1: 'scheme', 2: 'mela', 3: 'money', 4: 'know', 5: 'howto', 6: 'kahawat', 0: 'recap' }
 
 // kill switch, same pattern as districtsOff: any case, spaces trimmed. Any other value or unset = the new behaviour.
 export const contentOff = (env = process.env) => String(env.MORNING_CONTENT ?? '').trim().toLowerCase() === 'off'
@@ -118,35 +118,50 @@ export function upcomingItems(date, data, draft) {
   return cands.sort((a, b) => a.days - b.days).slice(0, 3)
 }
 
-// ---- Batch 24: "किसान मेला" - its own section on every weekday, not a line inside another list.
-// A reviewed, near fair is shown from MELA_WINDOW_DAYS before its first day until its last day: nearest first, at most MELA_MAX lines.
-export const MELA_WINDOW_DAYS = 90
-export const MELA_MAX = 2
+// ---- Batch 31: fairs are no longer a daily block. They appear (a) as the Tuesday theme (countdown) when a reviewed fair in Madhya
+// Pradesh or a neighbouring state starts within MELA_WINDOW_DAYS, (b) as a one-line reminder exactly 7 days and 1 day before it,
+// (c) in the Sunday recap. A far-away fair (scope "far") or a fair of another state is never shown.
+export const MELA_WINDOW_DAYS = 30
+export const MELA_REMINDER_DAYS = [7, 1]
+export const MELA_STATES = ['Madhya Pradesh', 'Uttar Pradesh', 'Rajasthan', 'Gujarat', 'Maharashtra', 'Chhattisgarh']
 export function melaItems(date, data, draft) {
   const { ok, used } = usable(data.events, draft, date)
   const cands = []
   for (const e of ok) {
     if (e.kind !== 'fair' || e.scope === 'far' || !e.date) continue
+    if (e.state && !MELA_STATES.includes(e.state)) continue
     const last = e.date_to && e.date_to > e.date ? e.date_to : e.date
     if (date > last) continue // already over
-    const place = e.place_hi ? fmt(S.upcomingPlace, { place: e.place_hi }) : ''
-    if (e.date <= date) cands.push({ id: e.id, days: 0, text: fmt(S.melaRunning, { title: e.title_hi, date: human(last) }) + place, unrev: used.includes(e.id) })
-    else {
-      const days = daysBetween(date, e.date)
-      if (days > MELA_WINDOW_DAYS) continue
-      const text = last > e.date
-        ? fmt(S.upcomingEventRange, { title: e.title_hi, days, date: human(e.date), date2: human(last) })
-        : fmt(S.upcomingEvent, { title: e.title_hi, days, date: human(e.date) })
-      cands.push({ id: e.id, days, text: text + place, unrev: used.includes(e.id) })
-    }
+    const days = e.date <= date ? 0 : daysBetween(date, e.date)
+    if (days > MELA_WINDOW_DAYS) continue
+    cands.push({ id: e.id, days, title: e.title_hi, place: e.place_hi || '', from: e.date, to: last, why: e.why_hi || null, unrev: used.includes(e.id) })
   }
-  return cands.sort((a, b) => a.days - b.days || (a.id < b.id ? -1 : 1)).slice(0, MELA_MAX)
+  return cands.sort((a, b) => a.days - b.days || (a.id < b.id ? -1 : 1))
 }
-// -> { lines: [heading, ...], ids: [...], usedUnreviewed: [...] } or null. MORNING_CONTENT=off: always null (the old post).
-export function pickMela(date, { draft = false, data, env = process.env } = {}) {
-  if (contentOff(env)) return null
-  const items = melaItems(date, data || {}, draft)
-  return items.length ? { lines: [S.slotMela, ...items.map((i) => i.text)], ids: items.map((i) => i.id), usedUnreviewed: items.filter((i) => i.unrev).map((i) => i.id) } : null
+const melaDates = (i) => (i.to > i.from ? fmt(S.melaDates, { date: human(i.from), date2: human(i.to) }) : human(i.from))
+
+// the Tuesday countdown block: the nearest fair, then the one after it as one extra line
+function melaCountdown(items) {
+  const [first, next] = items
+  const lines = [S.melaCountdownHeading, fmt(S.melaName, { title: first.title, place: first.place }), melaDates(first)]
+  lines.push(first.days === 0 ? fmt(S.melaRunning, { title: first.title, date: human(first.to) }) : fmt(S.melaDaysLeft, { days: first.days }))
+  if (first.why) lines.push(fmt(S.melaWhy, { why: first.why }))
+  if (next) lines.push(fmt(S.melaNext, { title: next.title, place: next.place, date: human(next.from) }))
+  lines.push(S.melaRemember)
+  return lines
+}
+
+// The reminder of model.mela: only exactly 7 days or 1 day before, and not on the day the countdown itself runs.
+// -> { lines, ids, usedUnreviewed } or null. MORNING_CONTENT=off: always null (the old post).
+export function pickMela(date, { draft = false, data, env = process.env, countdownShown = false } = {}) {
+  if (contentOff(env) || countdownShown) return null
+  const items = melaItems(date, data || {}, draft).filter((i) => MELA_REMINDER_DAYS.includes(i.days))
+  if (!items.length) return null
+  return {
+    lines: items.map((i) => fmt(i.days === 1 ? S.melaReminder1 : S.melaReminder7, { title: i.title, place: i.place, date: human(i.from) })),
+    ids: items.map((i) => i.id),
+    usedUnreviewed: items.filter((i) => i.unrev).map((i) => i.id),
+  }
 }
 
 // Batch 24: today's festival from the approved events file (festivals.json is still read first by generate.js).
@@ -161,22 +176,26 @@ function pickSlotNew(date, { draft, data, summary }) {
   const tryKind = (kind) => {
     if (kind === 'scheme') {
       const r = pickScheme(date, data, draft)
-      return r ? { kind, lines: schemeLines(r.scheme, date), scheme: r.scheme, usedUnreviewed: r.unreviewed ? [r.scheme.id] : [] } : null
+      return r ? { kind, linkKey: 'scheme', lines: schemeLines(r.scheme, date), scheme: r.scheme, usedUnreviewed: r.unreviewed ? [r.scheme.id] : [] } : null
     }
     if (kind === 'howto') {
       const r = pickScheme(mondayOf(date), data, draft)
       if (!r || !howtoEligible(r.scheme, date)) return null
-      return { kind, lines: howtoLines(r.scheme), usedUnreviewed: r.unreviewed ? [r.scheme.id] : [] }
+      return { kind, linkKey: 'scheme', lines: howtoLines(r.scheme), usedUnreviewed: r.unreviewed ? [r.scheme.id] : [] }
+    }
+    if (kind === 'mela') {
+      const items = melaItems(date, data, draft)
+      return items.length ? { kind, linkKey: 'mela', lines: melaCountdown(items), usedUnreviewed: items.slice(0, 2).filter((i) => i.unrev).map((i) => i.id) } : null
     }
     if (kind === 'upcoming') {
       const items = upcomingItems(date, data, draft)
-      return items.length ? { kind, lines: [S.slotUpcoming, ...items.map((i) => i.text)], usedUnreviewed: items.filter((i) => i.unrev).map((i) => i.id) } : null
+      return items.length ? { kind, linkKey: 'scheme', lines: [S.slotUpcoming, ...items.map((i) => i.text)], usedUnreviewed: items.filter((i) => i.unrev).map((i) => i.id) } : null
     }
     if (kind === 'money') {
       const { ok, used } = usable((data.moneyFacts || []).filter((m) => inWindow(m, date)), draft, date)
       const it = pickThrottled(ok, date)
       if (!it) return null
-      return { kind, lines: [S.slotMoney, ...it.lines_hi, fmt(S.sourceWithDate, { source: it.source_name, date: human(it.source_date) })], usedUnreviewed: used.includes(it.id) ? [it.id] : [] }
+      return { kind, linkKey: 'msp', lines: [S.slotMoney, ...it.lines_hi, fmt(S.sourceWithDate, { source: it.source_name, date: human(it.source_date) })], usedUnreviewed: used.includes(it.id) ? [it.id] : [] }
     }
     if (kind === 'know') {
       const { ok, used } = usable(data.gyaan, draft, date)
@@ -194,21 +213,22 @@ function pickSlotNew(date, { draft, data, summary }) {
       if (it.source_name) lines.push(fmt(S.kahawatSource, { source: it.source_name }))
       return { kind, lines, usedUnreviewed: used.includes(it.id) ? [it.id] : [] }
     }
-    if (kind === 'recap') return recap(summary)
+    if (kind === 'recap') return recap(summary, melaItems(date, data, draft))
     return null
   }
   // fallback chain: the wanted kind, then 'upcoming', then no slot at all (honest: nothing eligible today)
   return tryKind(want) || (want !== 'upcoming' ? tryKind('upcoming') : null)
 }
 
-function recap(summary) {
+function recap(summary, melas = []) {
   const lines = []
   for (const it of summary?.shown || []) {
     const d = weekChange(it)
     if (d == null) continue
     lines.push(d === 0 ? fmt(S.recapLineFlat, { crop: it.name }) : fmt(S.recapLine, { crop: it.name, arrow: d > 0 ? S.mandiArrowUp : S.mandiArrowDown, delta: `₹${Math.abs(d)}` }))
   }
-  return lines.length ? { kind: 'recap', lines: [S.slotRecap, ...lines], usedUnreviewed: [] } : null
+  for (const m of melas.filter((i) => i.days > 0).slice(0, 2)) lines.push(fmt(S.recapMelaLine, { title: m.title, days: m.days, date: human(m.from) }))
+  return lines.length ? { kind: 'recap', linkKey: 'mandi', lines: [S.slotRecap, ...lines], usedUnreviewed: melas.filter((i) => i.unrev).map((i) => i.id) } : null
 }
 
 // -> { kind, lines: [string], usedUnreviewed: [id] } or null (no slot today)

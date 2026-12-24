@@ -2,7 +2,7 @@
 // or null on failure. Batch 17B: loadWeather() reads the SAME saved forecast the /mausam page uses (weather_cache_v2, Sagar cell,
 // public anon key) and only falls back to this direct Open-Meteo call (daily numbers only) when that cell is missing or too old. The provider is replaceable (see docs/review/batch16a/RECON.md: Open-Meteo free tier is
 // NOT cleared for production use here).
-export const PROVIDER_NAME = 'open-meteo (free tier, NOT cleared for production use)'
+export const PROVIDER_NAME = 'open-meteo (free tier, non-commercial use only; switch to the paid API Standard plan the day the first ad, sponsored listing or fee goes live)'
 export const SAGAR_GRID_KEY = '23.8_78.7' // gridKey(23.8388, 78.7378) - the cell /mausam uses for Sagar
 export const CACHE_MAX_AGE_H = 8          // a saved forecast older than this is not used for the morning post
 

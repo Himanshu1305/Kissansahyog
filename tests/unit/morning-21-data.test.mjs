@@ -117,7 +117,7 @@ test('MSP news: each claimed rise equals the new 2027-28 MSP minus the 2026-27 v
   for (const crop of Object.keys(newMsp)) assert.equal(claimed[crop], newMsp[crop] - ref[crop], `${crop}: claimed +${claimed[crop]}, but ${newMsp[crop]} - ${ref[crop]} = ${newMsp[crop] - ref[crop]}`)
   const rises = Object.entries(claimed).sort((a, b) => b[1] - a[1])
   assert.equal(rises[0][0], 'Mustard'); assert.equal(rises.at(-1)[0], 'Wheat'); assert.match(text, /सरसों सबसे ज़्यादा/); assert.match(text, /गेहूं सबसे कम/)
-  assert.equal(m01.source_date, '2026-10-01')
+  assert.equal(m01.source_date, '2026-09-30') // Batch 31: the Cabinet approval date
 })
 
 test('the PM-किसान and फसल बीमा seeds: window, who_hi for card and voice, and the missing last date is null', () => {
@@ -129,7 +129,7 @@ test('the PM-किसान and फसल बीमा seeds: window, who_hi fo
 
 // ---- length
 test('length: the worst case (6 districts, 4 crops, longest slot, 3 tasks) stays within 1500 and the drop order is unchanged', async () => {
-  assert.deepEqual(DROP_STEPS, ['slot', 'weatherNext', 'rujhan', 'task3', 'crop4']); assert.equal(TARGET_CHARS, 1200); assert.equal(HARD_CHARS, 1500)
+  assert.deepEqual(DROP_STEPS, ['slot', 'rujhan', 'task3', 'crop4']) // Batch 31: no next-days weather line, no district section to drop; assert.equal(TARGET_CHARS, 1200); assert.equal(HARD_CHARS, 1500)
   const long = (n) => `${'वाक्य '.repeat(Math.ceil(n / 6))}`.slice(0, n)
   const data = {
     ...DATA,
@@ -140,7 +140,7 @@ test('length: the worst case (6 districts, 4 crops, longest slot, 3 tasks) stays
   const r = await generate({ date: fx.date, data, nowIso: fx.nowIso, env: {}, loaders: { weather: fx.weatherLoader, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }), districts: districtLoader('heavy') } })
   assert.equal(r.model.slot.kind, 'kahawat'); assert.equal(r.model.tasks.length, 3); assert.equal(r.model.districts.length, 6); assert.ok(r.model.slot.lines.join('\n').length > 300, 'the slot is long')
   assert.ok(r.message.length <= HARD_CHARS, `${r.message.length} characters`); assert.deepEqual(r.violations, [])
-  const order = ['districts', ...DROP_STEPS]
+  const order = DROP_STEPS
   assert.deepEqual(r.compose.dropped, order.slice(0, r.compose.dropped.length), `dropped in the documented order: ${r.compose.dropped}`)
   // force the whole chain: a model so long that every step is needed, still in order
   const huge = { ...r.model, slot: { kind: 'kahawat', lines: ['x', long(1200)], usedUnreviewed: [] } }
