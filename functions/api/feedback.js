@@ -25,7 +25,7 @@ const KIND_LABEL = { suggestion: 'Suggestion', problem: 'Problem', other: 'Other
 const MESSAGE_MIN = 5
 const MESSAGE_MAX = 4000
 const BODY_MAX = 20000 // bytes of JSON we are willing to read
-const MAIL_FROM = 'Kisan Sahyog <hello@kissansahyog.com>'
+const MAIL_FROM = 'Kissan Sahyog <hello@kissansahyog.com>'
 const MAIL_TO = 'grievance@kissansahyog.com'
 const RESEND_ENDPOINT = 'https://api.resend.com/emails'
 // Codes the RPC raises that the person can act on → HTTP status.

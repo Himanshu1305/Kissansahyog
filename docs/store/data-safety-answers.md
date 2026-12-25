@@ -1,6 +1,6 @@
 # Play Console — Data safety form answers (DRAFT)
 
-App: Kisan Sahyog, production package `com.kissansahyog.app`, versionName 0.1.0, versionCode 1
+App: Kissan Sahyog, production package `com.kissansahyog.app`, versionName 0.1.0, versionCode 1
 (`android/app/build.gradle:18-23`). The staging package `com.kissansahyog.app.staging` is for
 testing only and is NOT published.
 

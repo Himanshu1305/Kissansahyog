@@ -8,10 +8,10 @@
 //   npm run android:debug:staging-local   staging + API on http://localhost:8788 (tests only)
 //
 // production (default, unchanged): .env.production, check-prod-env.mjs, API origin
-//   https://kissansahyog.com, applicationId com.kissansahyog.app, label "Kisan Sahyog".
+//   https://kissansahyog.com, applicationId com.kissansahyog.app, label "Kissan Sahyog".
 // staging: .env (the staging project), check-staging-env.mjs, API origin
 //   https://staging.kissansahyog.com, applicationId com.kissansahyog.app.staging,
-//   label "Kisan Sahyog (Staging)" — both apps can be installed side by side.
+//   label "Kissan Sahyog (Staging)" — both apps can be installed side by side.
 // --local-api (staging only, for the feedback/CORS test against `wrangler pages dev`): API
 //   origin http://localhost:8788 and cleartext allowed — through a Gradle property and the
 //   GENERATED android/app/src/main/assets/capacitor.config.json, never the committed config.

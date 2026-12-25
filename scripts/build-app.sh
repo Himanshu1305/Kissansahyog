@@ -2,7 +2,7 @@
 # Builds the signed Android app (live database) in a separate folder, ~/projects/ks-app. Git Bash on Windows.
 #   cd ~/projects/Kissansahyog && git fetch origin release-32 && git show FETCH_HEAD:scripts/build-app.sh > /tmp/build-app.sh && bash /tmp/build-app.sh
 # KS_BRANCH=<branch> builds another branch. Never touches the main folder's code, the website, a database or Google Play.
-# Results (not in git): ~/Downloads/KisanSahyog-test.apk, and out/app/ in the main folder (apk, aab, build.log, result.txt).
+# Results (not in git): ~/Downloads/KissanSahyog-test.apk, and out/app/ in the main folder (apk, aab, build.log, result.txt).
 set -Eeuo pipefail
 MAIN=~/projects/Kissansahyog
 APP=~/projects/ks-app
@@ -56,8 +56,8 @@ const bt = path.join(findSdk(), 'build-tools'); const v = fs.readdirSync(bt).sor
 const r = spawnSync(path.join(findJdk21(), 'bin', process.platform === 'win32' ? 'java.exe' : 'java'), ['-jar', path.join(bt, v, 'lib', 'apksigner.jar'), 'verify', '--print-certs', process.argv[1]], { encoding: 'utf8' })
 console.log((r.stdout || '').match(/SHA-256 digest: ([0-9a-f]{64})/)?.[1] || 'unknown')" "$APK" 2>> "$LOG") || SIG=unknown
 [ "$SIG" = "$KEY_SHA" ] || [ "$SIG" = unknown ] || stop "the app is signed with the wrong key"
-cp "$APK" ~/Downloads/KisanSahyog-test.apk
+cp "$APK" ~/Downloads/KissanSahyog-test.apk
 cp "$APK" "$AAB" "$OUT/"
 trap - ERR
 echo "DONE commit=$(git rev-parse --short HEAD) signature=$([ "$SIG" = "$KEY_SHA" ] && echo ok || echo not-checked) time=$(date '+%Y-%m-%d %H:%M')" > "$OUT/result.txt"
-echo; echo "DONE - the app is in your Downloads folder: KisanSahyog-test.apk"
+echo; echo "DONE - the app is in your Downloads folder: KissanSahyog-test.apk"

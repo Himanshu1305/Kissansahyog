@@ -22,7 +22,7 @@ and is not part of the text to publish.
 
 **हिंदी:** किसान सहयोग वेबसाइट और Android ऐप USD Vision AI LLP चलाती है। निजता से जुड़े किसी भी सवाल के लिए usdvisionai@gmail.com पर लिखें।
 
-**English:** The Kisan Sahyog website and Android app are operated by USD Vision AI LLP. For any privacy question, write to usdvisionai@gmail.com.
+**English:** The Kissan Sahyog website and Android app are operated by USD Vision AI LLP. For any privacy question, write to usdvisionai@gmail.com.
 
 ### A2. What the app keeps on your phone
 

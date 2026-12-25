@@ -198,9 +198,9 @@ export function registerStaging(ctx) {
       prod: { package: (bp.match(/package: name='([^']+)'/) || [])[1], label: (bp.match(/application-label:'([^']*)'/) || [])[1], cleartext: cleartext(PROD_APK), assets: scan(PROD_APK) },
     }
     c.check('staging applicationId is com.kissansahyog.app.staging', facts.staging.package === STAGING_PKG, facts.staging.package)
-    c.check('staging label is "Kisan Sahyog (Staging)"', facts.staging.label === 'Kisan Sahyog (Staging)', facts.staging.label)
+    c.check('staging label is "Kissan Sahyog (Staging)"', facts.staging.label === 'Kissan Sahyog (Staging)', facts.staging.label)
     c.check('staging assets: staging ref present, prod ref absent', facts.staging.assets.stagingRef > 0 && facts.staging.assets.prodRef === 0, facts.staging.assets)
-    c.check('prod applicationId / label unchanged', facts.prod.package === PROD_PKG && facts.prod.label === 'Kisan Sahyog', facts.prod)
+    c.check('prod applicationId / label unchanged', facts.prod.package === PROD_PKG && facts.prod.label === 'Kissan Sahyog', facts.prod)
     c.check('prod assets: prod ref present, staging ref absent', facts.prod.assets.prodRef > 0 && facts.prod.assets.stagingRef === 0, facts.prod.assets)
     c.check('neither default APK allows cleartext traffic', facts.staging.cleartext === false && facts.prod.cleartext === false, { staging: facts.staging.cleartext, prod: facts.prod.cleartext })
     // The guard: a staging build started with the production project's URL in the process.

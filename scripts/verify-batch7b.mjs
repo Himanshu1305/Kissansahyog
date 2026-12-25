@@ -163,7 +163,7 @@ check('3: submit_feedback is called with the service role key from the function 
   && same(sub.body, { p_email: 'kisan@example.com', p_mobile: null, p_kind: 'suggestion', p_message: good.message, p_lang: 'hi', p_device: 'dev-1', p_public_ok: true }), JSON.stringify(sub.body))
 const mail = happy.calls[1]
 check('3: e-mail goes through the Resend REST API with from / to / reply_to as briefed', mail.url === 'https://api.resend.com/emails' && mail.headers.authorization === `Bearer ${SECRETS.RESEND_API_KEY}`
-  && mail.body.from === 'Kisan Sahyog <hello@kissansahyog.com>' && same(mail.body.to, ['grievance@kissansahyog.com']) && mail.body.reply_to === 'kisan@example.com', JSON.stringify({ from: mail.body.from, to: mail.body.to, reply_to: mail.body.reply_to }))
+  && mail.body.from === 'Kissan Sahyog <hello@kissansahyog.com>' && same(mail.body.to, ['grievance@kissansahyog.com']) && mail.body.reply_to === 'kisan@example.com', JSON.stringify({ from: mail.body.from, to: mail.body.to, reply_to: mail.body.reply_to }))
 check('3: subject is "[Feedback/Grievance] <type> — <first 60 chars>"', mail.body.subject === `[Feedback/Grievance] Suggestion — ${good.message.slice(0, 60)}`, mail.body.subject)
 check('3: body (text + HTML) carries type, message, contact, language, time and the public-display answer',
   ['Type: Suggestion', 'Contact: Email: kisan@example.com', 'Language: Hindi', 'Time: ', ' IST', 'Public display allowed: Yes', good.message].every((s) => mail.body.text.includes(s))

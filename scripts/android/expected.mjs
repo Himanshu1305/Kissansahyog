@@ -2,8 +2,8 @@
 // "pass" means, so every entry says why it is what it is.
 
 // Batch 8B — which app flavour this run tests (scripts/test-android.sh --flavor sets KS_FLAVOR):
-//   prod           com.kissansahyog.app          "Kisan Sahyog"            ks-production.apk
-//   staging        com.kissansahyog.app.staging  "Kisan Sahyog (Staging)"  ks-staging.apk
+//   prod           com.kissansahyog.app          "Kissan Sahyog"            ks-production.apk
+//   staging        com.kissansahyog.app.staging  "Kissan Sahyog (Staging)"  ks-staging.apk
 //   staging-local  same app id as staging, API on http://localhost:8788       ks-staging-local.apk
 export const FLAVOR = process.env.KS_FLAVOR || 'prod'
 if (!['prod', 'staging', 'staging-local'].includes(FLAVOR)) throw new Error(`KS_FLAVOR must be prod, staging or staging-local (got ${FLAVOR})`)
@@ -13,7 +13,7 @@ export const PKG = IS_STAGING ? 'com.kissansahyog.app.staging' : 'com.kissansahy
 export const PROD_PKG = 'com.kissansahyog.app'
 export const STAGING_PKG = 'com.kissansahyog.app.staging'
 export const ACTIVITY = `${PKG}/com.kissansahyog.app.MainActivity`
-export const APP_LABEL = IS_STAGING ? 'Kisan Sahyog (Staging)' : 'Kisan Sahyog'
+export const APP_LABEL = IS_STAGING ? 'Kissan Sahyog (Staging)' : 'Kissan Sahyog'
 export const VERSION_NAME = '0.1.0'
 export const VERSION_CODE = '1'
 export const MIN_SDK = '24'

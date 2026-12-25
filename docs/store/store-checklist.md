@@ -35,7 +35,7 @@ the APKs can be side-loaded (no store needed).
 |---|---|---|---|
 | 1.1 | Send Terms + Privacy + `docs/store/data-safety-answers.md` + `docs/store/privacy-policy-additions.md` to the lawyer | Me → Lawyer | backlog L1 `BACKLOG.md:26,167-179` |
 | 1.2 | After lawyer OK: update `/privacy` (Hindi + English) with the app paragraphs, remove the "legal review pending" banner, deploy to production | Lawyer → Claude Code → Me | `privacy-policy-additions.md` §B; backlog L2 |
-| 1.3 | Decide brand spelling: launcher label "Kisan Sahyog" (`android/app/build.gradle:19`, `android/app/src/main/res/values/strings.xml:3`) vs website English "Kissan Sahyog" (`src/lib/i18n/strings.js:10`). Store title draft uses "Kissan Sahyog" (EN) / "किसान सहयोग" (HI). | Me | `listing-en.md` |
+| 1.3 | **DECIDED 25 Dec 2026: "Kissan Sahyog" everywhere in English.** Was: Decide brand spelling: launcher label "Kisan Sahyog" (`android/app/build.gradle:19`, `android/app/src/main/res/values/strings.xml:3`) vs website English "Kissan Sahyog" (`src/lib/i18n/strings.js:10`). Store title draft uses "Kissan Sahyog" (EN) / "किसान सहयोग" (HI). | Me | `listing-en.md` |
 | 1.4 | Decide contact e-mail for store + privacy: `usdvisionai@gmail.com` (this pack) vs `hello@kissansahyog.com` (live privacy page, `src/lib/i18n/legal.js:46,50`) | Me | — |
 | 1.5 **[FIX-FIRST]** | Account deletion must really delete: also delete the Supabase Auth user and the user's photo files | Claude Code + migration you apply | `data-safety-answers.md` §5 |
 | 1.6 **[FIX-FIRST]** | A web page/URL where people can ask for account deletion without the app (Play requires it). Simplest: a short section on `/privacy` or `/grievance` with steps + e-mail | Claude Code | `data-safety-answers.md` §1 |

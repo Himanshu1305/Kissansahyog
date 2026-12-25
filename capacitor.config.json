@@ -1,6 +1,6 @@
 {
   "appId": "com.kissansahyog.app",
-  "appName": "Kisan Sahyog",
+  "appName": "Kissan Sahyog",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

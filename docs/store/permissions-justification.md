@@ -60,7 +60,7 @@ list Approximate and Precise location (see `data-safety-answers.md` §2.1).
 
 Wording if Play (or a reviewer) asks why location is used — paste as is:
 
-> Kisan Sahyog uses your location only while the app is open and only after you press a location
+> Kissan Sahyog uses your location only while the app is open and only after you press a location
 > button. It is used to show nearby farm listings, your local mandi prices, the weather for your
 > area and distances to cold storages and fairs. For weather, the position is rounded to about
 > 10 km before it leaves the phone. If you choose "use my current location" while posting a
@@ -116,7 +116,7 @@ recordings — collected, processed ephemerally, optional, App functionality"
 
 Wording if asked — paste as is:
 
-> Kisan Sahyog uses the microphone only when you tap the mic button to search by voice. The short
+> Kissan Sahyog uses the microphone only when you tap the mic button to search by voice. The short
 > recording is sent over a secure connection to our server, which passes it to Google's Gemini
 > speech service to turn it into text, and the text is used for your search. We do not store the
 > recording. The microphone is never used in the background.
