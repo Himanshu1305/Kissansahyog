@@ -5,7 +5,8 @@ import { daysBetween } from './ist.js'
 import { hasStaleDeadline, approvalExpired } from './freshness.js'
 
 export const MOVE = { pct: 3, rupees: 75, minCommon: 3 }
-export const DEADLINE_DAYS = { early: 14, from: 7, to: 2 }
+// A scheme deadline LEADS only on these days-left; on the other days of the window it is one reminder line under the day's block.
+export const DEADLINE = { leadDays: [14, 7, 3, 1, 0], windowDays: 14, maxReminders: 2 }
 export const MANUAL_MAX_LINES = 3
 const ROUTES = ['/', '/mausam', '/msp', '/yojana', '/kisan-mela', '/sawaal', '/browse', '/pashupalan', '/post']
 
@@ -32,9 +33,29 @@ export function mandiMove(mandi) {
   return hits[0] || null
 }
 
+// verified scheme dates from today to DEADLINE.windowDays away, the nearest first
+function openDeadlines(model) {
+  return (model.schemes || [])
+    .filter((s) => (s.verified === true || s.reviewed === true) && s.deadline && !approvalExpired(s, model.date) && !hasStaleDeadline(s, model.date))
+    .map((s) => ({ s, days: daysBetween(model.date, s.deadline) }))
+    .filter(({ days }) => days >= 0 && days <= DEADLINE.windowDays)
+    .sort((a, b) => a.days - b.days || (a.s.id < b.s.id ? -1 : 1))
+}
+
+const headFor = (title, days) => fmt(days === 0 ? S.leadDeadlineLast : days === 1 ? S.leadDeadlineOne : S.leadDeadlineFirst, { title, days })
+export const reminderLine = ({ title, date, days }) => fmt(days === 0 ? S.reminderLast : days === 1 ? S.reminderOne : S.reminderDays, { title, date, days })
+
 export function pickLead(model, { lintText = null } = {}) {
   const log = []
-  const done = (type, text_lines, linkKey, extra = {}) => ({ type, text_lines, linkKey, reasonLog: log, ...extra })
+  const open = openDeadlines(model)
+  // every open deadline that is not today's lead gets a reminder, also when a warning or a manual lead has taken the top place
+  const done = (type, text_lines, linkKey, extra = {}) => {
+    const reminders = open.filter(({ s }) => !(type === 'deadline' && s.id === extra.items[0].id))
+      .slice(0, DEADLINE.maxReminders)
+      .map(({ s, days }) => ({ id: s.id, title: s.title_hi, date: human(s.deadline), days, source: s.source_name }))
+    for (const r of reminders) log.push(`deadline reminder: ${r.id} in ${r.days} days`)
+    return { type, text_lines, linkKey, reasonLog: log, reminders, ...extra }
+  }
 
   const manual = (model.manualLeads || []).filter((m) => m.date === model.date)
   for (const m of manual) {
@@ -52,22 +73,18 @@ export function pickLead(model, { lintText = null } = {}) {
   }
   log.push('official warning: none supplied')
 
-  const due = (model.schemes || [])
-    .filter((s) => (s.verified === true || s.reviewed === true) && s.deadline && !approvalExpired(s, model.date) && !hasStaleDeadline(s, model.date))
-    .map((s) => ({ s, days: daysBetween(model.date, s.deadline) }))
-    .filter(({ days }) => days === DEADLINE_DAYS.early || (days >= DEADLINE_DAYS.to && days <= DEADLINE_DAYS.from))
-    .sort((a, b) => a.days - b.days || (a.s.id < b.s.id ? -1 : 1))
+  const due = open.filter(({ days }) => DEADLINE.leadDays.includes(days))
   if (due.length) {
     const { s, days } = due[0]
     log.push(`deadline: ${s.id} in ${days} days`)
-    const lines = [fmt(S.leadDeadlineFirst, { title: s.title_hi, days })]
+    const lines = [headFor(s.title_hi, days)]
     if (s.who_hi) lines.push(fmt(S.schemeWho, { who: s.who_hi }))
     lines.push(fmt(S.leadDeadlineDate, { date: human(s.deadline) }))
     if (s.howto?.where_hi) lines.push(fmt(S.leadWhere, { where: s.howto.where_hi }))
     lines.push(fmt(S.leadSource, { source: s.source_name }))
     return done('deadline', lines, 'scheme', { title: s.title_hi, items: [{ id: s.id, source: s.source_name }] })
   }
-  log.push('deadline: no verified scheme date 14 days or 2 to 7 days away')
+  log.push(`deadline: no verified scheme date ${DEADLINE.leadDays.join(', ')} days away`)
 
   const move = mandiMove(model.mandi)
   if (move) {

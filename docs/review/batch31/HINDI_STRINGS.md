@@ -26,7 +26,12 @@ The English column says what each group of strings does; it is a description, no
 | expertPhrase | विशेषज्ञ द्वारा समीक्षित | Expert advice: source line and the reserved phrase | weather block, only with an expert record |
 | leadTitle | ⭐ *आज की सबसे जरूरी बात* | Today's most important thing: headline, deadline, where, source, mandi move, warning | lead block |
 | leadDeadlineFirst | {title}: सिर्फ़ {days} दिन बाकी | Today's most important thing: headline, deadline, where, source, mandi move, warning | lead block |
+| leadDeadlineOne | {title}: आख़िरी तारीख़ कल है | Today's most important thing: headline, deadline, where, source, mandi move, warning | lead block |
+| leadDeadlineLast | {title}: आज आख़िरी दिन है | Today's most important thing: headline, deadline, where, source, mandi move, warning | lead block |
 | leadDeadlineDate | आख़िरी तारीख़: {date} | Today's most important thing: headline, deadline, where, source, mandi move, warning | lead block |
+| reminderDays | ⏳ *{title}:* आख़िरी तारीख़ {date}, अभी {days} दिन बाकी | — | — |
+| reminderOne | ⏳ *{title}:* आख़िरी तारीख़ कल है ({date}) | — | — |
+| reminderLast | ⏳ *{title}:* आज आख़िरी दिन है ({date}) | — | — |
 | teaserDeadline | {title} की आख़िरी तारीख़ की याद | Tomorrow's line | bottom of post |
 | leadWhere | आवेदन कहाँ: {where} | Today's most important thing: headline, deadline, where, source, mandi move, warning | lead block |
 | leadSource | स्रोत: {source} | Today's most important thing: headline, deadline, where, source, mandi move, warning | lead block |

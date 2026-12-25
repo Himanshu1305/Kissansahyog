@@ -8,7 +8,7 @@ import { pickLead, checkManual } from '../../scripts/morning/lib/lead.js'
 import { summarizeDivision } from '../../scripts/morning/lib/mandi.js'
 import { pickNearby, isLive } from '../../scripts/morning/lib/nearby.js'
 import { quotableAnswer, themeFor } from '../../scripts/morning/lib/themes.js'
-import { lint, lintWords, weatherBlock, HARD_CHARS } from '../../scripts/morning/lib/compose.js'
+import { compose, lint, lintWords, weatherBlock, HARD_CHARS } from '../../scripts/morning/lib/compose.js'
 import { loadData, expertFor, cropLineFor } from '../../scripts/morning/lib/generate.js'
 import { buildVoiceScript } from '../../scripts/morning/voice/voiceScript.mjs'
 import { cardData, renderCard } from '../../scripts/morning/card/render.mjs'
@@ -107,11 +107,60 @@ test('B2: manual, then warning, then deadline, then a real mandi move, then the 
   assert.equal(lead({}).type, 'theme')
 })
 
-test('B2: a deadline leads 14 days before once, then daily from 7 to 2 days', () => {
-  const days = (n) => lead({ schemes: [sch(addDays(JAN, n))] }).type
-  for (const n of [14, 7, 5, 2]) assert.equal(days(n), 'deadline', `${n}`)
-  for (const n of [15, 13, 8, 1, 0, -1]) assert.equal(days(n), 'theme', `${n}`)
-  assert.equal(lead({ schemes: [sch(addDays(JAN, 3), { verified: false })] }).type, 'theme')
+test('B2: a deadline leads at 14, 7, 3, 1 and 0 days; on the other days up to the date it is a reminder line', () => {
+  //        days left, lead,       reminder
+  const table = [[20, 'theme', false], [14, 'deadline', false], [13, 'theme', true], [8, 'theme', true], [7, 'deadline', false], [6, 'theme', true],
+    [4, 'theme', true], [3, 'deadline', false], [2, 'theme', true], [1, 'deadline', false], [0, 'deadline', false], [-1, 'theme', false]]
+  for (const [n, type, reminder] of table) {
+    const r = lead({ schemes: [sch(addDays(JAN, n))] })
+    assert.equal(r.type, type, `lead at ${n}`); assert.equal(r.reminders.length, reminder ? 1 : 0, `reminder at ${n}`)
+  }
+  assert.ok(lead({ schemes: [sch(addDays(JAN, 1))] }).text_lines[0].endsWith(S.leadDeadlineOne.replace('{title}', '')))
+  assert.ok(lead({ schemes: [sch(JAN)] }).text_lines[0].endsWith(S.leadDeadlineLast.replace('{title}', '')))
+  const off = lead({ schemes: [sch(addDays(JAN, 3), { verified: false })] })
+  assert.equal(off.type, 'theme'); assert.equal(off.reminders.length, 0)
+})
+
+test('B2: several deadlines - the nearest lead day leads, the others get at most two reminder lines', () => {
+  const at = (id, n) => sch(addDays(JAN, n), { id, title_hi: id })
+  const r = lead({ schemes: [at('far', 7), at('near', 3)] })
+  assert.equal(r.type, 'deadline'); assert.equal(r.items[0].id, 'near'); assert.deepEqual(r.reminders.map((x) => x.id), ['far'])
+  assert.deepEqual(lead({ schemes: [at('a', 12), at('b', 2), at('c', 5)] }).reminders.map((x) => x.id), ['b', 'c'])
+})
+
+test('B2: a warning or a manual lead on the last day does not lose the deadline', () => {
+  const r = lead({ officialWarning: { text_hi: 'x' }, schemes: [sch(JAN)] })
+  assert.equal(r.type, 'warning'); assert.equal(r.reminders[0].days, 0)
+})
+
+// one scheme and nothing else in the Monday theme, so the block shown IS that scheme
+const oneScheme = (deadline) => ({ ...DATA, moneyFacts: [], manualLeads: [], schemes: [{ ...sch(deadline), id: 'only' }] })
+
+test('B2: no reminder line when the theme block already is that scheme; the line is there under any other theme', async () => {
+  const monday = '2026-11-30' // before the themes' replay start, so no earlier day has used the one scheme
+  const same = await simulateDay(monday, { data: oneScheme(addDays(monday, 5)) })
+  assert.equal(same.model.theme.kind, 'scheme'); assert.deepEqual(same.model.reminders, []); assert.ok(!same.message.includes('⏳'))
+  const other = await simulateDay(addDays(monday, 1), { data: oneScheme(addDays(monday, 5)) })
+  assert.equal(other.model.lead.type, 'theme'); assert.equal(other.model.reminders.length, 1)
+  assert.ok(other.message.includes([...other.model.theme.lines].pop() + '\n⏳'), 'directly below the theme block')
+})
+
+test('B1: over the limit the reminder line is the last thing to be dropped', async () => {
+  const r = await simulateDay('2026-12-26', { data: { ...DATA, manualLeads: [] } })
+  assert.equal(r.model.reminders.length, 1); assert.ok(r.message.includes('⏳') && r.message.length <= HARD_CHARS)
+  const grown = (extra) => compose({ ...r.model, theme: { ...r.model.theme, lines: [...r.model.theme.lines, 'क'.repeat(extra)] } })
+  const some = grown(HARD_CHARS - r.message.length + 10)
+  assert.ok(some.text.includes('⏳') && some.chars <= HARD_CHARS); assert.ok(!some.dropped.includes('reminder'))
+  const huge = grown(HARD_CHARS)
+  assert.equal(huge.dropped.at(-1), 'reminder'); assert.ok(!huge.text.includes('⏳'))
+})
+
+test('F: the crop-insurance week of 31 Dec 2026 - leads on 24, 28, 30, 31; reminder lines between; nothing after', async () => {
+  const all = await sim()
+  const got = all.filter((r) => r.date <= '2027-01-02').map((r) => [r.date.slice(5), r.model.lead.type === 'deadline' ? 'lead' : r.model.theme.kind, r.model.reminders.length])
+  assert.deepEqual(got, [['12-24', 'lead', 0], ['12-25', 'pest', 1], ['12-26', 'kahawat', 1], ['12-27', 'recap', 1], ['12-28', 'lead', 0],
+    ['12-29', 'mela', 1], ['12-30', 'lead', 0], ['12-31', 'lead', 0], ['01-01', 'pest', 0], ['01-02', 'kahawat', 0]])
+  assert.ok(all.find((r) => r.date === '2026-12-31').message.includes(S.leadDeadlineLast.replace('{title}: ', '')))
 })
 
 test('B2: a mandi move needs 3% AND Rs 75 over 3 common markets', () => {
@@ -168,6 +217,16 @@ test('C: an unreviewed item never posts; an irrigation item is held when rain is
   assert.equal(pickCropStage([wheat], day, { wet: true }), null)
   assert.equal(pickCropStage([wheat], day).id, wheat.id)
   assert.equal(cropLineFor({ cropStage: [wheat] }, day, { wet: true }), null)
+})
+
+test('C: a wheat irrigation line shows between 25 Dec and 15 Jan, at most three times', () => {
+  const shown = (it) => { const out = []; for (let d = '2026-11-01'; d < '2027-03-01'; d = addDays(d, 1)) if (pickCropStage([it], d)) out.push(d); return out }
+  const byId = (id) => DATA.cropStage.find((c) => c.id === id)
+  // the tillering line is held today; this proves what it would do once it is approved
+  for (const it of [{ ...byId('wheat-tillering'), reviewed: true }, byId('wheat-first-irrigation-late')]) {
+    const days = shown({ ...it, max_shows: 9 })
+    assert.equal(days.length, 3, it.id); assert.ok(days.some((d) => d >= '2026-12-25' && d <= '2027-01-15'), `${it.id} ${days}`)
+  }
 })
 
 // ---------------------------------------------------------------- questions, expert, nearby
@@ -231,7 +290,7 @@ let runs
 const sim = async () => (runs ||= await simulate())
 const themeFirstLine = (r) => (r.model.lead.type === 'theme' ? r.model.theme?.lines[0] : null)
 
-test('F: 21 days - under 1400 characters, lint passes, one link, a weather block every day', async () => {
+test('F: every simulated day - under 1400 characters, lint passes, one link, a weather block every day', async () => {
   const all = await sim()
   assert.equal(all.length, SIM_DAYS)
   for (const r of all) {

@@ -62,7 +62,7 @@ The new box shows, per crop, the median of the day's market prices and how many 
 - **Report `image:`** says "recommended" on lead days, else "optional".
 
 ### Held back (never posted) and why
-Yellow rust rule (no official wheat threshold for this area); late-sown wheat, wheat tillering and pea irrigation lines; 7 sayings; 2 tips
+Yellow rust rule (no official wheat threshold for this area); wheat tillering and pea irrigation lines; 7 sayings; 2 tips
 (one used "free", one carried a phone number).
 
 ### Expert advice record (data/morning/expert-advice.json, shipped empty)
@@ -89,7 +89,7 @@ After Part B: 1118 tests, 1114 pass, 2 fail (the same two as before), 2 skipped.
 
 ### Limits worth knowing
 - Voice script: 490 to 815 characters in the simulation, so thin days may be a little under 35 seconds. No audio was made (no cost).
-- On a deadline week the deadline leads every day from 7 to 2 days before, so that week's themes are not seen.
+- A verified scheme deadline leads only at 14, 7, 3, 1 and 0 days left; on the other days from 14 days before, the weekday theme runs with one reminder line under it.
 - No migration, no SQL, no new dependency. Nothing pushed.
 
 ## Live read-only run, 24 Dec 2026
@@ -170,3 +170,91 @@ New post:
 🔗 kissansahyog.com/yojana?utm_source=whatsapp&utm_medium=channel&utm_campaign=morning_deadline&utm_content=20261224
 👉 *कल:* प्रधानमंत्री फसल बीमा योजना की आख़िरी तारीख़ की याद
 ```
+
+## Fixes 25 Dec
+
+### Deadline cadence
+Leads at 14, 7, 3, 1, 0 days; otherwise one reminder line directly under the theme block (`DEADLINE` in `lib/lead.js`, printed in report.txt).
+
+Choices the fix file did not cover:
+- **Several deadlines:** among those on a lead day, the nearest leads; every other open one (nearest first, at most 2) gets a reminder line.
+- **A warning, a manual lead or a price move on top:** the deadline still gets its reminder line, also on the last day.
+- **Sunday:** the recap no longer repeats a deadline (or its "for whom" line) when the reminder line for it sits right below.
+- **Over 1400 characters:** reminder lines are dropped last, after the fair reminder, the further date first.
+- The voice note and the card are unchanged, so on reminder days they do not mention the deadline.
+- The simulation now starts on 24 Dec (22 days) so that the 7-day lead is in it.
+
+### PMFBY source
+Now "कृषि विभाग, सागर (पत्रिका, 9 दिसंबर 2026)". The Patrika Sagar page was fetched again on 25 Dec: dateline Bina, 31 December, appeal by the Agriculture Department on
+the Collector's direction. The Ratlam report, the Lok Sabha reply and the two 15 Jan sites in the item's note come from the fix file; they were not re-read.
+
+### Wheat irrigation
+- **Tillering stays held.** No official page gives a tillering irrigation day for this area. Looked at: IIWBR advisories 16-31 Dec 2023, 16-30 Jan 2024,
+  1-15 Dec 2024, 16-30 Jan 2025, 16-30 Nov 2026, 16-31 Dec 2026 (first irrigation 20-25 days; 40-45 days is the limit for nitrogen, not an irrigation day);
+  MP Krishi wheat page (tillering by stage name; 40-45 days only when there is just one irrigation). Two web searches found only a variety-specific
+  restricted-irrigation schedule and non-official pages. JNKVV's own pages were not opened.
+- **Late-sown first irrigation is now live.** It was held only because late sowing had no official end date. The IIWBR advisory of 16-31 Dec 2026 gives
+  irrigated late sowing up to 25 December for the central zone (MP) and first irrigation at 20-25 days
+  (https://iiwbr.org.in/wp-content/uploads/2026/12/Final-english-advisory-16-31-Dec-2026.pdf). The line can show 31 Dec, 8 Jan and 16 Jan (hidden if rain is forecast).
+  The 20-25 days is stated generally in that advisory, not under a late-sown heading.
+- There is no late-sown tillering item, and none was added.
+
+### Old tests changed
+| Test | Change | Why |
+|---|---|---|
+| morning-31b "a deadline leads 14 days before once, then daily from 7 to 2" | Replaced by a table of 20, 14, 13, 8, 7, 6, 4, 3, 2, 1, 0, -1 days | New cadence |
+| morning-31b "F: 21 days" | Renamed "every simulated day" | 22 days now |
+| helpers/sim31.mjs | Starts 24 Dec, 22 days | 24 Dec lead has to be seen |
+
+New in morning-31b: two-deadline, warning-on-last-day, no-double-reminder, drop-order, crop-insurance-week and wheat-window tests.
+
+### Live read-only run, 25 Dec 2026
+**The live database refused every request with http 402, "exceed_storage_size_quota"** (project restricted). So both runs have no mandi prices,
+farmer questions or listings, and the forecast came straight from Open-Meteo.
+
+Before (a37dd93):
+
+```
+🙏 *सीताराम किसान भाइयो-बहनो!*
+📅 शुक्रवार, 25 दिसंबर
+
+🌦 *मौसम और खेत सलाह · सागर संभाग*
+बादल, तापमान 15° से 29°C; आज बारिश नहीं।
+आज का मौसम खेत के काम के लिए सामान्य है; रोज़ के काम करें।
+
+⭐ *आज की सबसे जरूरी बात*
+प्रधानमंत्री फसल बीमा योजना: सिर्फ़ 6 दिन बाकी
+किसके लिए: फसल बीमा चाहने वाले किसान
+आख़िरी तारीख़: 31 दिसंबर
+आवेदन कहाँ: बैंक या CSC
+स्रोत: Krishak Jagat (MP agriculture dept announcement)
+
+🛒 *मंडी*
+मंडी के ताज़ा आँकड़े अभी नहीं आए
+
+🔗 kissansahyog.com/yojana?utm_source=whatsapp&utm_medium=channel&utm_campaign=morning_deadline&utm_content=20261225
+👉 *कल:* प्रधानमंत्री फसल बीमा योजना की आख़िरी तारीख़ की याद
+```
+
+After:
+
+```
+🙏 *सीताराम किसान भाइयो-बहनो!*
+📅 शुक्रवार, 25 दिसंबर
+
+🌦 *मौसम और खेत सलाह · सागर संभाग*
+बादल, तापमान 15° से 29°C; आज बारिश नहीं।
+आज का मौसम खेत के काम के लिए सामान्य है; रोज़ के काम करें।
+
+🔍 *फसल की पहचान*
+क्या देखें: सरसों की निचली पत्तियों पर गोल भूरे धब्बे, घेरे जैसे बनते दिखें तो झुलसा हो सकता है।
+क्या करें: खेत देखें और कृषि विभाग या KVK को दिखाएँ।
+⏳ *प्रधानमंत्री फसल बीमा योजना:* आख़िरी तारीख़ 31 दिसंबर, अभी 6 दिन बाकी
+
+🛒 *मंडी*
+मंडी के ताज़ा आँकड़े अभी नहीं आए
+
+🔗 kissansahyog.com/sawaal?utm_source=whatsapp&utm_medium=channel&utm_campaign=morning_pest&utm_content=20261225
+👉 *कल:* शनिवार की कहावत
+```
+

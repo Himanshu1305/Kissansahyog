@@ -8,7 +8,7 @@ Read the new content tables first if you can: CONTENT_BANKS.md, WEATHER_RULES.md
 
     cd ~/projects/ks-b31 && git checkout release-31b && node --test "tests/unit/*.test.mjs" 2>&1 | tail -40
 
-Expected: `pass 1114`, `fail 2` (two old ones: the Mitra form test and the Batch 22 ship record test).
+Expected: `pass 1120`, `fail 2` (two old ones: the Mitra form test and the Batch 22 ship record test).
 
 **Step 2. Put the code on main.** From this moment the next morning post uses it.
 

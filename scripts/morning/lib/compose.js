@@ -5,6 +5,7 @@ import { neutralSky } from './weatherLine.js'
 import { BANNED, BANNED_EN, RE_JI } from './lintWords.js'
 import { divisionWeather } from './division.js'
 import { buildLink } from './links.js'
+import { DEADLINE, reminderLine } from './lead.js'
 import { compose as composeLegacy } from './composeLegacy.js'
 
 // The KVK Sagar number is the site's own constant (src/lib/i18n/strings.js res_card_offices_1); never retyped here.
@@ -126,7 +127,8 @@ export function render(model, opts) {
   if (model.pollYesterday) head.push(model.pollYesterday.label ? fmt(S.pollYesterday, { pct: model.pollYesterday.pct, answer: model.pollYesterday.label }) : fmt(S.pollYesterdayShort, { pct: model.pollYesterday.pct }))
   blocks.push(head.join('\n'))
   blocks.push(weatherBlock(model, opts))
-  const tb = themeBlock(model)
+  const reminders = (model.reminders || []).slice(0, opts.reminders ?? DEADLINE.maxReminders).map(reminderLine)
+  const tb = [themeBlock(model), ...reminders].filter(Boolean).join('\n') // the reminder sits directly below the theme block
   if (tb) blocks.push(tb)
   if (model.mela && opts.mela !== false) blocks.push(model.mela.lines.join('\n')) // the 7-day / 1-day fair reminder
   if (opts.cropLine && model.cropLine) blocks.push([S.cropLineHeading, model.cropLine.text_hi].join('\n'))
@@ -140,11 +142,12 @@ export function render(model, opts) {
   return blocks.join('\n\n')
 }
 
-// Drop order when over the hard limit (B1): the nearby block, the crop-stage line, the teaser, the 3rd mandi line, the "do not" line.
+// Drop order when over the hard limit (B1): the nearby block, the crop-stage line, the teaser, the 3rd mandi line, the "do not" line;
+// then the fair reminder, and the deadline reminder line LAST (it is the most urgent).
 export const DROP_STEPS = ['nearby', 'cropLine', 'teaser', 'crop3', 'dont']
 export function compose(model) {
   if (model.legacy) return composeLegacy(model) // MORNING_CONTENT=off: the whole post as it was before Batch 31
-  const opts = { nearby: true, cropLine: true, teaser: true, crops: 3, dont: true, also: true }
+  const opts = { nearby: true, cropLine: true, teaser: true, crops: 3, dont: true, also: true, reminders: DEADLINE.maxReminders }
   const dropped = []
   let text = render(model, opts)
   for (const step of DROP_STEPS) {
@@ -158,6 +161,11 @@ export function compose(model) {
   if (text.length > HARD_CHARS && model.mela) { // the fair reminder is the last thing to go
     opts.mela = false
     dropped.push('mela')
+    text = render(model, opts)
+  }
+  while (text.length > HARD_CHARS && Math.min(opts.reminders, (model.reminders || []).length) > 0) {
+    opts.reminders = Math.min(opts.reminders, model.reminders.length) - 1 // the further date goes first
+    dropped.push('reminder')
     text = render(model, opts)
   }
   return { text, chars: text.length, dropped, opts, overTarget: text.length > TARGET_CHARS, overHard: text.length > HARD_CHARS }

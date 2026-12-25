@@ -1,12 +1,12 @@
-// Batch 31 - a 21-day rehearsal of the morning post, fully offline. Weather, mandi rows, a warning, a manual lead and one
+// Batch 31 - a 22-day rehearsal (24 Dec to 14 Jan) of the morning post, fully offline. Weather, mandi rows, a warning, a manual lead and one
 // extra deadline are made up here (and only here); every Hindi sentence comes from strings.hi.js and data/morning/*.json.
 import { readFileSync } from 'node:fs'
 import { generate, loadData } from '../../../scripts/morning/lib/generate.js'
 import { addDays } from '../../../scripts/morning/lib/ist.js'
 import { DISTRICTS } from '../../../scripts/morning/lib/districts.js'
 
-export const SIM_FROM = '2026-12-25'
-export const SIM_DAYS = 21
+export const SIM_FROM = '2026-12-24'
+export const SIM_DAYS = 22
 const fx = JSON.parse(readFileSync(new URL('../../fixtures/sim-31.json', import.meta.url), 'utf8'))
 
 const DRY = { tmin: 11, tmax: 27, rainMm: 0, code: 1, cloud: 20, rh: 55 }

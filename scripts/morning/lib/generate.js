@@ -20,7 +20,7 @@ import { BANNERS } from '../../../src/content/kamPani.js'
 import { buildAdvice, THRESHOLDS as ADVICE } from './advice.js'
 import { pickCropStage } from './cropStage.js'
 import { themeFor, repeats, NO_REPEAT_DAYS } from './themes.js'
-import { pickLead, MOVE, DEADLINE_DAYS } from './lead.js'
+import { pickLead, MOVE, DEADLINE } from './lead.js'
 import { loadListings, pickNearby } from './nearby.js'
 import { loadSawaal } from './supa.js'
 import { runway } from './freshness.js'
@@ -194,14 +194,18 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
     model.schemes = data.schemes
     model.manualLeads = data.manualLeads
     model.lead = pickLead(model, { lintText: (t) => lintWords(t) })
-    const t = themeFor(date, { data, sawaal, mandi, draft })
+    const t = themeFor(date, { data, sawaal, mandi, draft, reminded: new Set(model.lead.reminders.map((r) => r.id)) })
     model.theme = t.theme
+    // no reminder when the block shown today is already that same scheme
+    const sameScheme = model.lead.type === 'theme' && t.theme?.kind === 'scheme' ? new Set(t.theme.shown.map((i) => i.id)) : new Set()
+    model.reminders = model.lead.reminders.filter((r) => !sameScheme.has(r.id))
     // tomorrow's teaser: a manual lead is not announced; a deadline day is announced as one, not as the theme it will replace
     const ahead = pickLead({ date: addDays(date, 1), schemes: data.schemes, manualLeads: data.manualLeads }, { lintText: (x) => lintWords(x) })
     model.teaser = ahead.type === 'manual' ? null : ahead.type === 'deadline' ? fmt(S.teaserDeadline, { title: ahead.title }) : t.next ? S.teasers[t.next.kind] || null : null
     if (model.lead.type === 'theme') {
       if (t.theme) { shownItems.push(...t.theme.shown); for (const id of t.theme.unreviewed) unreviewed.push(`${t.theme.kind}:${id}`) }
     } else shownItems.push(...(model.lead.items || []))
+    shownItems.push(...model.reminders.map((r) => ({ id: `reminder:${r.id}`, source: r.source })))
 
     model.mela = pickMela(date, { draft, data, env, countdownShown: model.lead.type === 'theme' && model.theme?.kind === 'mela' })
     if (model.mela) { for (const id of model.mela.usedUnreviewed) unreviewed.push(`mela:${id}`); shownItems.push(...model.mela.ids.map((id) => ({ id, source: 'events.json' }))) }
@@ -227,6 +231,7 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
     extraReport = [
       `lead: ${model.lead.type}${model.lead.type === 'theme' ? ` (${theme ? theme.kind : 'no theme'}${theme && theme.kind !== theme.wanted ? `, the ${theme.wanted} theme had no usable item` : ''})` : ''}`,
       ...model.lead.reasonLog.map((l) => `  ${l}`),
+      `deadline reminder lines: ${model.reminders.length ? model.reminders.map((r) => r.id).join(', ') : 'none'}`,
       `tomorrow teaser: ${ahead.type === 'theme' ? (t.next ? t.next.kind : 'none') : ahead.type}`,
       `repetition check (theme items, last ${NO_REPEAT_DAYS} days): ${repeats(t.history).length ? `FAILED - ${repeats(t.history).join(', ')}` : 'passed, no item twice'}`,
       `weather advice: rule ${model.advice.ruleId || 'none'}${model.advice.reminder ? ' (short reminder, same rule more than 3 days)' : ''}; fired: ${model.advice.fired.join(', ') || 'none'}; held (reviewed:false): ${model.advice.held.join(', ') || 'none'}`,
@@ -272,7 +277,7 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
     `lint: ${violations.length ? `FAILED - ${violations.join('; ')}` : 'passed'}`,
     '',
     'thresholds used:',
-    ...(off ? data.workRules.rules.map((r) => `  ${r.id}: ${JSON.stringify(r.when)}`) : [`  weather advice: ${JSON.stringify(ADVICE)}`, `  lead: mandi move ${MOVE.pct}% and Rs ${MOVE.rupees} over ${MOVE.minCommon}+ common markets; deadline ${DEADLINE_DAYS.early} days and ${DEADLINE_DAYS.to}-${DEADLINE_DAYS.from} days`, `  mandi box: ${JSON.stringify(BOX)}`]),
+    ...(off ? data.workRules.rules.map((r) => `  ${r.id}: ${JSON.stringify(r.when)}`) : [`  weather advice: ${JSON.stringify(ADVICE)}`, `  lead: mandi move ${MOVE.pct}% and Rs ${MOVE.rupees} over ${MOVE.minCommon}+ common markets; deadline leads at ${DEADLINE.leadDays.join(', ')} days left, else a reminder line from ${DEADLINE.windowDays} days (at most ${DEADLINE.maxReminders})`, `  mandi box: ${JSON.stringify(BOX)}`]),
     `  rain verdict (src/lib/weather/rainVerdict.js): dry under ${RV.DRY_BELOW_MM} mm, drizzle to ${RV.LIGHT_MIN_MM}, light to ${RV.MODERATE_MIN_MM}, moderate to ${RV.HEAVY_MIN_MM}, heavy above; chance (%) shown only from ${RV.PROB_SHOWN_MIN_MM} mm; spraying stop at ${RV.SPRAY_STOP_MM_6H} mm in 6 h or wind over ${RV.SPRAY_STOP_WIND_KMH} km/h, caution at ${RV.SPRAY_CAUTION_MM_24H} mm in 24 h; harvest stop at ${RV.HARVEST_STOP_MM_48H} mm in 48 h, caution at ${RV.HARVEST_CAUTION_MM_72H} mm in 72 h`,
     `  mandi: min ${MIN_MANDIS} mandis per crop, max one-step move ${MAX_MOVE_PCT}%, price band ${MEDIAN_BAND[0]}x-${MEDIAN_BAND[1]}x of the ${WINDOW_DAYS}-day median, up to 4 crops`,
     `  KVK phone shown: ${KVK_PHONE}`,

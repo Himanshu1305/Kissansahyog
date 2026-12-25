@@ -60,7 +60,13 @@ export const S = {
   // ---- festival, lead
   leadTitle: '⭐ *आज की सबसे जरूरी बात*',
   leadDeadlineFirst: '{title}: सिर्फ़ {days} दिन बाकी',
+  leadDeadlineOne: '{title}: आख़िरी तारीख़ कल है',
+  leadDeadlineLast: '{title}: आज आख़िरी दिन है',
   leadDeadlineDate: 'आख़िरी तारीख़: {date}',
+  // one reminder line under the day's block, on the days a deadline does not lead
+  reminderDays: '⏳ *{title}:* आख़िरी तारीख़ {date}, अभी {days} दिन बाकी',
+  reminderOne: '⏳ *{title}:* आख़िरी तारीख़ कल है ({date})',
+  reminderLast: '⏳ *{title}:* आज आख़िरी दिन है ({date})',
   teaserDeadline: '{title} की आख़िरी तारीख़ की याद',
   leadWhere: 'आवेदन कहाँ: {where}',
   leadSource: 'स्रोत: {source}',
