@@ -21,8 +21,8 @@ say "1/5 checking your PC"
 [ -f android/keystore.properties ] || stop "the signing settings are missing"
 command -v node > /dev/null || stop "Node is not installed"
 command -v npm > /dev/null || stop "npm is not installed"
-FREE=$(df -Pk "$MAIN" | awk 'NR==2 {print int($4/1048576)}')
-[ "$FREE" -ge 5 ] || stop "only $FREE GB free on the disk, 5 GB needed"
+FREE=$(df -Pk "$MAIN" | awk 'NR==2 { for (i = 2; i <= NF; i++) if ($i ~ /^[0-9]+%$/) { print int($(i-1)/1048576); exit } }')
+[ "${FREE:-99}" -ge 5 ] || stop "only $FREE GB free on the disk, 5 GB needed"
 
 say "2/5 getting the newest app code"
 git fetch origin "$BR" >> "$LOG" 2>&1 || stop "could not get the code from GitHub (internet or GitHub login)"
