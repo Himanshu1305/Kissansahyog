@@ -8,12 +8,12 @@
 // Precision is unchanged from before (low accuracy, never enableHighAccuracy): no more exact
 // location is asked for or stored than until now (7L-2 privacy rule).
 //
-// Batch 33: the position is rounded to 2 decimals (about 1 km) before it leaves this function, because
+// Batch 33: the position is rounded to the nearest 0.005 degree (moves it less than 400 m) before it leaves this function, because
 // a listing is public. The database rounds it again (migration 0082).
 //
 // Resolves { latitude, longitude, step: 'cached' | 'fresh' }.
 // Rejects with an Error whose message is 'denied' (permission refused) or 'unavailable'.
-export const roundPosition = (n) => Math.round(Number(n) * 100) / 100
+export const roundPosition = (n) => Math.round(Number(n) * 200) / 200
 export const CACHED_MAX_AGE_MS = 10 * 60 * 1000
 export const FRESH_TIMEOUT_MS = 20000
 

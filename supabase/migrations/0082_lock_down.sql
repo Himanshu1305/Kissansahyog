@@ -8,7 +8,7 @@
 --    forecast the app fetched itself; the refresh job fills the shared copy.
 -- 4. is_admin(uuid): it was missing, so "answer a farmer's question" and "WhatsApp opt-ins" in the admin console always failed. It now uses the
 --    same rule as every other admin function (live e-mail session).
--- 5. listings: latitude / longitude are rounded to 2 decimals (about 1 km) on every new or moved listing, whatever the app sends.
+-- 5. listings: latitude / longitude are rounded to the nearest 0.005 degree (moves less than 400 m) on every new or moved listing, whatever the app sends.
 --    Existing rows are NOT touched.
 --
 -- No row is deleted or changed. ROLLBACK: supabase/migrations/rollback/0082_lock_down_rollback.sql
@@ -77,8 +77,8 @@ language plpgsql
 set search_path = public, pg_temp
 as $$
 begin
-  new.latitude := round(new.latitude, 2);
-  new.longitude := round(new.longitude, 2);
+  new.latitude := round(new.latitude * 200) / 200;
+  new.longitude := round(new.longitude * 200) / 200;
   return new;
 end;
 $$;

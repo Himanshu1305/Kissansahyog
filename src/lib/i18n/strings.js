@@ -327,7 +327,7 @@ export const strings = {
     en: 'Are you sure you want to delete your account? Your profile, login, all your listings and their photos will be removed permanently.',
   },
   // Batch 33 - store release: deletion page, "not a government service" notice, rounded listing position
-  post_location_saved: { hi: 'आपकी जगह मिल गई (लगभग 1 किमी के दायरे में दिखेगी)', en: 'Location found (shown to within about 1 km)' },
+  post_location_saved: { hi: 'आपकी जगह मिल गई (लगभग 500 मीटर के दायरे में दिखेगी)', en: 'Location found (shown to within about 500 m)' },
   del_nav: { hi: 'खाता हटाएँ', en: 'Delete account' },
   gov_notice_short: { hi: 'किसान सहयोग सरकारी वेबसाइट या ऐप नहीं है।', en: 'Kissan Sahyog is not a government website or app.' },
   gov_notice_link: { hi: 'जानकारी के स्रोत', en: 'Information sources' },

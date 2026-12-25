@@ -31,8 +31,8 @@ select pg_temp.ok(pg_temp.anon($$select count(*)::text from get_whatsapp_optins(
 select set_config('request.headers', json_build_object('x-ks-session', :'ta')::text, true);
 select pg_temp.ok(pg_temp.anon($$select count(*)::text from get_whatsapp_optins('a0000000-0000-0000-0000-0000000000a1')$$)='0','opt-ins work for a signed-in admin');
 select pg_temp.ok(pg_temp.anon($$select count(*)::text from get_whatsapp_optins('a0000000-0000-0000-0000-0000000000a2')$$) like 'ERR%','not for a farmer');
-insert into listings(user_id,listing_type,category,status,details,latitude,longitude,expires_at) values('a0000000-0000-0000-0000-0000000000a2','offer','equipment','active','{}',23.838812,78.737844,now()+interval '1 day');
-select pg_temp.ok((select latitude=23.84 and longitude=78.74 from listings where user_id='a0000000-0000-0000-0000-0000000000a2'),'listing position rounded');
+insert into listings(user_id,listing_type,category,status,details,latitude,longitude,expires_at) values('a0000000-0000-0000-0000-0000000000a2','offer','equipment','active','{}',23.836312,78.737844,now()+interval '1 day');
+select pg_temp.ok((select latitude=23.835 and longitude=78.74 from listings where user_id='a0000000-0000-0000-0000-0000000000a2'),'listing position rounded');
 insert into listings(user_id,listing_type,category,status,details,expires_at) values('a0000000-0000-0000-0000-0000000000a2','offer','equipment','active','{"n":1}',now()+interval '1 day');
 select pg_temp.ok(exists(select 1 from listings where latitude is null and details->>'n'='1'),'a listing without a position is fine');
 rollback;

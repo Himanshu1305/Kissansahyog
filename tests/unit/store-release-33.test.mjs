@@ -13,9 +13,16 @@ test('the app can only ask for approximate location', () => {
   assert.match(read('android/app/src/main/java/com/kissansahyog/app/MainActivity.java'), /coarseLocation\.launch\(Manifest\.permission\.ACCESS_COARSE_LOCATION\)/)
   assert.doesNotMatch(read('src/lib/location/userLocation.js'), /enableHighAccuracy: true/)
 })
-test('a listing position is rounded to about 1 km', async () => {
+test('a listing position is rounded to about 500 m', async () => {
   const { getPostPosition, roundPosition } = await import('../../src/lib/location/postPosition.js')
   assert.equal(roundPosition(23.83882), 23.84)
+  assert.equal(roundPosition(78.737844), 78.74)
+  assert.equal(roundPosition(23.8363), 23.835)
+  for (let i = 0; i < 2000; i++) { // never moves a place more than 400 m in our area
+    const la = 23 + i * 0.000737, lo = 78 + i * 0.000911
+    const m = Math.hypot((roundPosition(la) - la) * 111320, (roundPosition(lo) - lo) * 111320 * Math.cos(la * Math.PI / 180))
+    assert.ok(m < 400, String(m))
+  }
   assert.equal(typeof (getPostPosition ?? roundPosition), 'function')
 })
 test('the app never reads the private story number or writes the weather tables', () => {

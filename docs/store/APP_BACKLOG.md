@@ -2,7 +2,7 @@
 
 ## Ready on `release-32`, waiting for the founder's yes to go live
 - Website: `/delete-account`, new privacy page, "not a government service" + sources, no "free" wording, no install link in the app.
-- Migration 0082: private story number hidden, weather tables closed, two broken admin tools fixed, listing position rounded (about 1 km).
+- Migration 0082: private story number hidden, weather tables closed, two broken admin tools fixed, listing position rounded (about 500 m, founder 25 Dec 2026).
 - App: approximate location only. `MainActivity.java` must be compiled and tried on a phone (also Android 11 or older, if one is at hand).
 - `session_enforced` ON: until then a listing or profile can be changed by anyone who knows the owner's id.
 

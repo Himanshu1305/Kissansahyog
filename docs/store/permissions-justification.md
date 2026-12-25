@@ -28,7 +28,7 @@ microphone are marked `required="false"` so phones without them can still instal
 - Asked only after the user presses a location button and agrees on our own card first.
 - "Share my location": the place is kept on the phone. For weather it is rounded to about 10 km before it is sent.
   To name the place, the approximate position is sent to BigDataCloud.
-- "Use my current location" in the Post form: rounded to 2 decimals (about 1 km) in `postPosition.js` and again by the
+- "Use my current location" in the Post form: rounded to 0.005 degree (about 500 m) in `postPosition.js` and again by the
   database (migration 0082), because the listing is public.
 
 Wording if Play (or a reviewer) asks why location is used — paste as is:
@@ -37,7 +37,7 @@ Wording if Play (or a reviewer) asks why location is used — paste as is:
 > button. It is used to show nearby farm listings, your local mandi prices, the weather for your
 > area and distances to cold storages and fairs. For weather, the position is rounded to about
 > 10 km before it leaves the phone. If you choose "use my current location" while posting a
-> listing, that position is rounded to about 1 km and saved with your public listing. Location is never used in the
+> listing, that position is rounded to about 500 m and saved with your public listing. Location is never used in the
 > background, never used for ads, and you can always type your village instead.
 
 Hindi (for an in-app explanation, if one is added):
@@ -45,7 +45,7 @@ Hindi (for an in-app explanation, if one is added):
 > किसान सहयोग आपकी लोकेशन सिर्फ़ तब लेता है जब ऐप खुला हो और आप लोकेशन वाला बटन दबाएँ। इससे पास की
 > लिस्टिंग, आपकी मंडी के भाव, आपके इलाके का मौसम और कोल्ड स्टोरेज/मेले की दूरी दिखाई जाती है। मौसम के
 > लिए लोकेशन फ़ोन से भेजने से पहले लगभग 10 किमी तक गोल कर दी जाती है। लिस्टिंग डालते समय "मेरी अभी की
-> लोकेशन" चुनें तो वह लोकेशन लगभग 1 किमी तक गोल करके आपकी सार्वजनिक लिस्टिंग के साथ सेव होती है। लोकेशन कभी बैकग्राउंड में या
+> लोकेशन" चुनें तो वह लोकेशन लगभग 500 मीटर तक गोल करके आपकी सार्वजनिक लिस्टिंग के साथ सेव होती है। लोकेशन कभी बैकग्राउंड में या
 > विज्ञापन के लिए इस्तेमाल नहीं होती; आप चाहें तो गाँव का नाम लिख सकते हैं।
 
 ---------------------------------------------------------------------
