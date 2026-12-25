@@ -98,6 +98,7 @@ const CODE_TO_KEY = {
   admin_email_required: 'err_admin_email',
   admin_needs_email: 'err_admin_needs_email',
   already_admin: 'err_admin_already',
+  admin_cannot_delete: 'err_admin_cannot_delete',
   grant_blocked: 'err_admin_grant_blocked',
   kvk_invalid_range: 'adm_kvk_err_range',
   kvk_invalid_date: 'adm_kvk_err_date',

@@ -55,6 +55,7 @@ export default function Profile() {
 
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [delBusy, setDelBusy] = useState(false)
+  const [delErr, setDelErr] = useState(null)
 
   useEffect(() => {
     let alive = true
@@ -101,11 +102,12 @@ export default function Profile() {
   }
 
   async function doDelete() {
-    setDelBusy(true)
+    setDelErr(null); setDelBusy(true)
     try {
       await deleteAccount()
       navigate('/', { replace: true })
-    } catch {
+    } catch (err) {
+      setDelErr(t(err.i18nKey || 'err_unknown'))
       setDelBusy(false)
       setConfirmDelete(false)
     }
@@ -231,6 +233,7 @@ export default function Profile() {
         )}
 
         <div className="rounded-2xl border-2 border-red-200 bg-red-50 p-4">
+          {delErr && <div data-testid="delete-account-error"><Notice tone="error">{delErr}</Notice></div>}
           {!confirmDelete ? (
             <BigButton variant="danger" onClick={() => setConfirmDelete(true)}>{t('delete_account')}</BigButton>
           ) : (

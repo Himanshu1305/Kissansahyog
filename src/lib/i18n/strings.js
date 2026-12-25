@@ -323,9 +323,10 @@ export const strings = {
   err_password_mismatch: { hi: 'दोनों पासवर्ड एक जैसे नहीं हैं।', en: 'The passwords do not match.' },
   delete_account: { hi: 'अकाउंट डिलीट करें', en: 'Delete Account' },
   delete_account_confirm: {
-    hi: 'क्या आप वाकई अकाउंट हटाना चाहते हैं? आपकी सभी लिस्टिंग भी हट जाएंगी।',
-    en: 'Are you sure you want to delete your account? All your listings will be removed too.',
+    hi: 'क्या आप वाकई अकाउंट हटाना चाहते हैं? आपका प्रोफ़ाइल, लॉगिन, सभी लिस्टिंग और उनकी फ़ोटो हमेशा के लिए हट जाएंगी।',
+    en: 'Are you sure you want to delete your account? Your profile, login, all your listings and their photos will be removed permanently.',
   },
+  err_admin_cannot_delete: { hi: 'एडमिन अकाउंट यहाँ से नहीं हटाया जा सकता।', en: 'An admin account cannot be deleted here.' },
   delete_account_yes: { hi: 'हाँ, अकाउंट हटाएं', en: 'Yes, delete account' },
   home_cat_land: { hi: 'भूमि / रकबा', en: 'Land (Bhoomi / Rakba)' },
   home_cat_equipment: { hi: 'उपकरण', en: 'Equipment' },

@@ -551,10 +551,24 @@ export async function changePassword({ email, currentPassword, newPassword }) {
   return true
 }
 
-// Delete the acting profile (cascades their listings) and end any auth session.
+// Batch 32 — permanent: delete_account (migration 0081) removes the profile, its listings and the e-mail login in one
+// step and returns the paths of the listing photos, whose files are removed here right after. It always needs this
+// device's session token; an e-mail user without one gets it silently, anybody else is asked to log in again.
+// Photos are best effort (3 tries): what is left stays queued and scripts/sweep-deleted-photos.mjs removes it.
 export async function deleteAccount(actorId) {
-  const { error } = await supabase.rpc('delete_account', { p_actor_id: actorId })
+  if (!getSessionToken()) {
+    const token = await issueEmailSession()
+    if (token) setSessionToken(token)
+  }
+  const { data, error } = await supabase.rpc('delete_account', { p_actor_id: actorId })
   if (error) throw toAppError(error)
+  const paths = Array.isArray(data) ? data : [] // before migration 0081 the answer was `true`
+  try {
+    if (paths.length) {
+      const { removeListingPhotos } = await import('../listings/listingsApi')
+      for (let i = 0; i < 3; i += 1) if (!(await removeListingPhotos(paths)).error) break
+    }
+  } catch { /* the account is gone; the files stay queued for the sweep */ }
   logout()
   return true
 }

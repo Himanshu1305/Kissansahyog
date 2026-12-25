@@ -69,3 +69,12 @@ jobs:
           if [ -z "$VITE_SUPABASE_URL" ]; then echo "::error::GitHub secret $URL_SECRET_NAME is empty or missing (target: ${{ matrix.target }}). Add it under Settings > Secrets and variables > Actions."; exit 1; fi
           if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then echo "::error::GitHub secret $KEY_SECRET_NAME is empty or missing (target: ${{ matrix.target }}). Add it under Settings > Secrets and variables > Actions."; exit 1; fi
           node scripts/refresh-data.mjs --target ${{ matrix.target }} --expect-project-ref ${{ matrix.expected_ref }}
+
+      # Batch 32: removes photo files of deleted listings / accounts that the phone could not remove itself. Never turns the run red.
+      - name: Remove leftover photos of deleted listings (${{ matrix.target }})
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          VITE_SUPABASE_URL: ${{ matrix.target == 'production' && secrets.PROD_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ matrix.target == 'production' && secrets.PROD_SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/sweep-deleted-photos.mjs --expect-project-ref ${{ matrix.expected_ref }}
