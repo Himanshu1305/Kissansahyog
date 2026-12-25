@@ -79,9 +79,8 @@ export async function fetchLiveWeatherCell(exactLat, exactLon) {
     precip_prob: D.precipitation_probability_max[i] ?? null, wind_max: D.wind_speed_10m_max[i], weathercode: D.weather_code[i],
     et0: D.et0_fao_evapotranspiration?.[i] ?? null, soil_moisture: dayMean(smByDate[date] || []),
   }))
-  // Persist for subsequent visits (RPC — anon can't write weather_cache_v2 directly) and
-  // register the cell so the cron adds season_rain + keeps it fresh. Both best-effort.
-  supabase.rpc('cache_weather_cell', { p_grid_key: key, p_lat: lat, p_lon: lon, p_current: current, p_hourly: hourly, p_daily: daily }).then(() => {}, () => {})
+  // Register the cell so the refresh job fills the shared copy (best effort). The app no longer writes
+  // the forecast itself (Batch 33): anyone could have stored a made-up one for everybody.
   requestGridCell(lat, lon)
   return normalize({ grid_key: key, latitude: lat, longitude: lon, current, hourly, daily, season_rain: null, fetched_at: new Date().toISOString() })
 }
@@ -122,10 +121,7 @@ export async function fetchWeatherCell(lat, lon) {
 export async function requestGridCell(exactLat, exactLon) {
   const { lat, lon } = cellCentre(exactLat, exactLon)
   try {
-    await supabase.from('weather_grid_requests').upsert(
-      { grid_key: gridKey(lat, lon), latitude: lat, longitude: lon, last_requested_at: new Date().toISOString() },
-      { onConflict: 'grid_key' },
-    )
+    await supabase.rpc('request_weather_cell', { p_lat: lat, p_lon: lon }) // migration 0082 (rounds again, India only)
   } catch { /* ignore */ }
 }
 

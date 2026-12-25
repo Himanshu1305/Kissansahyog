@@ -1,23 +1,49 @@
-# Play Console — Data safety form answers (DRAFT)
+# Play Console - Data safety form answers (updated 25 Dec 2026, Batch 33)
 
-App: Kissan Sahyog, production package `com.kissansahyog.app`, versionName 0.1.0, versionCode 1
-(`android/app/build.gradle:18-23`). The staging package `com.kissansahyog.app.staging` is for
-testing only and is NOT published.
+App: Kissan Sahyog, `com.kissansahyog.app`. Not yet pasted into Play Console.
+These answers match the new `/privacy` page (`src/lib/i18n/legal.js`). They are true only once the Batch 33 website release and
+migration 0082 are live, so paste them after that.
 
-Status: DRAFT, written from the code on branch `android-app` (HEAD `05afb36`) on 2026-10-15.
-**Needs founder + lawyer review before it is pasted into Play Console** (backlog L1/L2:
-`docs/review/batch9/BACKLOG.md:26-27`). Google requires the privacy policy to match these answers,
-and the live `/privacy` page does not yet (see §6 and `privacy-policy-additions.md`).
+## A. Copy these into Play Console
 
-How to read the tables: "Collected" means the data leaves the phone (to our servers or to a
-third party called by the app). "Shared" uses Play's meaning: given to a third party, NOT counting
-(a) service providers processing it for us, (b) things the user deliberately makes public or
-sends to another user. Where it is a judgement call, the **conservative answer** is given and the
-alternative is noted — a human decides.
+| Question | Answer |
+|---|---|
+| Collects or shares user data | Yes |
+| All data encrypted in transit | Yes |
+| Account creation | Phone number + OTP; e-mail + password. Browsing needs no account |
+| Delete-account URL | https://kissansahyog.com/delete-account |
+| Delete some data without deleting the account | Yes (listings and photos in the app; the rest by e-mail) |
+| Independent security review | No |
+
+| Data type | Collected | Shared | Ephemeral | Required | Purposes |
+|---|---|---|---|---|---|
+| Approximate location | Yes | Yes (sent to BigDataCloud to name the place) | No | Optional | App functionality |
+| Precise location | **No** (the app cannot ask for it) | No | - | - | - |
+| Name | Yes | No | No | Needed for an account | App functionality, Account management |
+| E-mail address | Yes | No | No | Optional | App functionality, Account management, Developer communications, Fraud prevention |
+| User IDs | Yes | No | No | Needed for an account | Account management |
+| Phone number | Yes | No (2Factor sends the OTP for us) | No | Optional (an e-mail account is possible) | App functionality, Account management, Developer communications, Fraud prevention |
+| Other personal info (land, crops, mandi) | Yes | No | No | Optional | App functionality, Personalisation |
+| Photos | Yes | No (made public by the user) | No | Optional | App functionality |
+| Voice recordings | Yes | No, if the Gemini key is on the paid tier (founder to confirm) | Yes | Optional | App functionality |
+| App interactions | Yes | No | No | Required | App functionality, Fraud prevention |
+| In-app search history (only searches with no result) | Yes | No | No | Required | App functionality |
+| Other user-generated content | Yes | No | No | Optional | App functionality, Developer communications |
+| Device or other IDs (random id made by the app) | Yes | No | No | Required | Fraud prevention, App functionality |
+
+Everything else (financial, health, SMS, contacts, calendar, files, browsing, crash logs, diagnostics, advertising ID): **not collected**.
+
+## B. Deletion - what really happens (migration 0081, live since 25 Dec 2026)
+
+`delete_account` needs the person's own live session. It removes the profile, all listings, the login (Supabase Auth), sign-in
+records and phone alert sign-ups; the app then removes the photo files, and a daily job removes any it missed (that job runs once
+Batch 32 is merged to main). Feedback, questions, stories and fair entries are not linked to an account: removed on request.
 
 ---------------------------------------------------------------------
 
-## 1. Top-level questions
+The sections below are the October code scan. Kept for the code references; where they differ, A and B above are right.
+
+## 1. (October) Top-level questions
 
 | Question | Answer | Evidence |
 |---|---|---|
@@ -160,36 +186,3 @@ server-side, `functions/geocode.js:23`), Resend (e-mails feedback to the team,
 `functions/api/feedback.js:30,158`). Links opened outside the app: YouTube, WhatsApp, Google Maps
 (`src/lib/videos/videosApi.js:28`, `src/lib/share/shareMessages.js:73`,
 `src/lib/coldStorage/coldStorageApi.js:66`).
-
----------------------------------------------------------------------
-
-## 5. Deletion — what really happens (fix or disclose before submission)
-
-In-app: Profile → "अकाउंट डिलीट करें" → confirm → RPC `delete_account` deletes the `profiles` row;
-listings cascade (`supabase/migrations/0011_p3_profile.sql:5-6,52-68`); Kisan Mela interests
-cascade (`0035_kisan_mela.sql:51`); the phone's session is cleared (`authService.js:337`).
-
-Gaps found (HUMAN-REVIEW, needs a code/DB change — not done tonight, no migrations allowed):
-1. **Supabase Auth user is not deleted** — e-mail + password hash stay in Supabase Auth
-   (`delete_account` touches only `public.profiles`, `0011_p3_profile.sql:65`). Play's account
-   deletion policy expects the account itself to be deleted.
-2. **Listing / Q&A photos stay in the public storage bucket** — nothing removes the files
-   (`src/lib/listings/photos.js:24-44` uploads; no delete call exists).
-3. Rows not linked to the account (feedback, daily-update sign-up, success stories, Q&A questions,
-   search misses, view logs by device id) are deleted only on e-mail request.
-4. Security note (backlog B1/B3 pattern): `delete_account(p_actor_id)` is granted to `anon` and
-   trusts the id it is sent (`0011_p3_profile.sql:52-71`). Covered by backlog B1/B3, flagged here
-   because Play reviewers test the deletion flow.
-5. Play requires a **web** link where users can ask for deletion without the app. None exists yet
-   (the privacy page names `hello@kissansahyog.com`: `src/lib/i18n/legal.js:46,50`).
-
----------------------------------------------------------------------
-
-## 6. Mismatches with the live privacy page (feed into backlog L2)
-
-| Live text | Reality in the app | Evidence |
-|---|---|---|
-| Voice: "your phone or browser's own service (Google or Apple) may process it" | In the app the audio goes to our `/transcribe` function and then Google Gemini | `src/lib/i18n/legal.js:27` vs `src/lib/voice/voiceSearch.js:31-35`, `functions/transcribe.js:120-139` |
-| "What we collect: mobile number, pincode, village/town, listing details" | Also e-mail, password (Supabase Auth), name, optional farm profile, photos, device id, IP for voice rate limit, login attempts | `src/lib/i18n/legal.js:15`; §2 |
-| Contact `hello@kissansahyog.com` | Brief for this pack says `usdvisionai@gmail.com` | `src/lib/i18n/legal.js:46,50` |
-| Location "saved in your browser on this device" | True for the banner place; but the Post form's device position is saved on the public listing | `src/lib/i18n/legal.js:34`, `BATCH7L2_REPORT.md:144` |

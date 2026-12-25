@@ -6,7 +6,9 @@
 > L1/L2, `docs/review/batch9/BACKLOG.md:26-27`), these paragraphs go into `privacyPolicy` in
 > `src/lib/i18n/legal.js`, Hindi first, in the same `{ hi, en }` format.
 
-Operator: **USD Vision AI LLP**. Contact for this draft: **usdvisionai@gmail.com**.
+**SUPERSEDED (Batch 33, 25 Dec 2026):** the live text is now `src/lib/i18n/legal.js`. Owner: Shri Abhinandan Dixit; USD Vision AI LLP is builder, maintainer and publisher only; contact hello@kissansahyog.com. Kept for its code references.
+
+Old draft said: operator **USD Vision AI LLP**. Contact for this draft: **usdvisionai@gmail.com**.
 Note for the lawyer/founder: the live page currently gives `hello@kissansahyog.com` (data
 requests) and `grievance@kissansahyog.com` (complaints) (`src/lib/i18n/legal.js:46,50`). Decide
 which address(es) the final policy uses; it must match the Play Console contact.

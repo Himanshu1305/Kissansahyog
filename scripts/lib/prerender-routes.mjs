@@ -9,6 +9,7 @@ import { BAZAAR_CATS } from '../../src/content/pages/bazaar.js'
 export const STATIC_ROUTES = [
   '/',
   '/privacy',
+  '/delete-account',
   '/terms',
   '/grievance',
   '/contact',

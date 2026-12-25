@@ -14,8 +14,8 @@ export const PROD_PKG = 'com.kissansahyog.app'
 export const STAGING_PKG = 'com.kissansahyog.app.staging'
 export const ACTIVITY = `${PKG}/com.kissansahyog.app.MainActivity`
 export const APP_LABEL = IS_STAGING ? 'Kissan Sahyog (Staging)' : 'Kissan Sahyog'
-export const VERSION_NAME = '0.1.0'
-export const VERSION_CODE = '1'
+export const VERSION_NAME = '0.1.1'
+export const VERSION_CODE = '2'
 export const MIN_SDK = '24'
 export const TARGET_SDK = '36'
 export const APP_URL = 'https://localhost'
@@ -24,8 +24,7 @@ export const APP_URL = 'https://localhost'
 export const PERMISSIONS = {
   'android.permission.INTERNET': 'live data from Supabase / weather / the site\'s server functions',
   'android.permission.ACCESS_NETWORK_STATE': 'offline banner: without it the WebView always reports navigator.onLine = true; also required by @capacitor/network',
-  'android.permission.ACCESS_COARSE_LOCATION': '"Share my location"',
-  'android.permission.ACCESS_FINE_LOCATION': '"Share my location" (the page asks for a high-accuracy fix)',
+  'android.permission.ACCESS_COARSE_LOCATION': '"Share my location" (approximate only since Batch 33: MainActivity.java asks for coarse alone)',
   'android.permission.RECORD_AUDIO': 'voice search fallback records audio',
   'android.permission.MODIFY_AUDIO_SETTINGS': 'Capacitor 8 requests it together with RECORD_AUDIO for getUserMedia audio and denies the request unless both are granted (BridgeWebChromeClient.onPermissionRequest)',
   [`${PKG}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`]: 'added automatically by androidx.core (signature-level, app-private); not a user-facing permission',

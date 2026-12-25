@@ -106,6 +106,25 @@ export const about = {
     },
   },
 
+  // Batch 33 (Google Play: an app that shows government information must say it is not a government app and name its sources).
+  not_government: {
+    id: 'sarkari-nahin',
+    title: { hi: 'यह सरकारी सेवा नहीं है', en: 'This is not a government service' },
+    text: {
+      hi: 'किसान सहयोग की वेबसाइट और ऐप निजी हैं। ये किसी सरकारी विभाग के नहीं हैं और किसी सरकारी संस्था से जुड़े नहीं हैं। मंडी भाव, MSP और योजनाओं की जानकारी सार्वजनिक सरकारी स्रोतों से ली जाती है। आवेदन या फ़ैसला करने से पहले आधिकारिक वेबसाइट ज़रूर देखें।',
+      en: 'The Kissan Sahyog website and app are private. They do not belong to any government department and are not affiliated with any government body. Mandi prices, MSP and scheme details are taken from public government sources. Always check the official website before you apply or decide.',
+    },
+    sources_label: { hi: 'मुख्य स्रोत:', en: 'Main sources:' },
+    sources: [
+      { url: 'https://agmarknet.gov.in', label: { hi: 'मंडी भाव: Agmarknet', en: 'Mandi prices: Agmarknet' } },
+      { url: 'https://www.data.gov.in', label: { hi: 'मंडी भाव: data.gov.in', en: 'Mandi prices: data.gov.in' } },
+      { url: 'https://www.pib.gov.in', label: { hi: 'MSP और केंद्र की योजनाएँ: PIB', en: 'MSP and central schemes: PIB' } },
+      { url: 'https://www.myscheme.gov.in', label: { hi: 'सरकारी योजनाएँ: myScheme', en: 'Government schemes: myScheme' } },
+      { url: 'https://pmkisan.gov.in', label: { hi: 'PM-KISAN', en: 'PM-KISAN' } },
+      { url: 'https://mausam.imd.gov.in', label: { hi: 'मौसम की आधिकारिक चेतावनी: IMD', en: 'Official weather warnings: IMD' } },
+    ],
+  },
+
   contact: {
     id: 'sampark',
     title: { hi: 'हमसे संपर्क करें', en: 'How to contact us' },

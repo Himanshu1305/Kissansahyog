@@ -105,10 +105,12 @@ export async function submitSawaal({ question_hi, asked_by_name, asked_by_villag
 }
 
 // --- Kisan Safalta (success stories) --------------------------------------
+// Every public column; contact_phone is private and not readable (migration 0082).
+const SAFALTA_COLUMNS = 'id,farmer_name,village,district,crop_or_activity,story_hi,story_en,income_before,income_after,how_helped_hi,how_helped_en,photo_url,is_published,is_featured,published_at,created_at'
 export async function fetchPublishedSafalta() {
   const { data, error } = await supabase
     .from('kisan_safalta')
-    .select('*')
+    .select(SAFALTA_COLUMNS)
     .eq('is_published', true)
     .order('published_at', { ascending: false })
   if (error) throw toAppError(error)
@@ -118,7 +120,7 @@ export async function fetchPublishedSafalta() {
 export async function fetchFeaturedSafalta(limit = 3) {
   const { data, error } = await supabase
     .from('kisan_safalta')
-    .select('*')
+    .select(SAFALTA_COLUMNS)
     .eq('is_published', true)
     .eq('is_featured', true)
     .order('published_at', { ascending: false })

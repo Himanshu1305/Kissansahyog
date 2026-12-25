@@ -694,7 +694,7 @@ test('T13', 'Location', 'With location permission granted and the emulator posit
   const c = new Checks()
   const files = []
   const detail = {}
-  sh(`pm grant ${PKG} android.permission.ACCESS_FINE_LOCATION`); sh(`pm grant ${PKG} android.permission.ACCESS_COARSE_LOCATION`)
+  sh(`pm grant ${PKG} android.permission.ACCESS_COARSE_LOCATION`)
   sh('cmd location set-location-enabled true')
   const fix = () => adb(['emu', 'geo', 'fix', String(TEST_PLACE.lng), String(TEST_PLACE.lat)]) // longitude first
   const emu = fix()
@@ -718,7 +718,7 @@ test('T13', 'Location', 'With location permission granted and the emulator posit
 
   // Refused: revoking a runtime permission stops the app, so relaunch and ask again.
   await app.close()
-  sh(`pm revoke ${PKG} android.permission.ACCESS_FINE_LOCATION`); sh(`pm revoke ${PKG} android.permission.ACCESS_COARSE_LOCATION`)
+  sh(`pm revoke ${PKG} android.permission.ACCESS_COARSE_LOCATION`)
   await sleep(1500)
   forceStop(); adb(['logcat', '-c']); launchApp(); await sleep(3000)
   await app.connect({ launch: false })
@@ -1130,7 +1130,7 @@ test('L1', 'Post page location fallback', 'Logged in, /post step 3, "use my curr
   const near = (txt) => { const m = String(txt || '').match(/(\d+\.\d+), (\d+\.\d+)/); return !!m && Math.abs(Number(m[1]) - TEST_PLACE.lat) < 0.05 && Math.abs(Number(m[2]) - TEST_PLACE.lng) < 0.05 }
   try {
     // ---- GPS on
-    sh(`pm grant ${PKG} android.permission.ACCESS_FINE_LOCATION`); sh(`pm grant ${PKG} android.permission.ACCESS_COARSE_LOCATION`)
+    sh(`pm grant ${PKG} android.permission.ACCESS_COARSE_LOCATION`)
     sh('cmd location set-location-enabled true')
     fixOnce()
     await ensureApp()
@@ -1180,7 +1180,7 @@ test('L1', 'Post page location fallback', 'Logged in, /post step 3, "use my curr
     c.check('no crash', !!appPid() && fatals.length === 0, { pid: appPid(), fatals: fatals.length })
   } finally {
     sh('cmd location set-location-enabled true')
-    sh(`pm grant ${PKG} android.permission.ACCESS_FINE_LOCATION`); sh(`pm grant ${PKG} android.permission.ACCESS_COARSE_LOCATION`)
+    sh(`pm grant ${PKG} android.permission.ACCESS_COARSE_LOCATION`)
   }
   return fromChecks(id, c, { files: [...files, ev.text(id, 'location.json', obs)], notes: `GPS on → ${(obs.gpsOnAfterPrime || obs.gpsOnFirstTry)?.step || 'no fix'}${obs.gpsPrime ? ' (after one GPS reading in the page; a fresh LOW-accuracy fix was not available on this emulator)' : ''}; GPS off → fallback after ${obs.gpsOff?.ms ?? '?'} ms` })
 })

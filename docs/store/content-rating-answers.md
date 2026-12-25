@@ -9,7 +9,7 @@ submission: founder. Nothing has been submitted.
 
 | Field | Answer |
 |---|---|
-| E-mail for IARC | usdvisionai@gmail.com |
+| E-mail for IARC | hello@kissansahyog.com |
 | Category | **"All other app types"** (on older forms: "Utility, Productivity, Communication, or Other"). Reason: the app is a farming information + classifieds/contact app, not a game, not a store selling digital goods, not primarily news. HUMAN-REVIEW if the form offers "Reference, News, or Educational" — that also fits the information part; pick one and keep the same answers below. |
 
 ## Step 2 — Content questions

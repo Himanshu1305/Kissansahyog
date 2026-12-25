@@ -1,25 +1,20 @@
-# App backlog (25 Dec 2026)
+# App backlog (updated 25 Dec 2026, Batch 33)
 
-Founder's decision (25 Dec 2026): build the app and test it on a real phone first; do these alongside the testing.
+## Ready on `release-32`, waiting for the founder's yes to go live
+- Website: `/delete-account`, new privacy page, "not a government service" + sources, no "free" wording, no install link in the app.
+- Migration 0082: private story number hidden, weather tables closed, two broken admin tools fixed, listing position rounded (about 1 km).
+- App: approximate location only. `MainActivity.java` must be compiled and tried on a phone (also Android 11 or older, if one is at hand).
+- `session_enforced` ON: until then a listing or profile can be changed by anyone who knows the owner's id.
 
-## A. Must be done before Google's production review
-1. Listings / profiles can be changed by anyone who knows the owner's id while `session_enforced` is OFF (0081 closed this for account deletion only). Turn the switch ON, at the latest when the app is released.
-2. Public account-deletion page + its URL in Data safety.
-3. Privacy page: remove the "draft" note, cover the app, OTP/SMS provider and deletion. Lawyer review pending.
-4. "Not a government app" line in the app with source links.
-5. Precise location: Google announced a declaration for apps with ACCESS_FINE_LOCATION (policy date 27 Jan 2027). Prefer approximate only; test on Android 11 and older, where Capacitor's prompt asks for both.
-6. Round "use my current location" on listings (about 1 km).
-7. Store drafts: name "Kissan Sahyog" (double s, founder's final decision 25 Dec 2026; Hindi: किसान सहयोग), no "free", hello@kissansahyog.com, LLP as builder/maintainer, OTP login.
-8. Real app screenshots; reviewer e-mail login (founder sets the password).
-9. Founder's decision on the public address. No production release before it.
-10. Upload key backed up in two places outside the PC.
+## Before Google's production review
+1. Real app screenshots; reviewer e-mail login (founder sets the password).
+2. Founder's decision on the public address. No production release before it.
+3. Upload key backed up in two places outside the PC.
+4. Lawyer review of the privacy page (founder decides whether to wait for it).
+5. Gemini key on the paid tier? Decides one Data safety answer.
 
-## B. Same period, not blocking
-1. `kisan_safalta.contact_phone` readable by the public (no published story has one today).
-2. `weather_grid_requests` writable by anyone; `cache_weather_cell` accepts any values from anyone.
-3. Admin tools `admin_answer_sawaal` and `get_whatsapp_optins` call `is_admin()`, which does not exist on production.
-4. Remaining "Free Registration" / "free account" wording.
-5. Guide register demo still shows the sign-up without OTP (`GUIDE_OTP_LIVE = false`).
-6. Staging database over its storage quota (answers 402).
-7. Website release with the photo clean-up of batch 32.
-8. App: hide the footer "install app" link and /install inside the app.
+## Not blocking
+1. Guide register demo still shows the sign-up without OTP (`GUIDE_OTP_LIVE = false`; the demo order must match the real sign-up first).
+2. Staging database over its storage quota (answers 402).
+3. Listings posted before 0082 keep their exact position until they are edited; rounding them needs a yes (it changes existing rows).
+4. `resolve_village` / `fail_village` can be called by anyone.

@@ -30,7 +30,7 @@ export const PRIVATE_RPCS = [
   'app_login', 'app_login_email', 'app_login_email_guard', 'app_register', 'app_register_phone', 'app_signup', 'app_signup_email',
   'update_profile', 'update_kisan_profile', 'delete_account', 'accept_listing_consents',
   'create_listing_with_location', 'close_listing', 'set_listing_availability', 'set_listing_unavailable',
-  'increment_contact_click', 'increment_listing_view', 'cache_weather_cell', 'claim_geocode_slot',
+  'increment_contact_click', 'increment_listing_view', 'cache_weather_cell', 'request_weather_cell', 'claim_geocode_slot',
   'next_pending_village', 'resolve_village', 'fail_village', 'log_search_miss', 'log_join_click',
   'set_language', 'set_mela_interest', 'submit_carbon_suggestion', 'vote_carbon_poll',
   'submit_listing_report', 'subscribe_alert',

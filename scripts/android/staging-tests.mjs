@@ -321,7 +321,7 @@ export function registerStaging(ctx) {
     const files = []
     const how = {}
     c.check('logged in as user A', (await session())?.phone === ACCT.A.phone)
-    sh(`pm grant ${PKG} android.permission.ACCESS_FINE_LOCATION`); sh(`pm grant ${PKG} android.permission.ACCESS_COARSE_LOCATION`)
+    sh(`pm grant ${PKG} android.permission.ACCESS_COARSE_LOCATION`)
     sh('cmd location set-location-enabled true') // off after a fresh emulator boot
     adb(['emu', 'geo', 'fix', String(TEST_PLACE.lng), String(TEST_PLACE.lat)])
     await ensureApp() // pm grant can restart the app

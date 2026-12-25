@@ -126,6 +126,16 @@ export default function About() {
         <Para>{p(about.who.text)}</Para>
       </SectionBlock>
 
+      <SectionBlock id={about.not_government.id} title={p(about.not_government.title)}>
+        <Para>{p(about.not_government.text)}</Para>
+        <p className="mt-3 text-[15px] font-bold" style={{ color: 'var(--ks-ink-3)' }}>{p(about.not_government.sources_label)}</p>
+        <ul className="mt-1 list-disc space-y-1 pl-6 text-[17px]" data-testid="about-gov-sources">
+          {about.not_government.sources.map((s) => (
+            <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className={linkClass} style={{ color: 'var(--ks-green-dark)' }}>{p(s.label)}</a></li>
+          ))}
+        </ul>
+      </SectionBlock>
+
       <FarmerVoices />
 
       <SectionBlock id={about.contact.id} title={p(about.contact.title)}>

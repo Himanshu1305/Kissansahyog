@@ -95,7 +95,7 @@ export function getDevicePosition() {
     navigator.geolocation.getCurrentPosition(
       (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
       (err) => reject(new Error(err && err.code === 1 ? 'denied' : 'unavailable')),
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
+      { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 },
     )
   })
 }

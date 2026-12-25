@@ -16,6 +16,10 @@ export const ROUTE_SEO = {
     title: { hi: 'गोपनीयता नीति — किसान सहयोग', en: 'Privacy Policy — Kissan Sahyog' },
     description: { hi: 'हम कौन-सी जानकारी लेते हैं, क्यों लेते हैं, और आप सहमति कैसे वापस ले सकते हैं या खाता हटा सकते हैं।', en: 'What information we collect, why, and how you can withdraw consent or delete your account.' },
   },
+  '/delete-account': {
+    title: { hi: 'खाता और डेटा हटाएँ — किसान सहयोग', en: 'Delete your account and data — Kissan Sahyog' },
+    description: { hi: 'किसान सहयोग का खाता, लिस्टिंग और फ़ोटो हमेशा के लिए कैसे हटाएँ: ऐप, वेबसाइट या ईमेल से।', en: 'How to permanently delete your Kissan Sahyog account, listings and photos: in the app, on the website or by email.' },
+  },
   '/terms': {
     title: { hi: 'उपयोग की शर्तें — किसान सहयोग', en: 'Terms of Use — Kissan Sahyog' },
     description: { hi: 'मंच की भूमिका (मध्यस्थ), कोई लेन-देन नहीं, विक्रेता घोषणाएं, शिकायत व हटाने की प्रक्रिया।', en: 'Our intermediary role, no on-platform transactions, provider declarations, and the report/takedown process.' },

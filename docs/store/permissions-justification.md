@@ -9,7 +9,6 @@ use the same manifest; only the app id / label / cleartext flag differ,
 | `INTERNET` | normal | Everything: prices, weather, listings, login | `AndroidManifest.xml:41` |
 | `ACCESS_NETWORK_STATE` | normal | Know when the phone is offline, show the offline notice and the time of the saved data | `AndroidManifest.xml:42-43`; `@capacitor/network` (`package.json`), `src/lib/offline/status.js:42` |
 | `ACCESS_COARSE_LOCATION` | dangerous (runtime) | Nearby listings, local mandi, weather, distances | `AndroidManifest.xml:44-45` |
-| `ACCESS_FINE_LOCATION` | dangerous (runtime) | Same features; the "share my location" button asks the WebView for a high-accuracy fix | `AndroidManifest.xml:46`, `src/lib/location/userLocation.js:92-100` |
 | `RECORD_AUDIO` | dangerous (runtime) | Voice search (mic button) | `AndroidManifest.xml:47-49` |
 | `MODIFY_AUDIO_SETTINGS` | normal | Required together with RECORD_AUDIO by Capacitor's WebView before it grants the mic | `AndroidManifest.xml:47-50` (comment) |
 
@@ -21,50 +20,24 @@ microphone are marked `required="false"` so phones without them can still instal
 
 ---------------------------------------------------------------------
 
-## 1. Location (coarse and fine) — foreground only
+## 1. Location - approximate only, foreground only (Batch 33)
 
-**When it is asked:** only after the user presses a location button. The app first shows its own
-card; the Android prompt appears only after the user agrees (`src/lib/location/userLocation.js:90-91`
-"only call it after the visitor agreed"). The user can always type or pick a village/town instead.
+`ACCESS_FINE_LOCATION` was removed on 25 Dec 2026. Capacitor's own prompt asks for coarse and fine together, so
+`MainActivity.java` answers the page's location request itself and asks for coarse alone. No precise-location declaration is needed.
 
-**Two uses:**
-
-1. **"मेरी लोकेशन / Share my location"** (location banner, Mausam, nearby):
-   - asks for a high-accuracy position (`enableHighAccuracy: true`, 15 s timeout,
-     `src/lib/location/userLocation.js:92-100`);
-   - the place is saved **on the phone only** (`localStorage`, `userLocation.js:36-42`), with a
-     "Clear my location" button (`docs/review/BATCH7L2_REPORT.md:150-156`);
-   - for weather, the position is rounded to the centre of a 0.1° cell (about 10 km) before it is
-     sent to our weather table or to Open-Meteo (`BATCH7L2_REPORT.md:121-134`);
-   - for "offers near you", an area box is sent in the query and not stored
-     (`BATCH7L2_REPORT.md:147`);
-   - to show a place name, the exact position may be sent to BigDataCloud when it is not close to
-     a known place (`src/lib/location/locationStore.js:17-27`, `BATCH7L2_REPORT.md:150-151`).
-2. **Post form "use my current location"** (only when posting a listing):
-   - low-accuracy fix (`enableHighAccuracy: false`): first a position the phone already has (up to
-     10 minutes old), else a fresh network/Wi-Fi fix up to 20 s, else the user types the village
-     (`src/lib/location/postPosition.js:1-40`);
-   - the coordinates are saved **on the listing, which is public**, without rounding
-     (`BATCH7L2_REPORT.md:144`). Open decision, backlog B9 (`docs/review/batch9/BACKLOG.md:31`):
-     round to ~1 km or the village centre before saving. Recommended before release.
-
-**Coarse vs fine:** FINE is declared because use 1 asks for high accuracy. If the founder decides
-to drop FINE (coarse is enough for town-level features and weather is rounded anyway), both
-location features would still work at ~1–3 km accuracy; that is a code + manifest change for a
-later batch, not done tonight. On Android 12+ the user can already choose "Approximate" in the
-system prompt and the app keeps working.
-
-**Play Console declaration:** Play's location *declaration form* is only for **background**
-location. This app has none, so no declaration form is needed. The Data safety form must still
-list Approximate and Precise location (see `data-safety-answers.md` §2.1).
+- Asked only after the user presses a location button and agrees on our own card first.
+- "Share my location": the place is kept on the phone. For weather it is rounded to about 10 km before it is sent.
+  To name the place, the approximate position is sent to BigDataCloud.
+- "Use my current location" in the Post form: rounded to 2 decimals (about 1 km) in `postPosition.js` and again by the
+  database (migration 0082), because the listing is public.
 
 Wording if Play (or a reviewer) asks why location is used — paste as is:
 
-> Kissan Sahyog uses your location only while the app is open and only after you press a location
+> Kissan Sahyog uses your approximate location only while the app is open and only after you press a location
 > button. It is used to show nearby farm listings, your local mandi prices, the weather for your
 > area and distances to cold storages and fairs. For weather, the position is rounded to about
 > 10 km before it leaves the phone. If you choose "use my current location" while posting a
-> listing, that position is saved with your public listing. Location is never used in the
+> listing, that position is rounded to about 1 km and saved with your public listing. Location is never used in the
 > background, never used for ads, and you can always type your village instead.
 
 Hindi (for an in-app explanation, if one is added):
@@ -72,7 +45,7 @@ Hindi (for an in-app explanation, if one is added):
 > किसान सहयोग आपकी लोकेशन सिर्फ़ तब लेता है जब ऐप खुला हो और आप लोकेशन वाला बटन दबाएँ। इससे पास की
 > लिस्टिंग, आपकी मंडी के भाव, आपके इलाके का मौसम और कोल्ड स्टोरेज/मेले की दूरी दिखाई जाती है। मौसम के
 > लिए लोकेशन फ़ोन से भेजने से पहले लगभग 10 किमी तक गोल कर दी जाती है। लिस्टिंग डालते समय "मेरी अभी की
-> लोकेशन" चुनें तो वह लोकेशन आपकी सार्वजनिक लिस्टिंग के साथ सेव होती है। लोकेशन कभी बैकग्राउंड में या
+> लोकेशन" चुनें तो वह लोकेशन लगभग 1 किमी तक गोल करके आपकी सार्वजनिक लिस्टिंग के साथ सेव होती है। लोकेशन कभी बैकग्राउंड में या
 > विज्ञापन के लिए इस्तेमाल नहीं होती; आप चाहें तो गाँव का नाम लिख सकते हैं।
 
 ---------------------------------------------------------------------
@@ -141,6 +114,4 @@ Normal permission — no prompt, no declaration.
 
 ## Open items for a human
 
-- B9: round the Post-form position before saving (public listing). `BACKLOG.md:31`.
 - Gemini API tier (free vs paid) decides the Data-safety "shared" answer for audio.
-- Optional: drop `ACCESS_FINE_LOCATION` and use low accuracy everywhere (code + manifest change).

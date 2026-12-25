@@ -5,49 +5,74 @@
 //
 // LEGAL REVIEW PENDING: this is a plain-language placeholder written to avoid a
 // 404 and set honest expectations. Have it reviewed by counsel before public
-// launch. Contact for data/legal queries: usdvisionai@gmail.com
+// launch. Contact for data/legal queries: hello@kissansahyog.com
 
 export { termsOfUse, termsNote } from './termsContent.js'
 
+// Batch 33: rewritten for the Android app, OTP login and account deletion. It must say the same as docs/store/data-safety-answers.md.
+export const PRIVACY_UPDATED = { hi: 'अपडेट: 25 दिसंबर 2026', en: 'Updated: 25 December 2026' }
+
 export const privacyPolicy = [
   {
-    hi: 'हम क्या जानकारी लेते हैं: आपका मोबाइल नंबर, पिन कोड, गाँव/कस्बा और आपकी लिस्टिंग का विवरण (जैसे ज़मीन का आकार, उपकरण का प्रकार, दाम)।',
-    en: 'What we collect: your mobile number, pincode, village/town, and your listing details (such as land size, equipment type, price).',
+    title: { hi: 'यह नीति किसके लिए है', en: 'What this policy covers' },
+    hi: 'यह नीति किसान सहयोग की वेबसाइट (kissansahyog.com) और Android ऐप दोनों के लिए है। किसान सहयोग के स्वामी और संचालक श्री अभिनन्दन दीक्षित हैं। वेबसाइट और ऐप USD Vision AI LLP ने बनाए हैं; वही इनका रखरखाव करती है और Google Play पर ऐप प्रकाशित करती है।',
+    en: 'This policy covers both the Kissan Sahyog website (kissansahyog.com) and the Android app. Kissan Sahyog is owned and run by Shri Abhinandan Dixit. USD Vision AI LLP built and maintains the website and app, and publishes the app on Google Play.',
   },
   {
-    hi: 'इसका उपयोग कैसे होता है: आपके 30 किमी के दायरे में सही मिलान दिखाने और दूसरे उपयोगकर्ताओं को आपकी लिस्टिंग दिखाने के लिए। फ़ोन नंबर तभी दिखता है जब कोई उपयोगकर्ता सूचना पढ़कर संपर्क करना चुनता है।',
-    en: 'How it is used: to show relevant matches within 30km of you and to display your listing to other users. A phone number is shown only when a user chooses to make contact after reading the notice.',
+    title: { hi: 'हम क्या जानकारी लेते हैं', en: 'What we collect' },
+    hi: 'देखने के लिए खाता ज़रूरी नहीं है। खाता बनाने पर: नाम, गाँव या कस्बा, और मोबाइल नंबर या ईमेल (ईमेल वाले खाते में पासवर्ड भी, जो सुरक्षित रूप में रखा जाता है)। आप चाहें तो: ज़मीन, मुख्य फसलें, पसंदीदा मंडी और WhatsApp पर जानकारी पाने की सहमति (शुरू में बंद)। लिस्टिंग डालने पर: उसका विवरण, जगह और फ़ोटो। फ़ॉर्म भरने पर: आपका संदेश, सवाल या कहानी, और संपर्क अगर आप दें।',
+    en: 'You do not need an account to look around. When you create an account: name, village or town, and mobile number or email (an email account also has a password, stored in protected form). If you choose: land, main crops, preferred mandi and consent to receive information on WhatsApp (off to begin with). When you post a listing: its details, place and photos. When you fill in a form: your message, question or story, and your contact if you give it.',
   },
   {
-    hi: 'हम क्या नहीं करते: हम कोई भुगतान नहीं संभालते, आपका डेटा बेचते नहीं, और अभी किसी तीसरे पक्ष के विज्ञापन के लिए डेटा साझा नहीं करते।',
-    en: 'What we do NOT do: we do not process any payments, we do not sell your data, and we do not share data for third-party advertising at this time.',
+    title: { hi: 'अपने-आप दर्ज होने वाली जानकारी', en: 'What is recorded automatically' },
+    hi: 'लिस्टिंग कितनी बार देखी गई, "नंबर देखें" कितनी बार दबाया गया, और वे खोजें जिनका कोई नतीजा नहीं मिला। गिनती सही रखने और गलत इस्तेमाल रोकने के लिए ऐप या ब्राउज़र एक रैंडम नंबर बनाता है; यह आपके फ़ोन की असली पहचान (IMEI या विज्ञापन आईडी) नहीं है। सुरक्षा के लिए लॉगिन की कोशिशें और इंटरनेट पता (IP) कुछ समय के लिए दर्ज हो सकते हैं।',
+    en: 'How often a listing is viewed, how often "show number" is pressed, and searches that found nothing. To keep counts right and prevent misuse, the app or browser creates a random number; it is not your phone’s real identity (IMEI or advertising ID). For security, login attempts and the internet address (IP) may be recorded for some time.',
   },
   {
-    hi: 'आवाज़ से खोज: माइक से बोली गई बात केवल खोज चलाने के लिए इस्तेमाल होती है; किसान सहयोग इसे कभी सेव नहीं करता। आवाज़ को लिखाई में बदलने के लिए आपके फ़ोन या ब्राउज़र की अपनी सेवा (जैसे Google या Apple) उसे प्रोसेस कर सकती है।',
-    en: 'Voice search: what you say into the mic is used only to run a search; Kissan Sahyog never saves it. To turn your voice into text, your phone or browser’s own service (for example Google or Apple) may process it.',
-  },
-  // Batch 7L-1 Stage B, updated in Batch 7L-2 (rounded weather position, Clear button) — "Your location". States only what the code does (userLocation.js,
-  // LocationProvider.jsx, weatherApiV2.js, locationStore.js, places.js). Flagged for lawyer
-  // review in docs/legal/TERMS_DRAFT_FOR_LAWYER.md.
-  {
-    hi: 'आपकी लोकेशन: इसे साझा करना ज़रूरी नहीं है। अगर आप अपने फ़ोन की लोकेशन साझा करते हैं, या अपना गाँव या कस्बा लिखते या चुनते हैं, तो हम उसका इस्तेमाल सिर्फ़ आपके पास के ऑफ़र, मंडी भाव, मौसम, और मेला, कोल्ड स्टोरेज व खोज के नतीजों की दूरी दिखाने के लिए करते हैं। यह आपके इसी फ़ोन के ब्राउज़र में सेव रहती है, आपके खाते या प्रोफ़ाइल में नहीं। अगर आप लॉगिन हैं और इस फ़ोन पर कोई जगह सेव नहीं है, तो आपकी प्रोफ़ाइल में पहले से दर्ज गाँव की जगह इस्तेमाल होती है। पास के ऑफ़र खोजने के लिए हमारे डेटाबेस से आपके आस-पास के इलाके के ऑफ़र माँगे जाते हैं; यह आपके खाते में सेव नहीं होता। मौसम दिखाने के लिए आपकी जगह को पहले लगभग 10 किमी के इलाके तक गोल किया जाता है। सिर्फ़ यही गोल की हुई जगह हमारे मौसम-भंडार और मौसम सेवा Open-Meteo को भेजी जाती है और सिर्फ़ यही सेव होती है, आपके नाम, मोबाइल नंबर या खाते के साथ नहीं। मौसम के लिए आपकी सटीक जगह सेव नहीं होती। आपकी जगह का नाम बताने के लिए जगह नक्शा सेवा BigDataCloud को भेजी जा सकती है, और जो नाम आप नक्शे पर खोजने को कहें वह OpenStreetMap को जाता है। आप अपनी जगह के नाम के पास "बदलें" दबाकर इसे कभी भी बदल सकते हैं। इसे हटाने के लिए अपनी जगह के नाम के पास "मेरी लोकेशन हटाएँ" दबाएँ; ब्राउज़र की सेटिंग में लोकेशन की अनुमति भी बंद कर सकते हैं।',
-    en: 'Your location: sharing it is optional. If you share your device location, or type or pick your village or town, we use it only to show offers near you, mandi prices, weather, and how far melas, cold storages and search results are from you. It is saved in your browser on this device, not in your account or profile. If you are logged in and no place is saved on this device, the village location already in your profile is used. To find offers near you, our database is asked for offers in the area around you; this is not saved to your account. To show the weather, your position is first rounded to an area of about 10 km. Only that rounded position is sent to our weather store and to the weather service Open-Meteo, and only that is saved, not against your name, mobile number or account. Your exact position is not saved for weather. To name your place, the position may be sent to the map service BigDataCloud, and a place name you ask us to look up on the map goes to OpenStreetMap. You can change it anytime with the "Change" link next to your place name. To remove it, press "Clear my location" next to your place name; you can also turn off location permission in your browser settings.',
+    title: { hi: 'इसका उपयोग कैसे होता है', en: 'How it is used' },
+    hi: 'खाता चलाने, आपकी लिस्टिंग दूसरों को दिखाने, आपके पास के ऑफ़र, मंडी भाव और मौसम दिखाने, आपके संदेश का जवाब देने और गलत इस्तेमाल रोकने के लिए। आपकी लिस्टिंग और उसकी फ़ोटो सबको दिखती है। आपका नाम और नंबर तभी दिखता है जब कोई उपयोगकर्ता सूचना पढ़कर संपर्क करना चुनता है, और तब नहीं जब आपने इसे छिपाने का विकल्प चुना हो। छिपाने पर भी, जिस लिस्टिंग पर आपने नंबर दिखाने की सहमति दी है, उसमें नंबर दिखेगा।',
+    en: 'To run your account, show your listing to others, show offers, mandi prices and weather near you, reply to your messages and prevent misuse. Your listing and its photos are visible to everyone. Your name and number are shown only when a user reads the notice and chooses to make contact, and not if you chose to keep them hidden. Even then, a listing on which you agreed to show your number will show it.',
   },
   {
-    hi: 'वैकल्पिक जानकारी: आपकी प्रोफ़ाइल का अतिरिक्त विवरण, और यदि आप सहमति दें तो WhatsApp पर जानकारी पाने की पसंद (डिफ़ॉल्ट रूप से बंद) — जैसे पसंदीदा मंडी और मुख्य फसलें। यह सहमति देना ज़रूरी नहीं है।',
-    en: 'Optional information: extra profile details, and — only if you opt in — a preference to receive information on WhatsApp (off by default), such as a preferred mandi and your main crops. This consent is not required.',
+    title: { hi: 'मोबाइल नंबर और OTP', en: 'Mobile number and OTP' },
+    hi: 'मोबाइल से लॉगिन के लिए आपका नंबर SMS सेवा 2Factor को भेजा जाता है, ताकि OTP आप तक पहुँचे। ऐप आपके SMS नहीं पढ़ता। अपना OTP किसी को न बताएँ; हम फ़ोन करके OTP कभी नहीं माँगते।',
+    en: 'To log in by mobile, your number is sent to the SMS service 2Factor so that the OTP reaches you. The app does not read your SMS. Never share your OTP; we never call to ask for it.',
+  },
+  // Location: states only what the code does (userLocation.js, postPosition.js, weatherApiV2.js, locationStore.js, places.js).
+  {
+    title: { hi: 'आपकी लोकेशन', en: 'Your location' },
+    hi: 'लोकेशन देना ज़रूरी नहीं है; आप गाँव या कस्बा लिख सकते हैं। ऐप सिर्फ़ अनुमानित लोकेशन लेता है, वह भी तब जब ऐप खुला हो और आप अनुमति दें; बैकग्राउंड में कभी नहीं। यह आपके पास के ऑफ़र, मंडी भाव, मौसम और दूरी दिखाने के काम आती है और आपके फ़ोन या ब्राउज़र में ही सेव रहती है। मौसम के लिए जगह को लगभग 10 किमी तक गोल करके हमारे मौसम-भंडार और मौसम सेवा Open-Meteo को भेजा जाता है। जगह का नाम बताने के लिए लोकेशन नक्शा सेवा BigDataCloud को भेजी जा सकती है, और जो नाम आप नक्शे पर खोजें वह OpenStreetMap को जाता है। लिस्टिंग डालते समय "अभी की लोकेशन" चुनने पर जगह लगभग 1 किमी तक गोल करके लिस्टिंग के साथ सेव होती है और सबको दिख सकती है। "बदलें" या "मेरी लोकेशन हटाएँ" से इसे बदलें या हटाएँ; फ़ोन या ब्राउज़र की सेटिंग में अनुमति भी बंद कर सकते हैं।',
+    en: 'Sharing your location is optional; you can type your village or town. The app uses only your approximate location, and only while it is open and you allow it; never in the background. It is used to show offers, mandi prices, weather and distances near you, and is saved only on your phone or in your browser. For weather, the place is rounded to about 10 km and sent to our weather store and the weather service Open-Meteo. To name your place, the location may be sent to the map service BigDataCloud, and a name you look up on the map goes to OpenStreetMap. If you choose "current location" while posting a listing, the place is rounded to about 1 km, saved with the listing and can be seen by everyone. Use "Change" or "Clear my location" to change or remove it; you can also turn off the permission in your phone or browser settings.',
   },
   {
-    hi: 'सुझाव और शिकायत फ़ॉर्म: इस फ़ॉर्म में दिया गया ईमेल या मोबाइल नंबर केवल आपके संदेश का जवाब देने के लिए रखा जाता है और सार्वजनिक रूप से नहीं दिखाया जाता।',
-    en: 'Feedback & Grievance form: the email or mobile number you give in this form is stored only to reply to your message and is not shown publicly.',
+    title: { hi: 'माइक और बोलकर खोज', en: 'Microphone and voice search' },
+    hi: 'माइक सिर्फ़ तब चलता है जब आप बोलकर खोजने का बटन दबाते हैं। ऐप में छोटी रिकॉर्डिंग हमारे सर्वर से होकर Google की Gemini सेवा को जाती है, जो उसे शब्दों में बदलती है। वेबसाइट पर यह काम आपके फ़ोन या ब्राउज़र की अपनी सेवा (जैसे Google या Apple) भी कर सकती है। हम रिकॉर्डिंग सेव नहीं करते।',
+    en: 'The microphone works only when you press the voice search button. In the app, the short recording goes through our server to Google’s Gemini service, which turns it into words. On the website, your phone or browser’s own service (for example Google or Apple) may do this instead. We do not save the recording.',
   },
   {
-    hi: 'आपकी सहमति और उसे वापस लेना: आप कभी भी अपनी WhatsApp सहमति या खाता Profile पेज से या hello@kissansahyog.com पर लिखकर वापस ले/हटवा सकते हैं। यह डिजिटल व्यक्तिगत डेटा संरक्षण (DPDP) नियम, 2025 (13 नवंबर 2025 को अधिसूचित) की भावना के अनुरूप है।',
-    en: 'Your consent and withdrawal: you can withdraw your WhatsApp consent or delete your account anytime from the Profile page or by writing to hello@kissansahyog.com. This follows the spirit of the Digital Personal Data Protection (DPDP) Rules, 2025 (notified 13 November 2025).',
+    title: { hi: 'आपके फ़ोन में क्या रहता है', en: 'What stays on your phone' },
+    hi: 'आपका लॉगिन, चुनी हुई जगह और भाषा। ऐप मंडी भाव, मौसम और लिस्टिंग जैसी सार्वजनिक जानकारी की एक छोटी कॉपी भी रखता है, ताकि नेटवर्क न होने पर वह दिखे। लॉगआउट करने पर लॉगिन हट जाता है और ऐप हटाने पर यह सब हट जाता है।',
+    en: 'Your login, chosen place and language. The app also keeps a small copy of public information, such as mandi prices, weather and listings, so it can be shown without a network. Logging out removes the login, and uninstalling the app removes all of it.',
   },
   {
-    hi: 'डेटा से जुड़े सवाल, डेटा अधिकार या अपना डेटा हटवाने के लिए hello@kissansahyog.com पर लिखें। शिकायत के लिए grievance@kissansahyog.com पर लिखें या सुझाव और शिकायत पेज (/grievance) का फ़ॉर्म भरें।',
-    en: 'For data queries, data rights or deletion requests, write to hello@kissansahyog.com. For complaints, write to grievance@kissansahyog.com or use the form on the Feedback & Grievance page (/grievance).',
+    title: { hi: 'हम क्या नहीं करते', en: 'What we do not do' },
+    hi: 'हम आपका डेटा बेचते नहीं, कोई भुगतान नहीं संभालते, और विज्ञापन के लिए डेटा साझा नहीं करते। ऐप में विज्ञापन या ट्रैकिंग का कोई टूल नहीं है। सेवा चलाने के लिए डेटा इन कंपनियों के सिस्टम से गुज़रता है: Supabase (डेटाबेस, मुंबई), Cloudflare (वेबसाइट), 2Factor (SMS), Resend (ईमेल) और ऊपर बताई गई नक्शा, मौसम और आवाज़ सेवाएँ। कानून के तहत माँगे जाने पर जानकारी देनी पड़ सकती है।',
+    en: 'We do not sell your data, do not process any payments, and do not share data for advertising. The app has no advertising or tracking tools. To run the service, data passes through the systems of these companies: Supabase (database, Mumbai), Cloudflare (website), 2Factor (SMS), Resend (email) and the map, weather and voice services named above. We may have to give information when the law requires it.',
+  },
+  {
+    title: { hi: 'खाता हटाना और सहमति वापस लेना', en: 'Deleting your account and withdrawing consent' },
+    hi: 'प्रोफ़ाइल पेज से आप WhatsApp की सहमति वापस ले सकते हैं या खाता हटा सकते हैं। खाता हटाने पर आपकी प्रोफ़ाइल, लॉगिन, सभी लिस्टिंग और उनकी फ़ोटो हमेशा के लिए हट जाती हैं। ऐप के बिना हटवाने का तरीका "खाता हटाएँ" पेज (/delete-account) पर है। खाता रहने तक आपकी जानकारी रखी जाती है। यह डिजिटल व्यक्तिगत डेटा संरक्षण (DPDP) नियम, 2025 की भावना के अनुरूप है।',
+    en: 'On the Profile page you can withdraw your WhatsApp consent or delete your account. Deleting it permanently removes your profile, login, all your listings and their photos. The "Delete account" page (/delete-account) explains how to ask without the app. Your information is kept while your account exists. This follows the spirit of the Digital Personal Data Protection (DPDP) Rules, 2025.',
+  },
+  {
+    title: { hi: 'बच्चे', en: 'Children' },
+    hi: 'यह सेवा 18 साल या उससे बड़े लोगों के लिए है।',
+    en: 'This service is meant for people aged 18 or over.',
+  },
+  {
+    title: { hi: 'संपर्क', en: 'Contact' },
+    hi: 'सुझाव और शिकायत फ़ॉर्म में दिया गया ईमेल या मोबाइल नंबर केवल आपके संदेश का जवाब देने के लिए रखा जाता है और सार्वजनिक रूप से नहीं दिखाया जाता। डेटा से जुड़े सवाल या अपना डेटा हटवाने के लिए hello@kissansahyog.com पर लिखें। शिकायत के लिए grievance@kissansahyog.com पर लिखें या सुझाव और शिकायत पेज (/grievance) का फ़ॉर्म भरें।',
+    en: 'The email or mobile number you give in the Feedback & Grievance form is stored only to reply to your message and is not shown publicly. For data questions or deletion requests, write to hello@kissansahyog.com. For complaints, write to grievance@kissansahyog.com or use the form on the Feedback & Grievance page (/grievance).',
   },
 ]
 

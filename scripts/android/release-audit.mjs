@@ -80,8 +80,7 @@ const run = (cmd, args, opts = {}) => {
 const PERMISSION_CODE_REFS = {
   'android.permission.INTERNET': ['src/lib/supabase.js (Supabase client)', 'every fetch to the API origin'],
   'android.permission.ACCESS_NETWORK_STATE': ['src/components/PwaPrompts.jsx:76 import(@capacitor/network)', 'src/components/NativeShell.jsx:60', 'src/lib/offline/cachedFetch.js:64'],
-  'android.permission.ACCESS_COARSE_LOCATION': ['src/lib/location/postPosition.js:31,36 (enableHighAccuracy:false)', 'src/screens/Post.jsx:161'],
-  'android.permission.ACCESS_FINE_LOCATION': ['src/lib/location/userLocation.js:95-98 (enableHighAccuracy:true, "Share my location")'],
+  'android.permission.ACCESS_COARSE_LOCATION': ['src/lib/location/postPosition.js (enableHighAccuracy:false)', 'src/lib/location/userLocation.js getDevicePosition', 'android MainActivity.java (asks for coarse alone)'],
   'android.permission.RECORD_AUDIO': ['src/components/VoiceSearchButton.jsx:95 getUserMedia({audio:true})', 'src/lib/voice/voiceSearch.js:58'],
   'android.permission.MODIFY_AUDIO_SETTINGS': ['node_modules/@capacitor/android BridgeWebChromeClient.onPermissionRequest asks for it with RECORD_AUDIO', 'src/components/VoiceSearchButton.jsx:95'],
 }

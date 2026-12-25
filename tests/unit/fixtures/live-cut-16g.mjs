@@ -1,11 +1,10 @@
 // Helper for weather-live-fallback-16g.test.mjs: runs fetchLiveWeatherCell once with a fixed clock and a fixed Open-Meteo
-// reply, and prints the hourly list that was saved. The test runs it under different TZ values.
+// reply, and prints the hourly list the visitor sees (the app no longer saves it: Batch 33). The test runs it under different TZ values.
 import { register } from 'node:module'
 register('./loader-16g.mjs', import.meta.url)
 const NOW = Date.parse('2026-10-29T06:47:00Z') // 12:17 IST
 Date.now = () => NOW
-const saved = []
-globalThis.__sb = { rpc: (name, args) => { saved.push(args.p_hourly.map((h) => h.time)); return Promise.resolve({}) }, from: () => ({ upsert: () => Promise.resolve({}) }) }
+globalThis.__sb = { rpc: () => Promise.resolve({}), from: () => ({ upsert: () => Promise.resolve({}) }) }
 const time = Array.from({ length: 72 }, (_, i) => `${new Date(Date.parse('2026-10-28T18:30:00Z') + i * 3600000 + 19800000).toISOString().slice(0, 13)}:00`)
 const arr = (v) => time.map(() => v)
 globalThis.fetch = async () => ({ ok: true, json: async () => ({
@@ -15,4 +14,4 @@ globalThis.fetch = async () => ({ ok: true, json: async () => ({
 }) })
 const { fetchLiveWeatherCell } = await import('../../../src/lib/weather/weatherApiV2.js')
 const cell = await fetchLiveWeatherCell(23.84, 78.74)
-console.log(JSON.stringify({ saved: saved[0], cellHourly: cell.hourly.map((h) => h.time), firstDaily: cell.daily[0].date }))
+console.log(JSON.stringify({ saved: cell.hourly.map((h) => h.time), firstDaily: cell.daily[0].date }))

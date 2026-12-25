@@ -31,6 +31,7 @@ function Homepage() {
 }
 const Welcome = lazy(() => import('./screens/Welcome'))
 const Privacy = lazy(() => import('./screens/Privacy'))
+const DeleteAccount = lazy(() => import('./screens/DeleteAccount'))
 const Terms = lazy(() => import('./screens/Terms'))
 const Signup = lazy(() => import('./screens/Signup'))
 const Login = lazy(() => import('./screens/Login'))
@@ -153,6 +154,7 @@ function AppRoutes() {
 
         {/* Informational pages — reachable by everyone (no auth gate). */}
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/delete-account" element={<DeleteAccount />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/grievance" element={<Grievance />} />
         <Route path="/contact" element={<Contact />} />

@@ -18,13 +18,13 @@ end). No "number 1", no "guaranteed price", no ratings, no download counts.
 ## Short description (max 80)
 
 <!-- FIELD:short -->
-मंडी भाव, मौसम, MSP, सरकारी योजनाएँ और खेती का बाज़ार — हिंदी में, मुफ़्त
+मंडी भाव, मौसम, MSP, सरकारी योजनाएँ और खेती का बाज़ार, हिंदी में
 <!-- /FIELD -->
 
 ## Full description (max 4000)
 
 <!-- FIELD:full -->
-किसान सहयोग — किसान भाइयों-बहनों के लिए एक आसान, मुफ़्त ऐप। खेती की ज़रूरी जानकारी और गाँव के पास का बाज़ार, एक ही जगह, हिंदी में।
+किसान सहयोग — किसान भाइयों-बहनों के लिए एक आसान ऐप। खेती की ज़रूरी जानकारी और गाँव के पास का बाज़ार, एक ही जगह, हिंदी में।
 
 यह ऐप मध्य प्रदेश के सागर संभाग (सागर, दमोह, पन्ना, टीकमगढ़, छतरपुर, निवाड़ी) के किसानों को ध्यान में रखकर बनाया गया है।
 
@@ -42,15 +42,15 @@ end). No "number 1", no "guaranteed price", no ratings, no download counts.
 • बिना इंटरनेट भी — आख़िरी बार देखे गए मंडी भाव, मौसम और दूसरी सार्वजनिक जानकारी नेटवर्क न होने पर भी दिखती है, साथ में यह भी कि जानकारी कब की है।
 • हिंदी और अंग्रेज़ी — पूरा ऐप हिंदी में, चाहें तो अंग्रेज़ी चुनें।
 
-खाता बनाना ज़रूरी नहीं: भाव, मौसम, योजनाएँ और लिस्टिंग देखने के लिए लॉगिन की ज़रूरत नहीं। अपनी लिस्टिंग डालने के लिए खाता बनाएँ। खाता कभी भी Profile पेज से हटा सकते हैं।
+खाता बनाना ज़रूरी नहीं: भाव, मौसम, योजनाएँ और लिस्टिंग देखने के लिए लॉगिन की ज़रूरत नहीं। अपनी लिस्टिंग डालने के लिए खाता बनाएँ। लॉगिन मोबाइल नंबर और OTP से होता है। खाता कभी भी प्रोफ़ाइल पेज से या kissansahyog.com/delete-account से हटा सकते हैं।
 
 ज़रूरी बातें:
-• किसान सहयोग किसी सरकारी विभाग का ऐप नहीं है और किसी सरकारी संस्था से जुड़ा नहीं है। सरकारी जानकारी सार्वजनिक सरकारी स्रोतों से ली जाती है; अंतिम जानकारी के लिए आधिकारिक स्रोत देखें।
+• किसान सहयोग किसी सरकारी विभाग का ऐप नहीं है और किसी सरकारी संस्था से जुड़ा नहीं है। सरकारी जानकारी सार्वजनिक सरकारी स्रोतों से ली जाती है: agmarknet.gov.in और data.gov.in (मंडी भाव), pib.gov.in (MSP और योजनाएँ), myscheme.gov.in और pmkisan.gov.in (योजनाएँ)। अंतिम जानकारी के लिए आधिकारिक स्रोत देखें।
 • किसान सहयोग सिर्फ़ जानकारी और संपर्क का मंच है। ऐप में कोई पैसे का लेन-देन नहीं होता। सौदा करने से पहले सामने वाले की जाँच ख़ुद करें और पहले से पैसे न भेजें।
 • ऐप में कोई विज्ञापन नहीं है।
 
-संचालक: USD Vision AI LLP
-संपर्क: usdvisionai@gmail.com
+किसान सहयोग के स्वामी और संचालक श्री अभिनन्दन दीक्षित हैं। ऐप USD Vision AI LLP ने बनाया है और वही इसका रखरखाव और प्रकाशन करती है।
+संपर्क: hello@kissansahyog.com
 <!-- /FIELD -->
 
 ## Release notes — version 0.1.0 (max 500)
@@ -62,7 +62,7 @@ end). No "number 1", no "guaranteed price", no ratings, no download counts.
 • खेती का बाज़ार — उपकरण, मज़दूर, भूसा, कृषि इनपुट, गोदाम, ज़मीन
 • माइक से बोलकर खोजें
 • नेटवर्क न हो तो आख़िरी बार देखी जानकारी, उसके समय के साथ
-आपकी राय हमें usdvisionai@gmail.com पर भेजें।
+आपकी राय हमें hello@kissansahyog.com पर भेजें।
 <!-- /FIELD -->
 
 ## Category and tags (suggestion — choose in Play Console)
@@ -73,7 +73,7 @@ end). No "number 1", no "guaranteed price", no ratings, no download counts.
   closest available to: agriculture / farming, weather, marketplace / classifieds, prices,
   government information. Check the live list in Play Console — the exact tag names were NOT
   verified tonight (HUMAN-REVIEW).
-- **Contact e-mail on the listing:** usdvisionai@gmail.com
+- **Contact e-mail on the listing:** hello@kissansahyog.com
 - **Website:** https://kissansahyog.com
 - **Privacy policy URL:** https://kissansahyog.com/privacy (must be updated first — see
   `privacy-policy-additions.md` and `store-checklist.md`).
@@ -99,4 +99,3 @@ end). No "number 1", no "guaranteed price", no ratings, no download counts.
 | Delete account from Profile | `src/screens/Profile.jsx:233-241` |
 | No payments in the app | `src/lib/i18n/legal.js:23` ("we do not process any payments") |
 | No ads | no ads SDK in `package.json` / `android/app/build.gradle` (see `data-safety-answers.md` §4); `src/lib/i18n/legal.js:89` ("No ads are active at this time") |
-| Free | no payment code or billing library anywhere (`package.json:46-69`, `android/app/build.gradle:45-55`) |

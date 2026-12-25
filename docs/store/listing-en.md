@@ -7,11 +7,7 @@ markers into Play Console.
 The Hindi listing (`listing-hi.md`) is the default language; this is the English translation.
 Every claim has the same code evidence as the table at the end of `listing-hi.md`.
 
-Brand spelling: the website and the app's English UI say **"Kissan Sahyog"**
-(`src/lib/i18n/strings.js:10`), but the Android launcher label is **"Kisan Sahyog"**
-(`android/app/build.gradle:19`, `android/app/src/main/res/values/strings.xml:3`). The store title
-below uses the website spelling. HUMAN-REVIEW: pick one spelling before submission (see
-`store-checklist.md`).
+Brand spelling: "Kissan Sahyog" everywhere in English, किसान सहयोग in Hindi (founder, 25 Dec 2026).
 
 ---
 
@@ -24,13 +20,13 @@ Kissan Sahyog: Mandi & Mausam
 ## Short description (max 80)
 
 <!-- FIELD:short -->
-Mandi prices, weather, MSP, govt schemes & a farm marketplace — in Hindi, free
+Mandi prices, weather, MSP, govt schemes & a farm marketplace, in Hindi
 <!-- /FIELD -->
 
 ## Full description (max 4000)
 
 <!-- FIELD:full -->
-Kissan Sahyog is a simple, free app for farmers. Useful farming information and a local farm marketplace in one place, in Hindi.
+Kissan Sahyog is a simple app for farmers. Useful farming information and a local farm marketplace in one place, in Hindi.
 
 The app is built for farmers of Sagar Division in Madhya Pradesh (Sagar, Damoh, Panna, Tikamgarh, Chhatarpur, Niwari).
 
@@ -48,15 +44,15 @@ What you get:
 • Works without internet — the mandi prices, weather and other public information you last opened are still shown when there is no network, together with the time they are from.
 • Hindi and English — the whole app is in Hindi; you can switch to English.
 
-No account needed to look: prices, weather, schemes and listings can be seen without logging in. Create an account to post your own listing. You can delete your account at any time from the Profile page.
+No account needed to look: prices, weather, schemes and listings can be seen without logging in. Create an account to post your own listing. You log in with your mobile number and an OTP. You can delete your account at any time from the Profile page or at kissansahyog.com/delete-account.
 
 Please note:
-• Kissan Sahyog is not a government app and is not affiliated with any government body. Government information is taken from public government sources; check the official source for final details.
+• Kissan Sahyog is not a government app and is not affiliated with any government body. Government information is taken from public government sources: agmarknet.gov.in and data.gov.in (mandi prices), pib.gov.in (MSP and schemes), myscheme.gov.in and pmkisan.gov.in (schemes). Check the official source for final details.
 • Kissan Sahyog is only a platform for information and contact. No money changes hands in the app. Check the other party yourself before any deal and never send money in advance.
 • The app shows no ads.
 
-Operator: USD Vision AI LLP
-Contact: usdvisionai@gmail.com
+Kissan Sahyog is owned and run by Shri Abhinandan Dixit. The app is built, maintained and published by USD Vision AI LLP.
+Contact: hello@kissansahyog.com
 <!-- /FIELD -->
 
 ## Release notes — version 0.1.0 (max 500)
@@ -68,7 +64,7 @@ First release of Kissan Sahyog:
 • Farm marketplace — equipment, workers, bhusa, farm inputs, warehouses, land
 • Voice search with the mic
 • No network? See the information you last opened, with its time
-Send us your feedback at usdvisionai@gmail.com.
+Send us your feedback at hello@kissansahyog.com.
 <!-- /FIELD -->
 
 ## Category and tags (suggestion)

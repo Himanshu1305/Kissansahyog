@@ -41,9 +41,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Offline banner: the WebView needs this to report navigator.onLine / @capacitor/network status. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- "Share my location" (navigator.geolocation in the WebView). -->
+    <!-- "Share my location" (navigator.geolocation in the WebView). Approximate only (Batch 33): see MainActivity.java. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Voice search fallback records audio (getUserMedia). Capacitor's WebChromeClient asks for
          RECORD_AUDIO together with MODIFY_AUDIO_SETTINGS and denies the request unless both are held. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />

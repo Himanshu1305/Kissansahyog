@@ -3,6 +3,7 @@ import { useLang } from '../../lib/i18n/LanguageProvider'
 import WhatsAppJoin from '../WhatsAppJoin'
 import Logo from '../Logo'
 import WhatsAppChannelCard from '../WhatsAppChannelCard'
+import { isNative } from '../../lib/native'
 
 // Batch 12A: no channel link on the sign-in / sign-up forms, admin pages or the offline screen.
 const NO_CHANNEL_LINK = /^\/(login|signup|admin|offline)(\/|$)/
@@ -30,11 +31,12 @@ export default function Footer() {
             <Link to="/pashupalan" data-testid="footer-pashupalan" className={link}>{t('pashu_nav')}</Link>
             <Link to="/about" className={link}>{t('nav_about_us')}</Link>
             <Link to="/how-to-use" className={link}>{t('nav_how_to_use')}</Link>
-            <Link to="/install" data-testid="footer-install" className={link}>{t('inst_nav')}</Link>
+            {!isNative() && <Link to="/install" data-testid="footer-install" className={link}>{t('inst_nav')}</Link>}
             <Link to="/guide" data-testid="footer-guide" className={link}>{t('guide_nav')}</Link>
             <Link to="/founder" className={link}>{t('footer_founder')}</Link>
             <Link to="/privacy" className={link}>{t('footer_privacy')}</Link>
             <Link to="/terms" className={link}>{t('footer_terms')}</Link>
+            <Link to="/delete-account" data-testid="footer-delete-account" className={link}>{t('del_nav')}</Link>
             <Link to="/grievance" className={link}>{t('footer_grievance')}</Link>
             <Link to="/resources" className={link}>{t('resources_nav')}</Link>
             <Link to="/credits" className={link}>{t('footer_credits')}</Link>
@@ -44,6 +46,7 @@ export default function Footer() {
           </nav>
         </div>
         <div className="mt-5 border-t border-white/10 pt-3 text-[12px]" style={{ color: '#8FB29C' }}>
+          <div className="mb-2 text-[13px] text-stone-200" data-testid="footer-not-government">{t('gov_notice_short')} <Link to="/about#sarkari-nahin" className="underline">{t('gov_notice_link')}</Link></div>
           {t('footer_copyright')}
           {/* The only place the footer names the company and its location. */}
           <div className="mt-1" data-testid="footer-company">{t('footer_credit_prefix')} <a href="https://usdvisionai.com" target="_blank" rel="noopener noreferrer" className={link}>USD Vision AI LLP</a>{t('footer_company_place')}</div>

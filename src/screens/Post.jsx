@@ -457,7 +457,7 @@ export default function Post() {
             </Field>}
             <datalist id="known-villages">{villages.map((v) => <option key={v} value={v} />)}</datalist>
             <button type="button" data-testid="post-location-current" onClick={useCurrentLocation} disabled={locating} aria-busy={locating} className="mt-2 min-h-[44px] rounded-xl border-2 border-green-700 px-3 py-2 text-sm font-bold text-green-800 disabled:opacity-70">{locating ? t('post_location_finding') : t('location_current')}</button>
-            {coordinates && <p data-testid="post-location-coords" data-step={locStep || undefined} className="mt-1 text-xs text-green-800">✓ {coordinates.latitude.toFixed(5)}, {coordinates.longitude.toFixed(5)}</p>}
+            {coordinates && <p data-testid="post-location-coords" data-step={locStep || undefined} className="mt-1 text-xs text-green-800">✓ {t('post_location_saved')}</p>}
             {locFallback && !coordinates && <p role="status" data-testid="post-location-fallback" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[15px] font-semibold text-amber-900">{t('post_location_fallback')}</p>}
             <Field label={t('maps_link_label')} htmlFor="f_map_url">
               <TextInput id="f_map_url" type="url" value={mapUrl} onChange={(e) => setMapUrl(e.target.value)} onBlur={() => mapUrl && !isGoogleMapsUrl(mapUrl) && setError(t('maps_link_invalid'))} placeholder="https://maps.google.com/..." />
