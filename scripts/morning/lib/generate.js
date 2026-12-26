@@ -21,7 +21,8 @@ import { buildAdvice, THRESHOLDS as ADVICE } from './advice.js'
 import { pickCropStage } from './cropStage.js'
 import { themeFor, repeats, NO_REPEAT_DAYS } from './themes.js'
 import { pickLead, MOVE, DEADLINE } from './lead.js'
-import { loadListings, pickNearby } from './nearby.js'
+import { loadListings } from './nearby.js'
+import { pickSecond } from './secondBlock.js'
 import { loadSawaal } from './supa.js'
 import { runway } from './freshness.js'
 import { summarizeDivision, BOX } from './mandi.js'
@@ -219,8 +220,9 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
     model.cropLine = crop && !inTheme ? crop : null
     if (model.cropLine) { shownItems.push({ id: `crop-stage:${crop.id}`, source: crop.source_name }); if (crop.reviewed !== true) unreviewed.push(`crop-stage:${crop.id}`) }
 
-    model.nearby = pickNearby(listings, data.places, date)
-    if (model.nearby) shownItems.push(...model.nearby.ids.map((id) => ({ id: `listing:${id}`, source: 'live marketplace listing' })))
+    // Batch 31C: one more item every day (fair, else listings, else a money fact, else the crop-stage line)
+    model.second = pickSecond(date, { data, listings, draft, env, themeDays: t.days, today: { lead: model.lead.type, themeKind: model.theme?.kind, mela: model.mela, cropLine: model.cropLine } })
+    if (model.second) { shownItems.push(...model.second.shown); for (const id of model.second.unreviewed) unreviewed.push(`second:${id}`) }
 
     const pollDay = (d) => [3, 6].includes(weekday(d))
     const urgent = ['warning', 'manual'].includes(model.lead.type)
@@ -237,7 +239,7 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
       `weather advice: rule ${model.advice.ruleId || 'none'}${model.advice.reminder ? ' (short reminder, same rule more than 3 days)' : ''}; fired: ${model.advice.fired.join(', ') || 'none'}; held (reviewed:false): ${model.advice.held.join(', ') || 'none'}`,
       ...(model.mela ? [`mela reminder: ${model.mela.ids.join(', ')}`] : []),
       `crop-stage line: ${model.cropLine ? model.cropLine.id : 'none due today'}`,
-      `nearby block: ${model.nearby ? `${model.nearby.ids.length} listing(s)` : 'not today or none usable'}`,
+      `second block: ${model.second ? `${model.second.kind} (${model.second.ids.join(', ')})` : 'none (nothing eligible today)'}`,
       `calendar runway: ${runway(data, date).map((r) => `${r.file} ${r.daysLeft} days (to ${r.lastDay})`).join('; ')}`,
       'mandi basis (change only over markets reporting on both days):',
       ...((mandi && mandi.shown) || []).map((c) => `  ${c.crop.en}: median of ${c.nMandis} markets on ${c.date}; ${c.delta == null ? `no change shown (fewer than ${BOX.minCommon} common markets)` : `${c.common} markets common with ${c.prevDate}`}`),
@@ -248,6 +250,7 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
   }
   model.pollYesterday = pollYesterday
   model.hasPoll = !!poll
+  model.pollQuestion = poll ? poll.question_hi : null
   notes.push(`poll: ${poll ? poll.id : 'none'}; yesterday result: ${pollYesterday ? `${pollYesterday.pct}%` : 'none'}`)
   notes.push(...extraReport)
 

@@ -124,7 +124,7 @@ export function upcomingItems(date, data, draft) {
 export const MELA_WINDOW_DAYS = 30
 export const MELA_REMINDER_DAYS = [7, 1]
 export const MELA_STATES = ['Madhya Pradesh', 'Uttar Pradesh', 'Rajasthan', 'Gujarat', 'Maharashtra', 'Chhattisgarh']
-export function melaItems(date, data, draft) {
+export function melaItems(date, data, draft, within = MELA_WINDOW_DAYS) {
   const { ok, used } = usable(data.events, draft, date)
   const cands = []
   for (const e of ok) {
@@ -133,7 +133,7 @@ export function melaItems(date, data, draft) {
     const last = e.date_to && e.date_to > e.date ? e.date_to : e.date
     if (date > last) continue // already over
     const days = e.date <= date ? 0 : daysBetween(date, e.date)
-    if (days > MELA_WINDOW_DAYS) continue
+    if (days > within) continue
     cands.push({ id: e.id, days, title: e.title_hi, place: e.place_hi || '', from: e.date, to: last, why: e.why_hi || null, unrev: used.includes(e.id) })
   }
   return cands.sort((a, b) => a.days - b.days || (a.id < b.id ? -1 : 1))

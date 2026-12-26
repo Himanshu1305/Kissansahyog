@@ -256,6 +256,7 @@
   "farm_lesson_hi": "जीव-जंतुओं के संकेत रोचक हैं, पर निकासी की तैयारी पूर्वानुमान देखकर करें।",
   "attribution": "घाघ/भड्डरी",
   "is_weather_prediction": true,
+  "season_months": [6, 7, 8, 9],
   "sources": [
    {
     "name": "वेबदुनिया - घाघ-भड्डरी",
@@ -281,6 +282,7 @@
   "farm_lesson_hi": "बारिश के आसार न दिखें तो खेत की नमी पर ध्यान रखें।",
   "attribution": "घाघ",
   "is_weather_prediction": true,
+  "season_months": [9, 10],
   "sources": [
    {
     "name": "अवधी विकिपीडिया - महाकवि घाघ",
@@ -306,6 +308,7 @@
   "farm_lesson_hi": "बिजली चमके तो पशुओं को सुरक्षित जगह पर ले आएँ।",
   "attribution": "घाघ",
   "is_weather_prediction": true,
+  "season_months": [6, 7, 8, 9],
   "sources": [
    {
     "name": "वेबदुनिया - घाघ-भड्डरी",
@@ -773,5 +776,151 @@
   "last_checked": "2026-12-24",
   "reviewed": true,
   "note": ""
+ },
+ {
+  "id": "kh32",
+  "kahawat_hi": "माघ पूस जो दखिना चले, तो सावन के लच्छन भले।",
+  "meaning_hi": "पूस और माघ में दक्खिन की हवा चले तो अगले सावन में अच्छी बारिश की आस मानी गई है।",
+  "farm_lesson_hi": "जाड़े में हवा का रुख देखना पुरानी आदत है; खेत का फ़ैसला मौसम की ताज़ा खबर से करें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": true,
+  "sources": [
+   {
+    "name": "India Water Portal - अनुमान मौसम का : घाघ और भड्डरी",
+    "url": "https://hindi.indiawaterportal.org/anaumaana-maausama-kaa-ghaagha-aura-bhadadarai-kai-kahaavataen",
+    "quote": "माघ पूष जो दखिन चले, तो सावन के लच्छन भले।"
+   },
+   {
+    "name": "Indian Environmentalism - पैदावार पर घाघ एवं भड्डरी",
+    "url": "https://indianenvironmentalism.com/ghagh-and-bhaddari-phrases/",
+    "quote": "माघ पूस जो दखिना चले। तो सावनके लच्छन भले ॥"
+   }
+  ],
+  "source_name": "India Water Portal - अनुमान मौसम का : घाघ और भड्डरी + Indian Environmentalism - पैदावार पर घाघ एवं भड्डरी",
+  "source_url": "https://hindi.indiawaterportal.org/anaumaana-maausama-kaa-ghaagha-aura-bhadadarai-kai-kahaavataen",
+  "last_checked": "2026-12-26",
+  "reviewed": false,
+  "note": "घाघ का नाम स्रोत-पुस्तक के शीर्षक से। Held: founder's uncle to approve.",
+  "season_months": [
+   12,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "kh33",
+  "kahawat_hi": "गेहूं बाहें, चना दलाये।",
+  "meaning_hi": "गेहूं का खेत बार-बार जोतने से और चने को खोंटने से पैदावार बढ़ती है।",
+  "farm_lesson_hi": "चने की खोंटाई समय पर हो, तो शाखाएँ ज़्यादा निकलती हैं।",
+  "attribution": "घाघ",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "विकिसूक्ति - घाघ की कहावतें",
+    "url": "https://hi.wikiquote.org/wiki/%E0%A4%98%E0%A4%BE%E0%A4%98_%E0%A4%95%E0%A5%80_%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%B5%E0%A4%A4%E0%A5%87%E0%A4%82",
+    "quote": "गेहूं बाहें, चना दलाये।"
+   },
+   {
+    "name": "मधुर गुँजन ब्लॉग - कृषक कवि घाघ",
+    "url": "https://madhurgunjan.blogspot.com/2016/10/blog-post_15.html",
+    "quote": "गेहूं बाहें, चना दलाये।"
+   }
+  ],
+  "source_name": "विकिसूक्ति - घाघ की कहावतें + मधुर गुँजन ब्लॉग - कृषक कवि घाघ",
+  "source_url": "https://hi.wikiquote.org/wiki/%E0%A4%98%E0%A4%BE%E0%A4%98_%E0%A4%95%E0%A5%80_%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%B5%E0%A4%A4%E0%A5%87%E0%A4%82",
+  "last_checked": "2026-12-26",
+  "reviewed": false,
+  "note": "दोनों साइटों का पाठ एक जैसा है; हो सकता है मूल एक ही हो। Held: founder's uncle to approve.",
+  "season_months": [
+   11,
+   12
+  ]
+ },
+ {
+  "id": "kh34",
+  "kahawat_hi": "माघ मास की बादरी, औ कुवार का घाम। यह दोनों जो कोउ सहै, करै परावा काम॥",
+  "meaning_hi": "माघ की बदली और क्वार की धूप सहना बहुत कठिन है; जो सह ले वही दूसरे का काम कर सकता है।",
+  "farm_lesson_hi": "माघ की ठंडी बदली में खेत पर काम करें तो शरीर को गरम रखें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": false,
+  "sources": [
+   {
+    "name": "Hindwi - घाघ कहावतें",
+    "url": "https://www.hindwi.org/poets/ghagh/kahavaten",
+    "quote": "माघ मास की बादरी, औ कुवार का घाम। / यह दोनों जो कोउ सहै, करै परावा काम॥"
+   },
+   {
+    "name": "Haihayvanshi blog - घाघ व भड्डरी की कहावतें",
+    "url": "http://haihayvanshee.blogspot.com/2013/09/blog-post.html",
+    "quote": "माघ मास की बादरी, और क्वार का घाम। ये दोनों जो कोई सहै, करै पराया काम।।"
+   }
+  ],
+  "source_name": "Hindwi - घाघ कहावतें + Haihayvanshi blog - घाघ व भड्डरी की कहावतें",
+  "source_url": "https://www.hindwi.org/poets/ghagh/kahavaten",
+  "last_checked": "2026-12-26",
+  "reviewed": false,
+  "note": "दूसरे स्रोत में बोली के रूप अलग (और, क्वार, पराया)। Held: founder's uncle to approve.",
+  "season_months": [
+   1,
+   2
+  ]
+ },
+ {
+  "id": "kh35",
+  "kahawat_hi": "माघ क ऊमस जेठ जाड़। पहिले बरखा भरिगा ताल॥ कहैं घाघ हम होब वियोगी।",
+  "meaning_hi": "माघ में गर्मी, जेठ में ठंड और पहली ही बारिश में ताल भर जाए, तो आगे सूखे का डर माना गया है।",
+  "farm_lesson_hi": "पानी का भंडार सोच-समझकर बरतें।",
+  "attribution": "घाघ",
+  "is_weather_prediction": true,
+  "sources": [
+   {
+    "name": "Indian Environmentalism - वर्षा नक्षत्र पर घाघ एवं भड्डरी",
+    "url": "https://indianenvironmentalism.com/rain-ghagh-and-bhaddari/",
+    "quote": "माघ क ऊमस जेठ जाड़। पहिले बरखा भरिगा ताल॥ / कहैं घाघ हम होब वियोगी। कुआँ खोदि के धोइहैं धोबी ॥"
+   },
+   {
+    "name": "Haihayvanshi blog - घाघ व भड्डरी की कहावतें",
+    "url": "http://haihayvanshee.blogspot.com/2013/09/blog-post.html",
+    "quote": "माघ के ऊमष जेठ के जाड़, पहिला वर्षा भरिगे ताल। / कहैंघाघ हम होई बियोगी, कुआ खोदि के धोईहैं धोबी।।"
+   }
+  ],
+  "source_name": "Indian Environmentalism - वर्षा नक्षत्र पर घाघ एवं भड्डरी + Haihayvanshi blog - घाघ व भड्डरी की कहावतें",
+  "source_url": "https://indianenvironmentalism.com/rain-ghagh-and-bhaddari/",
+  "last_checked": "2026-12-26",
+  "reviewed": false,
+  "note": "Hindwi में पहला शब्द \"ऊखम\" है। Held: founder's uncle to approve.",
+  "season_months": [
+   1,
+   2
+  ]
+ },
+ {
+  "id": "kh36",
+  "kahawat_hi": "पूस उजेली सप्तमी, अष्टमी नौमी जाज। मेघ होय तो जान लो, अब सुभ होइहै काज॥",
+  "meaning_hi": "पूस के उजाले पाख की सप्तमी, अष्टमी और नौमी को बादल हों तो साल अच्छा माना गया है।",
+  "farm_lesson_hi": "पूस के बादल देखकर खेत की निगरानी बढ़ाएँ।",
+  "attribution": "घाघ",
+  "is_weather_prediction": true,
+  "sources": [
+   {
+    "name": "विकिसूक्ति - घाघ की कहावतें",
+    "url": "https://hi.wikiquote.org/wiki/%E0%A4%98%E0%A4%BE%E0%A4%98_%E0%A4%95%E0%A5%80_%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%B5%E0%A4%A4%E0%A5%87%E0%A4%82",
+    "quote": "पूस उजेली सप्तमी, अष्टमी नौमी जाज। / मेघ होय तो जान लो, अब सुभ होइहै काज।।"
+   },
+   {
+    "name": "मधुर गुँजन ब्लॉग - कृषक कवि घाघ",
+    "url": "https://madhurgunjan.blogspot.com/2016/10/blog-post_15.html",
+    "quote": "पूस उजेली सप्तमी, अष्टमी नौमी जाज। / मेघ होय तो जान लो, अब सुभ होइहै काज।।"
+   }
+  ],
+  "source_name": "विकिसूक्ति - घाघ की कहावतें + मधुर गुँजन ब्लॉग - कृषक कवि घाघ",
+  "source_url": "https://hi.wikiquote.org/wiki/%E0%A4%98%E0%A4%BE%E0%A4%98_%E0%A4%95%E0%A5%80_%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%B5%E0%A4%A4%E0%A5%87%E0%A4%82",
+  "last_checked": "2026-12-26",
+  "reviewed": false,
+  "note": "दोनों साइटों का पाठ एक जैसा है; हो सकता है मूल एक ही हो। Held: founder's uncle to approve.",
+  "season_months": [
+   12,
+   1
+  ]
  }
 ]

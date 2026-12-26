@@ -130,12 +130,12 @@ test('the PM-किसान and फसल बीमा seeds: window, who_hi fo
 
 // ---- length (Batch 31: target 1100, hard 1400)
 test('length: the worst case (6 districts, rain, very long theme) stays within 1400 and the drop order holds', async () => {
-  assert.deepEqual(DROP_STEPS, ['nearby', 'cropLine', 'teaser', 'crop3', 'dont']); assert.equal(TARGET_CHARS, 1100); assert.equal(HARD_CHARS, 1400)
+  assert.deepEqual(DROP_STEPS, ['second', 'cropLine', 'teaser', 'crop3', 'dont']); assert.equal(TARGET_CHARS, 1100); assert.equal(HARD_CHARS, 1400)
   const long = (n) => `${'वाक्य '.repeat(Math.ceil(n / 6))}`.slice(0, n)
   const fx = loadFixture('rain-f4')
   const r = await generate({ date: fx.date, data: DATA, nowIso: fx.nowIso, env: {}, loaders: { weather: fx.weatherLoader, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }), districts: districtLoader('heavy') } })
   assert.equal(r.model.districts.length, 6); assert.ok(r.message.length <= HARD_CHARS, `${r.message.length} characters`); assert.deepEqual(r.violations, [])
-  const huge = { ...r.model, lead: { type: 'theme' }, theme: { kind: 'kahawat', title: 'x', lines: [long(1400)], linkKey: 'sawaal' }, cropLine: { text_hi: long(150) }, nearby: { lines: [long(100)] }, teaser: long(40) }
+  const huge = { ...r.model, lead: { type: 'theme' }, theme: { kind: 'kahawat', title: 'x', lines: [long(1400)], linkKey: 'sawaal' }, cropLine: { text_hi: long(150) }, second: { lines: [long(100)] }, teaser: long(40) }
   const c = compose(huge); assert.deepEqual(c.dropped, DROP_STEPS)
 })
 

@@ -1,10 +1,8 @@
-// Batch 31 (Part E) - "apne aaspaas": one or two real, live listings as "category - place", Tuesday and Friday only.
+// Batch 31 (Part E) - "apne aaspaas": one or two real, live listings as "category - place"; any weekday since Batch 31C (secondBlock.js).
 // Read through the same public table the Browse page reads. Only a category and a place from data/morning/places.json are ever shown:
 // no text a user typed, no phone, no name.
-import { weekday } from './ist.js'
 import { S, fmt } from '../strings.hi.js'
 
-export const NEARBY_WEEKDAYS = [2, 5]
 export const NEARBY_MAX = 2
 const COLUMNS = 'id,category,village_name,status,expires_at,is_available,is_test_data,admin_disabled_at,created_at'
 
@@ -21,17 +19,19 @@ export const isLive = (l, date) => l.status === 'active' && l.is_available === t
 
 const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ')
 
-export function pickNearby(listings, places, date) {
-  if (!NEARBY_WEEKDAYS.includes(weekday(date))) return null
+export function pickNearby(listings, places, date, { skipCategories = new Set() } = {}) {
   const seen = new Set(), rows = []
   for (const l of listings || []) {
     if (!isLive(l, date)) continue
     const place = (places || []).find((p) => [p.name_hi, ...(p.aliases || [])].some((a) => norm(a) === norm(l.village_name)))
     const category = S.listingCategory[l.category]
-    if (!place || !category || seen.has(l.category)) continue
+    if (!place || !category || seen.has(l.category) || skipCategories.has(l.category)) continue
     seen.add(l.category)
     rows.push({ id: l.id, category: l.category, line: fmt(S.nearbyLine, { category, place: place.name_hi }) })
     if (rows.length === NEARBY_MAX) break
   }
-  return rows.length ? { lines: [S.nearbyHeading, ...rows.map((r) => r.line)], ids: rows.map((r) => r.id), category: rows[0].category } : null
+  if (!rows.length) return null
+  // a single line stands alone with its emoji; two or more get the heading
+  const lines = rows.length > 1 ? [S.nearbyHeading, ...rows.map((r) => r.line)] : [fmt(S.secondNearbyOne, { line: rows[0].line })]
+  return { lines, ids: rows.map((r) => r.id), categories: rows.map((r) => r.category) }
 }

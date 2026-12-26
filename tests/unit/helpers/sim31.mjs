@@ -38,10 +38,10 @@ export function simData() {
   return { ...data, schemes: [...data.schemes, ...fx.schemes], manualLeads: fx.manualLeads }
 }
 
-export async function simulateDay(date, { data = simData(), sawaal = fx.sawaal, listings = fx.listings, draft = false } = {}) {
+export async function simulateDay(date, { data = simData(), sawaal = fx.sawaal, listings = fx.listings, draft = false, rows = null } = {}) {
   const loaders = {
     weather: async () => weatherFor(date),
-    mandi: async () => ({ rows: mandiRows(date), flag: 'fixture' }),
+    mandi: async () => ({ rows: rows || mandiRows(date), flag: 'fixture' }),
     districts: async () => DISTRICTS.map((d) => {
       const weather = weatherFor(date)
       const drop = d.id === 'Damoh' ? conditions(date).damohDrop || 0 : 0
@@ -57,10 +57,10 @@ export async function simulateDay(date, { data = simData(), sawaal = fx.sawaal, 
   return generate({ date, draft, data, loaders, nowIso: `${date}T00:30:00Z`, env: {} })
 }
 
-export async function simulate(opts = {}) {
+export async function simulate({ from = SIM_FROM, days = SIM_DAYS, ...opts } = {}) {
   const out = []
-  for (let i = 0; i < SIM_DAYS; i++) {
-    const date = addDays(SIM_FROM, i)
+  for (let i = 0; i < days; i++) {
+    const date = addDays(from, i)
     out.push({ date, ...(await simulateDay(date, opts)) })
   }
   return out

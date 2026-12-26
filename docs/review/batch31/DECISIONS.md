@@ -258,3 +258,17 @@ After:
 👉 *कल:* शनिवार की कहावत
 ```
 
+## Batch 31C
+
+- **Second block** (scripts/morning/lib/secondBlock.js): fair, else nearby listings, else one money or scheme fact, else the crop-stage line.
+- **The fair line does not follow the 7-day no-repeat rule.** The brief asked for it "always while one is within 45 days"; the two rules cannot both
+  hold. It is left out on a day that already has the 7-day or 1-day reminder, or the Tuesday fair countdown. Result: while a fair is near, listings and
+  money facts show only on those days.
+- A listing or money fact does not return within 7 days, and one listing category does not show two days running. A money fact that the day's theme
+  names is never chosen, even on a day when the lead story hides the theme.
+- The crop-stage line keeps its own "today's work" block. It counts as the second block only when nothing else is available, so it is not printed twice.
+- **Drop order when too long:** second block, crop-stage line, teaser, third mandi crop, "do not" line, fair reminder, deadline reminders. The second
+  block goes first because it is the only part that is filler. The poll question is never dropped.
+- **Poll:** p09, p10, p12 are marked retired (kept in the file so old results still resolve); p16 to p27 are new. Weekday polls p13 to p15 are unchanged.
+- **Sayings:** a saying for the current month comes before a general one. kh32 to kh36 are held (`reviewed: false`).
+

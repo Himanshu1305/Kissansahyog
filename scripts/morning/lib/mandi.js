@@ -14,6 +14,7 @@ export const MIN_MANDIS = SHARED_MIN_MANDIS // Batch 23: the same 3 the site use
 export const MAX_MOVE_PCT = 15       // bigger one-step move than this = suspect data
 export const MEDIAN_BAND = [0.5, 2]  // price outside 0.5x..2x of the 30-day median = suspect data
 export const FALLBACK_DAYS = 3
+export const THIN_RATIO = 0.6       // a day with fewer reporting markets than this share of the usual count is "thin" (Christmas 2026: 14 of 33)
 
 const ALWAYS = ['gehun', 'chana', 'masoor', 'sarson'] // the four rabi crops always eligible
 const hiLabel = (k) => strings[k]?.hi
@@ -26,11 +27,25 @@ export function eligibleCrops(date) {
 }
 
 // rows: [{commodity_en, market, district, modal_price, price_date}] (Sagar division). -> { date, isYesterday } or null
+// A thin day (a holiday, a strike) has far fewer reporting markets than a normal one. The post then uses the newest normal day
+// within FALLBACK_DAYS, labelled with its date. Thin = fewer than THIN_RATIO of the median market count of the last 14 reported days.
 export function chooseDate(rows, yesterday) {
-  const have = new Set((rows || []).filter((r) => r.modal_price != null && Number(r.modal_price) > 0).map((r) => r.price_date))
-  if (have.has(yesterday)) return { date: yesterday, isYesterday: true }
-  for (let i = 1; i < FALLBACK_DAYS; i++) { const d = addDays(yesterday, -i); if (have.has(d)) return { date: d, isYesterday: false } }
-  return null
+  const by = new Map()
+  for (const r of rows || []) {
+    if (r.modal_price == null || !(Number(r.modal_price) > 0) || r.price_date > yesterday) continue
+    if (!by.has(r.price_date)) by.set(r.price_date, new Set())
+    by.get(r.price_date).add(r.market)
+  }
+  const counts = [...by.entries()].sort((x, y) => (x[0] < y[0] ? 1 : -1)).slice(0, 14).map(([, s]) => s.size)
+  const norm = counts.length ? median(counts) : 0
+  let first = null
+  for (let i = 0; i < FALLBACK_DAYS; i++) {
+    const d = addDays(yesterday, -i)
+    if (!by.has(d)) continue
+    if (first == null) first = { date: d, isYesterday: i === 0 }
+    if (by.get(d).size >= THIN_RATIO * norm) return { date: d, isYesterday: i === 0 }
+  }
+  return first
 }
 
 // -> { shown: [...], extra: [...], suspect: [{crop, reason}], skipped: [{crop, reason}] }

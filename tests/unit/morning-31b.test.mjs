@@ -255,16 +255,16 @@ test('D: the expert slot is empty by default, shows the institution, and the nam
   assert.deepEqual(lintWords(S.expertPhrase, { expert: true }), [])
 })
 
-test('E: only live, not-test, not-disabled listings with a known place; category and place only; Tuesday and Friday only', () => {
+test('E: only live, not-test, not-disabled listings with a known place; category and place only; any weekday (31C)', () => {
   const tue = '2027-01-05'
   const l = (o) => ({ id: 'a', category: Object.keys(S.listingCategory)[0], village_name: 'Sagar', status: 'active', is_available: true, is_test_data: false, admin_disabled_at: null, expires_at: '2027-02-01T00:00:00Z', ...o })
   for (const o of [{ expires_at: '2027-01-01T00:00:00Z' }, { admin_disabled_at: '2027-01-01' }, { is_test_data: true }, { is_available: false }, { status: 'sold' }]) {
     assert.equal(isLive(l(o), tue), false, JSON.stringify(o)); assert.equal(pickNearby([l(o)], DATA.places, tue), null, JSON.stringify(o))
   }
   assert.equal(pickNearby([l({ village_name: 'call me 9999999999' })], DATA.places, tue), null)
-  assert.equal(pickNearby([l()], DATA.places, '2027-01-06'), null)
+  assert.ok(pickNearby([l()], DATA.places, '2027-01-06'))
   const n = pickNearby([l()], DATA.places, tue)
-  assert.equal(n.lines.length, 2); assert.ok(n.lines[1].includes('सागर'))
+  assert.equal(n.lines.length, 1); assert.ok(n.lines[0].startsWith('📍 ') && n.lines[0].includes('सागर'))
 })
 
 // ---------------------------------------------------------------- banks and lint
