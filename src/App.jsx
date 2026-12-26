@@ -9,6 +9,7 @@ import PwaPrompts from './components/PwaPrompts'
 import InstallSheets from './components/install/InstallSheets'
 import BuyerComplianceGate from './components/BuyerComplianceGate'
 import Footer from './components/layout/Footer'
+import ScrollManager from './components/ScrollManager'
 import BottomTabBar from './components/BottomTabBar'
 import { SiteJsonLd } from './components/layout/Seo'
 import RouteSeo from './components/layout/RouteSeo'
@@ -247,6 +248,7 @@ export default function App() {
           {/* Per-route SEO for mapped public pages (central; before routes so head is set early). */}
           <RouteSeo />
           <SessionWatch />
+          <ScrollManager />
           <AppRoutes />
           {/* Shared site footer + sitewide JSON-LD on every route (central layout). */}
           <Footer />

@@ -1099,6 +1099,7 @@ export const strings = {
   bt_tag_prefix: { hi: 'टैग:', en: 'Tag:' },
   bt_chip_remove: { hi: 'हटाएँ', en: 'Remove' },
   bt_applied: { hi: 'लगे फ़िल्टर', en: 'Filters on' },
+  browse_cat_change: { hi: 'बदलें', en: 'Change' },
   bt_open_label: { hi: 'खोलें', en: 'Open' },
   bt_close_label: { hi: 'बंद करें', en: 'Close' },
   km_away: { hi: 'किमी दूर', en: 'km away' },

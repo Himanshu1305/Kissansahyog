@@ -18,3 +18,8 @@
 2. Staging database over its storage quota (answers 402).
 3. Listings posted before 0082 keep their exact position until they are edited; rounding them needs a yes (it changes existing rows).
 4. `resolve_village` / `fail_village` can be called by anyone.
+
+## Batch 34 (26 Dec 2026)
+- Done on `release-32`, not live: Browse categories in one row that opens, pages open at the top (Back keeps the place), a saved place without a name gets one.
+- Waiting for a yes: 22 of 43 live listings have no position (village spelling not found on the map), so "Browse nearby" never shows them.
+  Every owner has a saved position. Plan: use the owner's position when the village cannot be found, for new listings and for those 22.

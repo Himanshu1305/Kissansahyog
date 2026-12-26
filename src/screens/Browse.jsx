@@ -97,6 +97,7 @@ export default function Browse() {
     else next.delete('type')
     return next
   }, { replace: true })
+  const [catOpen, setCatOpen] = useState(false) // phones only: the category grid
   const [sort, setSort] = useState('nearest')
   const [extras, setExtras] = useState({})
   const [rows, setRows] = useState([])
@@ -143,8 +144,9 @@ export default function Browse() {
     `rounded-full px-3 py-1 text-sm font-semibold border ${
       active ? 'border-green-700 bg-green-700 text-white' : 'border-stone-300 bg-white text-stone-700'
     }`
+  // Phones: a small tile (icon above the name) inside the opened grid. From 640 px: the round chip.
   const catChip = (active) =>
-    `flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold ${
+    `flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-center text-[13px] font-semibold leading-tight sm:min-h-[44px] sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-3 sm:py-1.5 sm:text-sm ${
       active ? 'border-[var(--ks-green)] bg-[var(--ks-green)] text-white' : 'border-stone-300 bg-white text-stone-700'
     }`
   // Batch 10A: equipment tag chips — at least 44 px high, long labels wrap, selected = filled + ✓.
@@ -183,53 +185,36 @@ export default function Browse() {
     >
       {/* Browse + listings are noindex for now (SEO for listings is a later batch). */}
       <Seo noindex path="/browse" />
-      {/* Category chips — all 10 wrap into rows (no hidden horizontal scroll). */}
-      <div className="mb-3 flex flex-wrap gap-2" data-testid="browse-cats">
-        {ENABLED_CATEGORIES.map((c) => (
-          <button
-            key={c}
-            type="button"
-            data-testid={`chip-${c}`}
-            aria-pressed={category === c}
-            className={catChip(category === c)}
-            onClick={() => setCategory(c)}
-          >
-            <CatIcon category={c} /> {CATEGORY_META[c][lang]}
-          </button>
-        ))}
+      {/* Batch 34: on phones the categories are ONE row (the chosen one + "Change"); it opens into a
+          3-column grid and closes again after a choice. From 640 px the chips are always shown. */}
+      <div className="mb-2" data-testid="browse-cats">
+        <button
+          type="button" data-testid="cat-toggle" aria-expanded={catOpen} aria-controls="blk-cats"
+          onClick={() => setCatOpen((o) => !o)}
+          className="flex min-h-[52px] w-full items-center gap-2 rounded-xl border-2 border-[var(--ks-green)] bg-white px-3 text-left sm:hidden"
+        >
+          <CatIcon category={category} className="text-2xl" />
+          <span className="min-w-0 flex-1 truncate text-base font-bold text-[var(--ks-ink)]">{CATEGORY_META[category][lang]}</span>
+          <span className="shrink-0 text-sm font-bold text-[var(--ks-green-dark)]">{t(catOpen ? 'bt_close_label' : 'browse_cat_change')} <span aria-hidden="true">{catOpen ? '▴' : '▾'}</span></span>
+        </button>
+        <div id="blk-cats" className={`${catOpen ? 'mt-2 grid' : 'hidden'} grid-cols-3 gap-2 sm:mt-0 sm:flex sm:flex-wrap`}>
+          {ENABLED_CATEGORIES.map((c) => (
+            <button
+              key={c}
+              type="button"
+              data-testid={`chip-${c}`}
+              aria-pressed={category === c}
+              className={catChip(category === c)}
+              onClick={() => { setCategory(c); setCatOpen(false) }}
+            >
+              <CatIcon category={c} className="text-2xl sm:text-base" /> <span>{CATEGORY_META[c][lang]}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Batch 10A: equipment tag filter sits right under the category chips (above location, sort and
-          results). Large chips that wrap to two lines; "All" first; tapping the selected chip clears it. */}
-      {category === 'equipment' && (
-        <div className="mb-3" data-testid="equipment-tag-filters">
-          <BlockHeader
-            id="etag" testid="etag-block" open={tagOpen} onToggle={toggleTag} label={t('field_equipment_tags')}
-            heading={<p className="text-sm font-semibold text-stone-600">{t('field_equipment_tags')}</p>}
-            summary={equipmentTag && (
-              <button type="button" data-testid="etag-summary" onClick={() => setEquipmentTag(null)} className="mt-0.5 min-h-[44px] rounded-full border border-green-700 bg-green-50 px-3 text-sm font-semibold text-green-900">
-                {t('bt_tag_prefix')} {tagLabel} ✕
-              </button>
-            )}
-          />
-          <div id="blk-etag" hidden={!tagOpen} className="flex flex-wrap gap-2">
-            <button type="button" data-testid="etag-chip-all" aria-pressed={equipmentTag === null} className={tagChip(equipmentTag === null)} onClick={() => setEquipmentTag(null)}>
-              {equipmentTag === null && <span aria-hidden="true">✓</span>}{t('filter_all')}
-            </button>
-            {EQUIPMENT_TAGS.map((tag) => {
-              const on = equipmentTag === tag.value
-              return (
-                <button key={tag.value} type="button" data-testid={`etag-chip-${tag.value}`} aria-pressed={on} className={tagChip(on)} onClick={() => setEquipmentTag(on ? null : tag.value)}>
-                  {on && <span aria-hidden="true">✓</span>}{tag[lang]}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      )}
-
       {/* Location (device / saved / typed / picked) — works without a profile. */}
-      <div className="mb-3">
+      <div className="mb-2">
         <LocationControl />
       </div>
 
@@ -270,6 +255,34 @@ export default function Browse() {
         <button className={chip(sort === 'nearest')} onClick={() => setSort('nearest')}>{t('sort_nearest')}</button>
         <button className={chip(sort === 'newest')} onClick={() => setSort('newest')}>{t('sort_newest')}</button>
       </div>
+
+      {/* Batch 10A: equipment tag filter sits right above the results (Batch 34: moved below location, type and sort). Large chips that wrap to two lines; "All" first; tapping the selected chip clears it. */}
+      {category === 'equipment' && (
+        <div className="mb-1" data-testid="equipment-tag-filters">
+          <BlockHeader
+            id="etag" testid="etag-block" open={tagOpen} onToggle={toggleTag} label={t('field_equipment_tags')}
+            heading={<p className="text-sm font-semibold text-stone-600">{t('field_equipment_tags')}</p>}
+            summary={equipmentTag && (
+              <button type="button" data-testid="etag-summary" onClick={() => setEquipmentTag(null)} className="mt-0.5 min-h-[44px] rounded-full border border-green-700 bg-green-50 px-3 text-sm font-semibold text-green-900">
+                {t('bt_tag_prefix')} {tagLabel} ✕
+              </button>
+            )}
+          />
+          <div id="blk-etag" hidden={!tagOpen} className="flex flex-wrap gap-2">
+            <button type="button" data-testid="etag-chip-all" aria-pressed={equipmentTag === null} className={tagChip(equipmentTag === null)} onClick={() => setEquipmentTag(null)}>
+              {equipmentTag === null && <span aria-hidden="true">✓</span>}{t('filter_all')}
+            </button>
+            {EQUIPMENT_TAGS.map((tag) => {
+              const on = equipmentTag === tag.value
+              return (
+                <button key={tag.value} type="button" data-testid={`etag-chip-${tag.value}`} aria-pressed={on} className={tagChip(on)} onClick={() => setEquipmentTag(on ? null : tag.value)}>
+                  {on && <span aria-hidden="true">✓</span>}{tag[lang]}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Drone Didi → govt-scheme banner (with the scheme badge + learn-more). */}
       {category === 'drone_didi' && (

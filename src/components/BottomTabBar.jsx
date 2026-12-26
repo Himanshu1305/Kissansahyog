@@ -11,6 +11,11 @@ export default function BottomTabBar() {
   const { isLoggedIn } = useAuth()
   const navigate = useNavigate()
   const { pathname } = useLocation()
+  // Batch 34: a tab always opens its page from the top, also when that page is already open.
+  const open = (to) => {
+    if (to === pathname) window.scrollTo({ top: 0, behavior: 'smooth' })
+    else navigate(to)
+  }
 
   const tabs = isLoggedIn
     ? [
@@ -42,7 +47,7 @@ export default function BottomTabBar() {
               <li key={tab.key} className="flex flex-1 justify-center">
                 <button
                   type="button"
-                  onClick={() => navigate(tab.to)}
+                  onClick={() => open(tab.to)}
                   className="-mt-3 flex min-h-[44px] flex-col items-center gap-0.5 px-2"
                   aria-label={t(tab.labelKey)}
                 >
@@ -58,7 +63,7 @@ export default function BottomTabBar() {
             <li key={tab.key} className="flex flex-1">
               <button
                 type="button"
-                onClick={() => navigate(tab.to)}
+                onClick={() => open(tab.to)}
                 aria-current={active ? 'page' : undefined}
                 className={`flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[11px] font-semibold ${
                   active ? 'text-[var(--ks-green)]' : 'text-[var(--ks-ink-3)]'

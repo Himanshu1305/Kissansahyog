@@ -17,13 +17,13 @@ export const DEFAULT_COORDS = { latitude: 24.045, longitude: 78.33 }
 // place in the places list. Session-cached by rounded coordinate. Returns a name, or null on
 // failure (the caller falls back to a generic label — never raw coordinates).
 const geocodeCache = new Map()
-export async function reverseGeocode(lat, lng) {
+export async function reverseGeocode(lat, lng, lang = 'hi') {
   if (lat == null || lng == null) return null
-  const key = `${Number(lat).toFixed(3)},${Number(lng).toFixed(3)}`
+  const key = `${lang}:${Number(lat).toFixed(3)},${Number(lng).toFixed(3)}`
   if (geocodeCache.has(key)) return geocodeCache.get(key)
   try {
     const res = await fetch(
-      `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=hi`,
+      `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=${lang === 'en' ? 'en' : 'hi'}`,
       { signal: AbortSignal.timeout(8000) },
     )
     if (!res.ok) throw new Error(`geocode HTTP ${res.status}`)
