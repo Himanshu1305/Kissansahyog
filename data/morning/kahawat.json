@@ -256,6 +256,7 @@
   "farm_lesson_hi": "जीव-जंतुओं के संकेत रोचक हैं, पर निकासी की तैयारी पूर्वानुमान देखकर करें।",
   "attribution": "घाघ/भड्डरी",
   "is_weather_prediction": true,
+  "season_months": [6, 7, 8, 9],
   "sources": [
    {
     "name": "वेबदुनिया - घाघ-भड्डरी",
@@ -281,6 +282,7 @@
   "farm_lesson_hi": "बारिश के आसार न दिखें तो खेत की नमी पर ध्यान रखें।",
   "attribution": "घाघ",
   "is_weather_prediction": true,
+  "season_months": [9, 10],
   "sources": [
    {
     "name": "अवधी विकिपीडिया - महाकवि घाघ",
@@ -306,6 +308,7 @@
   "farm_lesson_hi": "बिजली चमके तो पशुओं को सुरक्षित जगह पर ले आएँ।",
   "attribution": "घाघ",
   "is_weather_prediction": true,
+  "season_months": [6, 7, 8, 9],
   "sources": [
    {
     "name": "वेबदुनिया - घाघ-भड्डरी",
