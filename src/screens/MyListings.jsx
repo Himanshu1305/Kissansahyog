@@ -6,6 +6,7 @@ import { Screen, BigButton, Notice, Spinner } from '../components/ui'
 import ListingCard from '../components/ListingCard'
 import AvailabilityNudge from '../components/AvailabilityNudge'
 import { fetchCrops, fetchEquipmentTypes, getMyListings, closeListing, setListingAvailability, retryPendingPhotoDeletions } from '../lib/listings/listingsApi'
+import OwnerKeepAlive from '../components/listing/OwnerKeepAlive'
 import OwnerListingActions, { ownerStatus, Toast } from '../components/listing/OwnerListingActions'
 
 // My Listings: the user's own listings across all categories, incl. closed and
@@ -154,6 +155,7 @@ export default function MyListings() {
                   </div>
                 </>
               )}
+              <OwnerKeepAlive listing={l} actorId={user.id} onDone={async (m) => { setToast(m); await load() }} onError={(m) => { setError(m); setToast(m) }} />
               <OwnerListingActions listing={l} actorId={user.id} onChanged={(kind, row) => ownerChanged(l.id, kind, row)} onError={(m) => { setError(m); setToast(m) }} />
             </div>
           ))}

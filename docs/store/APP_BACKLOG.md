@@ -21,5 +21,8 @@
 
 ## Batch 34 (26 Dec 2026)
 - Done on `release-32`, not live: Browse categories in one row that opens, pages open at the top (Back keeps the place), a saved place without a name gets one.
-- Waiting for a yes: 22 of 43 live listings have no position (village spelling not found on the map), so "Browse nearby" never shows them.
-  Every owner has a saved position. Plan: use the owner's position when the village cannot be found, for new listings and for those 22.
+- Done on `release-32`, not live: admin tab "Follow-ups" (ended / ending, labour, no photo; WhatsApp to the farmer or a list to a Kisan Mitra; renew or close),
+  and on My listings "Keep for 30 more days" + "Add photos". Needs migration 0083 BEFORE the website.
+- Waiting for a yes: migration 0084. 22 of 43 live listings have no position (village not found on the map), so "Browse nearby" never shows them;
+  they get the owner's saved position, and so do new ones.
+- Later: automatic reminder messages (paid SMS / WhatsApp service with approved templates).

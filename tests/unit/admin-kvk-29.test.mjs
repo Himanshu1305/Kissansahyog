@@ -28,7 +28,7 @@ const card = async (q, props = {}, lang = 'en') => { const { QuestionCard } = aw
 const form = async (q, lang = 'en') => { const { AnswerForm } = await load(); return renderToStaticMarkup(createElement(AnswerForm, { q, t: tFor(lang), busy: false, error: null, onSave() {}, onCancel() {} })) }
 
 test('registry: a KVK tab with one panel; every user can open it (not super-only); search finds it in English and Hindi', () => {
-  assert.ok(validTab('kvk')); assert.deepEqual(TABS.map((t) => t.id), ['overview', 'content', 'mandi', 'kvk', 'moderation', 'people', 'security'])
+  assert.ok(validTab('kvk')); assert.deepEqual(TABS.map((t) => t.id), ['overview', 'followups', 'content', 'mandi', 'kvk', 'moderation', 'people', 'security'])
   assert.equal(tabOf('kvk'), 'kvk'); assert.equal(PANELS.filter((p) => p.tab === 'kvk').length, 1); assert.ok(!SUPER_ONLY.has('kvk'))
   const names = (p) => `${strings[p.label].hi} ${strings[p.label].en}`
   for (const q of ['KVK', 'kvk', 'केवीके', 'सिंचाई', 'irrigation', 'insurance', 'बीमा']) assert.ok(searchPanels(q, names).some((p) => p.key === 'kvk'), q)

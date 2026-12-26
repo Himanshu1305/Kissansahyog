@@ -1099,6 +1099,11 @@ export const strings = {
   bt_tag_prefix: { hi: 'टैग:', en: 'Tag:' },
   bt_chip_remove: { hi: 'हटाएँ', en: 'Remove' },
   bt_applied: { hi: 'लगे फ़िल्टर', en: 'Filters on' },
+  // Batch 34 - admin follow-ups, and the owner's own renew / photo buttons
+  mine_renew: { hi: '✅ 30 दिन और चालू रखें', en: '✅ Keep for 30 more days' },
+  mine_renew_done: { hi: 'लिस्टिंग 30 दिन के लिए चालू है।', en: 'Your listing is live for 30 more days.' },
+  mine_photo: { hi: '📷 फ़ोटो जोड़ें', en: '📷 Add photos' },
+  mine_photo_done: { hi: 'फ़ोटो जुड़ गई।', en: 'Photo added.' },
   browse_cat_change: { hi: 'बदलें', en: 'Change' },
   bt_open_label: { hi: 'खोलें', en: 'Open' },
   bt_close_label: { hi: 'बंद करें', en: 'Close' },

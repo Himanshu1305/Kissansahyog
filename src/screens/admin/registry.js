@@ -2,6 +2,7 @@
 // Search finds PANELS, not records. `keys` are matched case-insensitively as substrings, so a few stems are enough.
 export const TABS = [
   { id: 'overview', label: 'adm_tab_overview' },
+  { id: 'followups', label: 'adm_tab_followups' },
   { id: 'content', label: 'adm_tab_content' },
   { id: 'mandi', label: 'adm_tab_mandi' },
   { id: 'kvk', label: 'adm_tab_kvk' },
@@ -14,6 +15,7 @@ export const PANELS = [
   { key: 'stats', tab: 'overview', label: 'adm_p_stats', keys: 'stats numbers total users listings आंकड़े कुल गिनती' },
   { key: 'availability', tab: 'overview', label: 'adm_p_availability', keys: 'availability dashboard resources उपलब्धता डैशबोर्ड' },
   { key: 'datahealth', tab: 'overview', label: 'adm_p_datahealth', keys: 'data health mandi weather fresh डेटा हेल्थ ताज़ा' },
+  { key: 'followups', tab: 'followups', label: 'adm_p_followups', keys: 'follow up followup renew expired ended labour labor photo mitra whatsapp फॉलो अप बंद लिस्टिंग मज़दूर फ़ोटो मित्र' },
   { key: 'experts', tab: 'content', label: 'adm_p_experts', keys: 'expert experts specialist विशेषज्ञ' },
   { key: 'articles', tab: 'content', label: 'adm_p_articles', keys: 'article articles blog guide लेख' },
   { key: 'resources', tab: 'content', label: 'adm_p_resources', keys: 'resource lab soil veterinary office संसाधन लैब कार्यालय' },

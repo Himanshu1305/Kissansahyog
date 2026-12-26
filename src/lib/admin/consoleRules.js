@@ -30,7 +30,7 @@ export const LOG_ACTIONS = [
   'security_flag', 'user_block', 'user_unblock', 'admin_role',
   'listing_remove', 'listing_sponsor', 'report_resolve', 'article_save', 'article_delete', 'expert_save', 'expert_active',
   'yojana_save', 'yojana_active', 'msp_save', 'resource_save', 'sawaal_answer', 'safalta_save', 'site_setting',
-  'procurement_save', 'mela_save',
+  'procurement_save', 'mela_save', 'followup_save', 'listing_renew',
 ]
 
 // Short, safe text for the "detail" column of the log: key: value pairs, long values cut.

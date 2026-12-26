@@ -345,6 +345,18 @@ function listingRpcError(error) {
   return e
 }
 
+// Batch 34 (migration 0083): 30 more days, and photos for a listing that has none. Owner's live session needed.
+export async function renewMyListing({ actorId, listingId }) {
+  const { data, error } = await supabase.rpc('renew_my_listing', { p_actor_id: actorId, p_listing_id: listingId })
+  if (error) throw listingRpcError(error)
+  return data
+}
+export async function addMyListingPhotos({ actorId, listingId, urls }) {
+  const { data, error } = await supabase.rpc('add_my_listing_photos', { p_actor_id: actorId, p_listing_id: listingId, p_urls: urls })
+  if (error) throw listingRpcError(error)
+  return data
+}
+
 export async function setMyListingDisabled({ actorId, listingId, disabled }) {
   const { data, error } = await supabase.rpc('set_my_listing_disabled', { p_actor_id: actorId, p_listing_id: listingId, p_disabled: !!disabled })
   if (error) throw listingRpcError(error)
