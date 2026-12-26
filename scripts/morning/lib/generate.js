@@ -23,6 +23,7 @@ import { themeFor, repeats, NO_REPEAT_DAYS } from './themes.js'
 import { pickLead, MOVE, DEADLINE } from './lead.js'
 import { loadListings } from './nearby.js'
 import { pickSecond } from './secondBlock.js'
+import { keysOf, printedBlocks } from './printed.js'
 import { loadSawaal } from './supa.js'
 import { runway } from './freshness.js'
 import { summarizeDivision, BOX } from './mandi.js'
@@ -197,9 +198,12 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
     model.lead = pickLead(model, { lintText: (t) => lintWords(t) })
     const t = themeFor(date, { data, sawaal, mandi, draft, reminded: new Set(model.lead.reminders.map((r) => r.id)) })
     model.theme = t.theme
-    // no reminder when the block shown today is already that same scheme
-    const sameScheme = model.lead.type === 'theme' && t.theme?.kind === 'scheme' ? new Set(t.theme.shown.map((i) => i.id)) : new Set()
-    model.reminders = model.lead.reminders.filter((r) => !sameScheme.has(r.id))
+    // Batch 31D: what the block under the weather already prints today (the theme, or the lead that replaced it): ids and topics
+    const headIds = ((model.lead.type === 'theme' ? t.theme?.shown : model.lead.items) || []).map((i) => i.id)
+    const head = keysOf(headIds, data)
+    const inHead = (id) => [...keysOf([id], data)].some((k) => head.has(k))
+    // no reminder when that block already tells the same scheme
+    model.reminders = model.lead.reminders.filter((r) => !inHead(r.id))
     // tomorrow's teaser: a manual lead is not announced; a deadline day is announced as one, not as the theme it will replace
     const ahead = pickLead({ date: addDays(date, 1), schemes: data.schemes, manualLeads: data.manualLeads }, { lintText: (x) => lintWords(x) })
     model.teaser = ahead.type === 'manual' ? null : ahead.type === 'deadline' ? fmt(S.teaserDeadline, { title: ahead.title }) : t.next ? S.teasers[t.next.kind] || null : null
@@ -209,6 +213,11 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
     shownItems.push(...model.reminders.map((r) => ({ id: `reminder:${r.id}`, source: r.source })))
 
     model.mela = pickMela(date, { draft, data, env, countdownShown: model.lead.type === 'theme' && model.theme?.kind === 'mela' })
+    if (model.mela) { // the Sunday recap may already list a fair that is 7 days or 1 day away
+      const { ids, lines, usedUnreviewed } = model.mela
+      const keep = ids.map((id, i) => ({ id, line: lines[i] })).filter((x) => !inHead(x.id))
+      model.mela = keep.length ? { ids: keep.map((x) => x.id), lines: keep.map((x) => x.line), usedUnreviewed: usedUnreviewed.filter((id) => keep.some((x) => x.id === id)) } : null
+    }
     if (model.mela) { for (const id of model.mela.usedUnreviewed) unreviewed.push(`mela:${id}`); shownItems.push(...model.mela.ids.map((id) => ({ id, source: 'events.json' }))) }
 
     const rain48 = verdict?.windows?.h48?.level
@@ -217,11 +226,12 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
     const hidden = wet ? cropLineFor(data, date, { draft }) : null
     if (hidden && hidden.irrigation) notes.push(`crop-stage: irrigation line hidden (${hidden.id}), ${rain48} rain in the next 48 hours`)
     const inTheme = crop && model.theme && model.lead.type === 'theme' && model.theme.lines.includes(crop.text_hi)
-    model.cropLine = crop && !inTheme ? crop : null
+    model.cropLine = crop && !inTheme && !inHead(crop.id) ? crop : null
     if (model.cropLine) { shownItems.push({ id: `crop-stage:${crop.id}`, source: crop.source_name }); if (crop.reviewed !== true) unreviewed.push(`crop-stage:${crop.id}`) }
 
     // Batch 31C: one more item every day (fair, else listings, else a money fact, else the crop-stage line)
-    model.second = pickSecond(date, { data, listings, draft, env, themeDays: t.days, today: { lead: model.lead.type, themeKind: model.theme?.kind, mela: model.mela, cropLine: model.cropLine } })
+    const printed = [...headIds, ...model.reminders.map((r) => r.id), ...(model.mela?.ids || []), ...(model.cropLine ? [model.cropLine.id] : [])]
+    model.second = pickSecond(date, { data, listings, draft, env, themeDays: t.days, printed, today: { lead: model.lead.type, themeKind: model.theme?.kind, mela: model.mela, cropLine: model.cropLine } })
     if (model.second) { shownItems.push(...model.second.shown); for (const id of model.second.unreviewed) unreviewed.push(`second:${id}`) }
 
     const pollDay = (d) => [3, 6].includes(weekday(d))
@@ -257,7 +267,7 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
   const division = divisionWeather(model)
   notes.push(division ? `pala watch: ${division.pala ? 'ON' : 'off'} (lowest district minimum ${division.tmin}, spread ${division.spread})` : 'pala watch: unknown (no weather)')
   const out = compose(model)
-  const violations = lint(out.text, { warning: !!officialWarning, expert: !!model.expert?.length })
+  const violations = lint(out.text, { warning: !!officialWarning, expert: !!model.expert?.length, blocks: off ? [] : printedBlocks(model, out.opts, data) })
 
   const warn = draft && unreviewed.length ? `WARNING: --draft used ${unreviewed.length} UNREVIEWED item(s): ${unreviewed.join(', ')}. Do not post without checking them.` : null
   const report = [

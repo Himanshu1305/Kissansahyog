@@ -77,7 +77,7 @@ test('sayings: an approved winter saying is preferred in December; a held one po
 })
 
 // ---------------------------------------------------------------- part 2: the second block
-const RUN = Array.from({ length: 28 }, (_, i) => addDays('2026-12-24', i))
+const RUN = Array.from({ length: 28 }, (_, i) => addDays('2026-12-26', i)) // Batch 31D: from the day the dated money facts run
 const run = async (opts) => { const out = []; for (const date of RUN) out.push({ date, ...(await simulateDay(date, opts)) }); return out }
 function checkRun(all) {
   const last = new Map()
@@ -88,7 +88,7 @@ function checkRun(all) {
     assert.deepEqual(r.violations, [], r.date); assert.deepEqual(lint(r.message, { warning: !!r.model.officialWarning }), [], r.date)
     assert.ok(r.report.includes(`second block: ${s.kind} (${s.ids.join(', ')})`), r.date)
     if (s.lines.length) assert.ok(r.message.indexOf(s.lines.join('\n')) > 0 && r.message.indexOf(s.lines[0]) < r.message.indexOf('🛒'), `${r.date}: above the mandi box`)
-    if (s.kind === 'fair') continue // the quiet daily countdown repeats on purpose
+    if (s.kind === 'fair') continue // Batch 31D: countdown days only (14, 7, 3, 1), checked in morning-31d
     for (const id of s.ids) {
       if (last.has(`${s.kind}:${id}`)) assert.ok(daysBetween(last.get(`${s.kind}:${id}`), r.date) >= REPEAT_DAYS, `${s.kind} ${id} ${last.get(`${s.kind}:${id}`)} ${r.date}`)
       last.set(`${s.kind}:${id}`, r.date)
@@ -96,7 +96,7 @@ function checkRun(all) {
   }
 }
 
-test('second block: 28 days, one every day, nothing but the fair line repeats inside 7 days', async () => {
+test('second block: 28 days, one every day, nothing but the fair countdown repeats inside 7 days', async () => {
   const all = await run()
   checkRun(all)
   for (const r of all) {

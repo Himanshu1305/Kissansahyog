@@ -26,13 +26,12 @@ test('Tuesday 29 Dec 2026: the countdown block has name, place, dates, days left
   assert.deepEqual(lint(r.message), []); assert.ok(r.message.length <= HARD_CHARS)
 })
 
-test('no daily fair block: other weekdays show only the one quiet line (31C), and the fuller reminder at 7 days and 1 day', async () => {
+test('no daily fair block: one quiet line only on a countdown day (31D), and the fuller reminder at 7 days and 1 day', async () => {
   const data = { ...DATA, events: [fair(1)] }
   assert.deepEqual(MELA_REMINDER_DAYS, [7, 1])
-  for (const d of ['2026-12-30', '2026-12-31', '2027-01-01', '2027-01-04', '2027-01-07']) {
-    const lines = (await day(d, { data })).message.split('\n').filter((l) => l.includes('मेला1'))
-    assert.equal(lines.length, 1, d); assert.ok(lines[0].startsWith('🎪 अगला किसान मेला: '), d)
-  }
+  for (const d of ['2026-12-30', '2026-12-31', '2027-01-01', '2027-01-04', '2027-01-07']) assert.ok(!(await day(d, { data })).message.includes('मेला1'), d)
+  const three = (await day('2027-01-06', { data })).message.split('\n').filter((l) => l.includes('मेला1')) // 3 days before
+  assert.equal(three.length, 1); assert.ok(three[0].startsWith('🎪 अगला किसान मेला: '))
   const seven = await day('2027-01-02', { data }), one = await day('2027-01-08', { data })
   assert.ok(seven.message.includes('🎪 7 दिन बाद मेला1, इंदौर (9 जनवरी से)'))
   assert.ok(one.message.includes('🎪 कल से मेला1, इंदौर'))

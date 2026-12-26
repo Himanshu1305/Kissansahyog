@@ -7,6 +7,7 @@ import { divisionWeather } from './division.js'
 import { buildLink } from './links.js'
 import { DEADLINE, reminderLine } from './lead.js'
 import { compose as composeLegacy } from './composeLegacy.js'
+import { sharedKeys } from './printed.js'
 
 // The KVK Sagar number is the site's own constant (src/lib/i18n/strings.js res_card_offices_1); never retyped here.
 export const KVK_PHONE = (strings.res_card_offices_1.hi.match(/\d{5}-\d{6}/) || [''])[0]
@@ -202,5 +203,6 @@ export function lint(text, opts = {}) {
   if (/\b0?\d{10}\b|\b[6-9]\d{9}\b/.test(text.replace(KVK_PHONE, ''))) bad.push('phone number other than the KVK constant')
   const limit = legacy ? 1500 : HARD_CHARS
   if (text.length > limit) bad.push(`over hard limit (${text.length} > ${limit})`)
+  bad.push(...sharedKeys(opts.blocks)) // Batch 31D: nothing is printed twice
   return bad
 }

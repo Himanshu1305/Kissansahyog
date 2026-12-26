@@ -117,11 +117,12 @@ const builders = {
     }
     const melas = melaItems(date, ctx.data, ctx.draft).filter((m) => m.days > 0 && m.days <= 7)
     for (const m of melas) lines.push(fmt(S.recapMelaLine, { title: m.title, days: m.days, date: human(m.from) }))
-    for (const s of (ctx.data.schemes || []).filter((x) => ok(x, date, ctx.draft) && x.deadline && x.deadline >= date && daysBetween(date, x.deadline) <= 7 && !reminded(x))) lines.push(fmt(S.recapDeadline, { title: s.title_hi, date: human(s.deadline) }))
+    const due = (ctx.data.schemes || []).filter((x) => ok(x, date, ctx.draft) && x.deadline && x.deadline >= date && daysBetween(date, x.deadline) <= 7 && !reminded(x))
+    for (const s of due) lines.push(fmt(S.recapDeadline, { title: s.title_hi, date: human(s.deadline) }))
     const one = leastRecent(keyed('scheme', (ctx.data.schemes || []).filter((s) => ok(s, date, ctx.draft) && s.who_hi && (!s.deadline || s.deadline >= date) && !reminded(s))), used, date)
     if (one) lines.push(fmt(S.recapScheme, { title: one.title_hi, who: one.who_hi }))
     if (!lines.length) return null
-    return { title: S.themeRecap, lines: [...lines, S.recapRemember], linkKey: 'mandi', items: one ? [one] : [], shown: melas.map((m) => ({ id: m.id, source: 'events.json' })), unreviewed: melas.filter((m) => m.unrev).map((m) => m.id) }
+    return { title: S.themeRecap, lines: [...lines, S.recapRemember], linkKey: 'mandi', items: one ? [one] : [], shown: [...melas.map((m) => ({ id: m.id, source: 'events.json' })), ...due.map(src), ...(one ? [src(one)] : [])], unreviewed: melas.filter((m) => m.unrev).map((m) => m.id) }
   },
 }
 
