@@ -272,3 +272,11 @@ After:
 - **Poll:** p09, p10, p12 are marked retired (kept in the file so old results still resolve); p16 to p27 are new. Weekday polls p13 to p15 are unchanged.
 - **Sayings:** a saying for the current month comes before a general one. kh32 to kh36 are held (`reviewed: false`).
 
+## Batch 31D
+
+- **The fair line shows only 14, 7, 3 and 1 days before** (`FAIR_COUNTDOWN_DAYS`). This replaces the daily countdown of 31C. In a real post the 7-day and
+  1-day days already carry the fuller reminder, so the second-block fair line itself appears at 14 and 3 days, and not on a Tuesday fair countdown.
+- **Nothing twice:** records that tell the same fact share a `topic` (solar-pump, pm-kisan, kcc-collateral). The second block, the reminders, the fair
+  reminder and the crop-stage line refuse what the theme or lead of that day already prints; the post lint fails a draft where two blocks share an id or topic.
+- **Money facts m05 to m09** were added because, without the daily fair line, up to 5 days in 14 had no second block when there were no listings.
+- **Open:** "no kind more than 3 days in a row" is not met. Between listings only money facts are left (longest run 4 with three synthetic listings).
