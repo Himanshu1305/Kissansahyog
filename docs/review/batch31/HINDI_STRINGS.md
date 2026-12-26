@@ -109,3 +109,17 @@ The English column says what each group of strings does; it is a description, no
 | melaReminder1 | 🎪 कल से {title}, {place} | Fair countdown and reminders | Tuesday, reminders |
 | recapMelaLine | 🎪 {title}: {days} दिन बाद ({date}) | Week summary lines | Sunday |
 | voicePala | पाले का खतरा है, छोटी फसल और नर्सरी को ढकें। | Spoken version | voice note / video |
+
+## Batch 31C - new strings
+
+| key | Hindi | English | where shown |
+|---|---|---|---|
+| secondFair | 🎪 अगला किसान मेला: {title}{place} — {dates}  ({days} दिन बाकी) | Next farmers' fair: name, town, dates, days left | second block |
+| secondFairPlace | , {place} | The town, after the fair's name | second block |
+| secondNearbyOne | 📍 {line} | One nearby listing on its own | second block |
+| secondMoney | 💰 {text} | One money or scheme fact | second block |
+| pollQuestion | 🗳️ आज का सवाल: {question} | Today's question | bottom of post, poll days |
+| pollBelow | जवाब नीचे पोल में 👇 | Answer in the poll below | bottom of post, poll days |
+
+New poll questions p16 to p27 are in data/morning/polls.json; new sayings are in docs/review/batch31c/SAYINGS_FOR_REVIEW.md.
+
