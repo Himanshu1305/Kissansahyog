@@ -15,7 +15,7 @@ export const themeOfWeekday = (date) => ORDER[(weekday(date) + 6) % 7]
 const human = (iso) => fmt(S.dataDateLabel, { d: Number(iso.slice(8)), m: S.months[Number(iso.slice(5, 7)) - 1] })
 const inWindow = (it, date) => (!it.show_from || it.show_from <= date) && (!it.show_until || date <= it.show_until)
 const inSeason = (it, date) => !it.season_months && !it.months ? true : (it.season_months || it.months).includes(Number(date.slice(5, 7)))
-const ok = (it, date, draft) => (it.reviewed === true || it.verified === true || draft) && inWindow(it, date) && inSeason(it, date) && it.lint_blocked !== true && !approvalExpired(it, date) && !hasStaleDeadline(it, date)
+export const ok = (it, date, draft) => (it.reviewed === true || it.verified === true || draft) && inWindow(it, date) && inSeason(it, date) && it.lint_blocked !== true && !approvalExpired(it, date) && !hasStaleDeadline(it, date)
 
 // -> the item of `pool` not used for the longest time and not within NO_REPEAT_DAYS; null when all are too recent
 export function leastRecent(pool, used, date) {
@@ -96,7 +96,10 @@ const builders = {
     return { kind: 'saving', title: S.themeSaving, lines: [it.text_hi, S.savingRemember], linkKey: 'browse', items: [it] }
   },
   kahawat(date, ctx, used) {
-    const it = leastRecent(keyed('kahawat', (ctx.data.kahawat || []).filter((k) => ok(k, date, ctx.draft))), used, date)
+    // Batch 31C: a saying of this month (season_months) comes first; when none is free, a general one. 28-day no-repeat as before.
+    const pool = keyed('kahawat', (ctx.data.kahawat || []).filter((k) => ok(k, date, ctx.draft)))
+    const month = Number(date.slice(5, 7))
+    const it = leastRecent(pool.filter((k) => k.season_months?.includes(month)), used, date) || leastRecent(pool.filter((k) => !k.season_months), used, date)
     if (!it) return null
     const lines = [`"${it.kahawat_hi}" ${it.attribution ? fmt(S.kahawatBy, { who: it.attribution }) : `(${S.kahawatFolk})`}`]
     if (it.is_weather_prediction) lines.push(S.kahawatNotForecast)
@@ -139,15 +142,17 @@ function buildDay(date, ctx, used) {
 export function themeFor(date, ctx) {
   const used = new Map()
   const history = []
+  const days = new Map() // Batch 31C: date -> theme item ids, for every replayed day (the second block must not repeat them)
   const run = { ...ctx, today: date }
   let theme = null
   for (let d = date < ANCHOR ? date : ANCHOR; d <= date; d = addDays(d, 1)) {
     const t = buildDay(d, run, used)
     if (d > addDays(date, -NO_REPEAT_DAYS)) history.push({ date: d, keys: (t?.items || []).map((i) => i.key) })
+    days.set(d, [...(t?.items || []), ...(t?.shown || [])].map((i) => i.id))
     if (d === date) theme = t
   }
   const next = buildDay(addDays(date, 1), run, new Map(used))
-  return { theme, next, history }
+  return { theme, next, history, days }
 }
 
 // -> the item keys that appear twice within the replayed window (must always be empty)

@@ -7,7 +7,7 @@ const inRange = (md, from, to) => (from <= to ? md >= from && md <= to : md >= f
 export function pickPoll(polls, date, { weekdays = true } = {}) {
   const md = date.slice(5)
   const wd = new Date(`${date}T00:00:00Z`).getUTCDay()
-  const all = (polls || []).filter((p) => weekdays || p.weekday == null)
+  const all = (polls || []).filter((p) => !p.retired && (weekdays || p.weekday == null)) // retired ones stay in the file so old results still resolve
   const active = all.filter((p) => inRange(md, p.from, p.to))
   const today = active.filter((p) => p.weekday === wd)
   if (today.length) return today[Math.floor(epochDays(date) / 7) % today.length]

@@ -128,6 +128,13 @@ export const S = {
   nearbyHeading: '📍 *अपने आसपास*',
   nearbyLine: '{category} — {place} क्षेत्र',
   listingCategory: { equipment: 'कृषि यंत्र किराये पर', transport: 'ढुलाई के लिए गाड़ी', agri_inputs: 'खेती का सामान', bhusa: 'भूसा', land: 'खेत की ज़मीन', labour: 'खेत के मज़दूर', produce: 'उपज', livestock: 'पशु', seeds: 'बीज' },
+  // ---- Batch 31C: the second block (one item every day) and the poll question in the message
+  secondFair: '🎪 अगला किसान मेला: {title}{place} — {dates}  ({days} दिन बाकी)',
+  secondFairPlace: ', {place}',
+  secondNearbyOne: '📍 {line}',
+  secondMoney: '💰 {text}',
+  pollQuestion: '🗳️ आज का सवाल: {question}',
+  pollBelow: 'जवाब नीचे पोल में 👇',
   // ---- words that make an answer unfit to quote (medicine, dose, product, quantity)
   doseWords: ['दवा', 'दवाई', 'कीटनाशक', 'फफूंदनाशक', 'खरपतवारनाशक', 'रसायन', 'छिड़क', 'स्प्रे', 'मिली', 'मिलीलीटर', 'लीटर', 'किलो', 'ग्राम', 'क्विंटल बीज', 'प्रति एकड़', 'प्रति हेक्टेयर', 'घोल', 'इंजेक्शन', 'टीका', 'गोली', 'यूरिया', 'डीएपी', 'पोटाश', 'सल्फर', 'ज़िंक', 'जिंक'],
   // ---- words the new post must never contain (lint)

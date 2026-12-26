@@ -131,23 +131,23 @@ export function render(model, opts) {
   const tb = [themeBlock(model), ...reminders].filter(Boolean).join('\n') // the reminder sits directly below the theme block
   if (tb) blocks.push(tb)
   if (model.mela && opts.mela !== false) blocks.push(model.mela.lines.join('\n')) // the 7-day / 1-day fair reminder
+  if (opts.second && model.second?.lines.length) blocks.push(model.second.lines.join('\n')) // Batch 31C
   if (opts.cropLine && model.cropLine) blocks.push([S.cropLineHeading, model.cropLine.text_hi].join('\n'))
   blocks.push(mandiBox(model, opts))
-  if (opts.nearby && model.nearby) blocks.push(model.nearby.lines.join('\n'))
   const link = linkFor(model)
   const foot = [fmt(S.linkLine, { url: buildLink({ ...link, date: model.date }) })]
   if (opts.teaser && model.teaser) foot.push(fmt(S.teaser, { text: model.teaser }))
-  if (model.hasPoll) foot.push(S.closing1)
+  if (model.pollQuestion) foot.push(fmt(S.pollQuestion, { question: model.pollQuestion }), S.pollBelow)
   blocks.push(foot.join('\n'))
   return blocks.join('\n\n')
 }
 
-// Drop order when over the hard limit (B1): the nearby block, the crop-stage line, the teaser, the 3rd mandi line, the "do not" line;
+// Drop order when over the hard limit (B1): the second block, the crop-stage line, the teaser, the 3rd mandi line, the "do not" line;
 // then the fair reminder, and the deadline reminder line LAST (it is the most urgent).
-export const DROP_STEPS = ['nearby', 'cropLine', 'teaser', 'crop3', 'dont']
+export const DROP_STEPS = ['second', 'cropLine', 'teaser', 'crop3', 'dont']
 export function compose(model) {
   if (model.legacy) return composeLegacy(model) // MORNING_CONTENT=off: the whole post as it was before Batch 31
-  const opts = { nearby: true, cropLine: true, teaser: true, crops: 3, dont: true, also: true, reminders: DEADLINE.maxReminders }
+  const opts = { second: true, cropLine: true, teaser: true, crops: 3, dont: true, also: true, reminders: DEADLINE.maxReminders }
   const dropped = []
   let text = render(model, opts)
   for (const step of DROP_STEPS) {
