@@ -149,7 +149,6 @@ export const S = {
   // ---- voice (new post)
   voiceHello: 'सीताराम किसान भाइयो!',
   voiceToday: 'आज {date} है।',
-  voiceWeather: 'मौसम और खेत सलाह।',
   voiceRisk: 'ध्यान दें, {text}',
   voiceDo: 'करें, {text}',
   voiceDont: 'न करें, {text}',

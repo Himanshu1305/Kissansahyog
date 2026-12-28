@@ -15,6 +15,7 @@ const LETTERS = { A: 'ए', B: 'बी', C: 'सी', D: 'डी', E: 'ई', F: 
 // longest first; applied before the generic clean-up
 const PRONOUNCE = [
   ['kissansahyog.com', 'किसान सहयोग डॉट कॉम'],
+  ['मिमी', 'मिलीमीटर'],
   ['पीएम-किसान', 'पी एम किसान'],
   ['ई-केवाईसी', 'ई के वाई सी'],
   ['MSP', 'एम एस पी'],
@@ -30,7 +31,8 @@ function safeWords(d) {
 export function speakable(text) {
   let t = String(text ?? '').normalize('NFC')
   for (const [from, to] of PRONOUNCE) t = t.split(from).join(to)
-  t = t.replace(/₹\s*(\d[\d,]*)/g, (_, d) => ` ${safeWords(d)} रुपये `)
+  t = t.replace(/(\d+)\.(\d+)/g, (_, a, b) => ` ${safeWords(a)} दशमलव ${[...b].map(safeWords).join(' ')} `) // Batch 31F: 7.5 is not "seven five"
+    .replace(/₹\s*(\d[\d,]*)/g, (_, d) => ` ${safeWords(d)} रुपये `)
     .replace(/(\d[\d,]*)\s*%/g, (_, d) => ` ${safeWords(d)} प्रतिशत `)
     .replace(/\d[\d,]*/g, (d) => ` ${safeWords(d)} `)
     .replace(/[A-Za-z]/g, (c) => ` ${LETTERS[c.toUpperCase()]} `)
@@ -94,11 +96,13 @@ export const DISTRICT_VOICE_MAX_CHARS = 765   // ... and never above this: at a 
 
 // -> { text, chars, dropped: [string], sha256 }
 // Batch 31: the new post - the weather advice (risk and action), then the theme block in full, then the prices with their date.
-export const VOICE_NEW_TARGET = [600, 850] // about 35 to 50 seconds
+export const VOICE_NEW_TARGET = [450, 750] // Batch 31F: at most 750 characters, so the free voice stays under about 75 seconds
+// a sentence that holds a web address is for reading, not for the ear
+const noWebAddress = (line) => line.split(/(?<=[।?!])\s+/).filter((s) => !/[a-z0-9-]+\.(?:gov\.in|nic\.in|co\.in|com|in|org)\b/i.test(s)).join(' ')
 function newScript(model) {
   const d = divisionWeather(model)
   const a = model.advice
-  const wx = [S.voiceWeather]
+  const wx = [] // Batch 31F: no block heading is spoken
   if (d) {
     wx.push(`${fmt(S.divisionTemp, { tmin: degrees(d.tmin), tmax: degrees(d.tmax) })}।`.replace(/\u00b0C?/g, ''))
     wx.push(`${rainText(d)}।`)
@@ -108,10 +112,10 @@ function newScript(model) {
     wx.push(fmt(S.voiceRisk, { text: a.risk }))
     if (!a.reminder && a.do) wx.push(fmt(S.voiceDo, { text: a.do }))
   }
-  const lead = model.lead && model.lead.type !== 'theme' ? [S.leadTitle, ...model.lead.text_lines] : model.theme ? [model.theme.title, ...model.theme.lines] : []
+  const lead = model.lead && model.lead.type !== 'theme' ? model.lead.text_lines : model.theme ? model.theme.lines : []
   // source names are for reading, not for the ear; a semicolon becomes a pause
   const sourceMark = fmt(S.slotSchemeSource, { source: '' }).trim()
-  const block = lead.filter((l) => !l.startsWith(sourceMark)).map((l) => (/[।?!]\s*$/.test(l) ? l : `${l}।`)).map((l) => l.replace(/;/g, ','))
+  const block = lead.filter((l) => !l.startsWith(sourceMark)).map(noWebAddress).filter(Boolean).map((l) => (/[।?!]\s*$/.test(l) ? l : `${l}।`)).map((l) => l.replace(/;/g, ','))
   const crop = model.cropLine ? model.cropLine.text_hi : null
   const m = model.mandi
   // Batch 31F: the same rows as the price box: old prices are read without a change, a Sunday's change is the week's
@@ -124,7 +128,7 @@ function newScript(model) {
   let text = build()
   const dropped = []
   const steps = [['crop-line', () => { opts.crop = false }], ['dont', () => { opts.dont = false }], ['crop3', () => { opts.crops = 2 }],
-    ...block.slice(3).map(() => ['theme-line', () => { opts.block -= 1 }])]
+    ...block.slice(1).map(() => ['theme-line', () => { opts.block -= 1 }]), ['crop2', () => { opts.crops = 1 }]]
   for (const [step, apply] of steps) {
     if (text.length <= VOICE_NEW_TARGET[1]) break
     apply(); dropped.push(step); text = build()
