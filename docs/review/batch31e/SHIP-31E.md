@@ -3,6 +3,9 @@
 31E sits on top of 31D, so this push ships **both**. Use this file instead of SHIP-31D.md.
 31D tunes the second block of the post. 31E replaces the paid ElevenLabs voice with the free Edge Hindi voices (male and female, picked by date).
 
+While this batch was built, Batch 34 reached `main`. It is merged into `release-31e` (no file in common with 31D or 31E), so step 2 adds
+only 31D and 31E.
+
 One step at a time. Do the next step only when the one before it worked. All commands go in **Git Bash**.
 
 **Step 1. Run the tests.**
@@ -40,4 +43,4 @@ After you delete it, such a day has a post and card but no voice and no video; t
 
 Undo both batches (paste the code you noted in step 2):
 
-    cd ~/projects/ks-b31 && git fetch origin && git checkout -B undo-31e origin/main && git revert --no-edit PASTE-THE-CODE-FROM-STEP-2..release-31e && git push origin undo-31e:main
+    cd ~/projects/ks-b31 && git fetch origin && git checkout -B undo-31e origin/main && git revert --no-edit $(git rev-list --no-merges PASTE-THE-CODE-FROM-STEP-2..release-31e) && git push origin undo-31e:main
