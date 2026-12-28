@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { generate, loadData } from './lib/generate.js'
 import { addDays, daysBetween } from './lib/ist.js'
 import { DISTRICTS } from './lib/districts.js'
+import { BOX } from './lib/mandi.js'
 import { loadFixture, rainFixtureNames } from './fixtures.js'
 import { S, fmt } from './strings.hi.js'
 
@@ -83,16 +84,8 @@ export const contentLines = (message) => message.split('\n').map((l) => l.trim()
 export const mandiBlock = (message) => message.split('\n\n').find((b) => b.startsWith(starts(S.boxHeader))) || ''
 
 export function fillerIn(message, data) {
-  const bad = []
-  for (const t of data.weatherAdvice.find((r) => r.id === 'calm').risk_hi) if (message.includes(t)) bad.push('calm sentence')
-  for (const block of message.split('\n\n')) {
-    if (!block.startsWith(S.themeRecap)) continue
-    const lines = block.split('\n').slice(1)
-    const dated = (l) => /\d/.test(l) && (l.startsWith(starts(S.recapDeadline)) || l.startsWith(starts(S.recapMelaLine)))
-    if (lines.includes(S.recapRemember) && !lines.some(dated)) bad.push('note-the-dates line with no date')
-    for (const s of data.schemes) if (s.who_hi && lines.includes(fmt(S.recapScheme, { title: s.title_hi, who: s.who_hi }))) bad.push('title-only scheme line')
-  }
-  return bad
+  const calm = data.weatherAdvice.find((r) => r.id === 'calm').risk_hi
+  return [...new Set([...calm, ...S.fillerLines])].filter((x) => message.includes(x))
 }
 
 export function doubledPrices(message, names) {
@@ -108,17 +101,21 @@ export function doubledPrices(message, names) {
   return bad
 }
 
+// a crop price in the post from fewer mandis than max(5, half that crop's own usual count) on ITS day
 export function thinLines(run) {
   const m = run.model.mandi
   if (!m) return []
   const box = mandiBlock(run.message)
-  return [...m.shown, ...(m.extra || [])].filter((c) => box.includes(`${c.name} ₹`)).filter((c) => {
+  return [...m.shown, ...(m.extra || []), ...(m.fourth ? [m.fourth] : [])].filter((c) => box.includes(`${c.name} ₹`)).filter((c) => {
     const counts = new Map()
-    for (const r of run.rows) if (r.commodity_en === c.crop.mandi_en && r.price_date < m.date) (counts.get(r.price_date) || counts.set(r.price_date, new Set()).get(r.price_date)).add(r.market)
-    const last = [...counts.keys()].sort().slice(-14).map((d) => counts.get(d).size)
-    return last.length && c.nMandis < 0.5 * median(last)
+    for (const r of run.rows) if (r.commodity_en === c.crop.mandi_en && r.price_date < c.date) (counts.get(r.price_date) || counts.set(r.price_date, new Set()).get(r.price_date)).add(r.market)
+    const last = [...counts.keys()].sort().slice(-BOX.usualDays).map((d) => counts.get(d).size)
+    return c.nMandis < Math.max(BOX.minMandis, Math.ceil(BOX.thinRatio * (last.length ? median(last) : 0)))
   }).map((c) => `${c.crop.en} ${c.nMandis}`)
 }
+
+// how many prices of the post's mandi line carry their own date
+export const datedPrices = (run) => mandiBlock(run.message).match(new RegExp(`₹[\\d,]+ \\(\\d+ (?:${S.months.join('|')})\\)`, 'g'))?.length || 0
 
 export function measure(runs, data = loadData()) {
   const rain = data.weatherAdvice.find((r) => r.id === 'rain')
@@ -142,6 +139,7 @@ export function measure(runs, data = loadData()) {
     pairs,
     short: pick((r) => r.message.length < 600), over1100: pick((r) => r.message.length > 1100), over1400: pick((r) => r.message.length > 1400),
     thin: pick((r) => thinLines(r).length),
+    dated: pick((r) => datedPrices(r)), datedPrices: runs.reduce((n, r) => n + datedPrices(r), 0),
     stale: pick((r) => r.model.mandi && !r.model.mandi.isYesterday),
   }
 }
@@ -157,6 +155,7 @@ const ROWS = [
   ['5c. Posts over 1,400 characters', (m) => m.over1400.length],
   ['6. Posts with a mandi line from too few mandis', (m) => m.thin.length],
   ['7. Posts with a mandi date older than yesterday', (m) => m.stale.length],
+  ['8. Posts whose price line carries a per-crop date (and prices so dated)', (m) => `${m.dated.length} (${m.datedPrices})`],
 ]
 
 async function main() {
@@ -176,11 +175,12 @@ async function main() {
 
 Made by \`node scripts/morning/simulate.mjs --save before|after\`, fully offline. **Weather, mandi prices and listings are invented test inputs**
 (the six rain fixtures plus "about 1 mm" and "about 6 mm", one per day in turn; a thin mandi day every 6th day, a missing one every 9th).
-Schemes, money facts, fairs, crop lines and advice are the real data files. BEFORE is the code on main when Batch 31F started.
+Schemes, money facts, fairs, crop lines and advice are the real data files. BEFORE is the code on main when Batch 31F started (number 8 did
+not exist then). AFTER includes the 31F-2 follow-up: number 6 now means fewer than max(5, half the crop's usual mandis) on that crop's own day.
 
 | number | BEFORE | AFTER |
 |---|---|---|
-${ROWS.map(([name]) => `| ${name} | ${saved.before?.[name] ?? ''} | ${saved.after?.[name] ?? ''} |`).join('\n')}
+${ROWS.map(([name]) => `| ${name} | ${saved.before?.[name] ?? '-'} | ${saved.after?.[name] ?? ''} |`).join('\n')}
 `)
 }
 

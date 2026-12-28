@@ -4,10 +4,11 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { simulate, simulateDay, measure, contentLines, mandiTable, weatherCases, fillerIn, doubledPrices as doubledInSim } from '../../scripts/morning/simulate.mjs'
 import { generate, loadData } from '../../scripts/morning/lib/generate.js'
-import { compose, lint, mandiBox, rainText, TARGET_CHARS, HARD_CHARS } from '../../scripts/morning/lib/compose.js'
+import { compose, lint, mandiBox, boxRows, rainText, TARGET_CHARS, HARD_CHARS } from '../../scripts/morning/lib/compose.js'
 import { buildAdvice } from '../../scripts/morning/lib/advice.js'
 import { divisionWeather } from '../../scripts/morning/lib/division.js'
-import { summarizeDivision, fourthCrop, BOX } from '../../scripts/morning/lib/mandi.js'
+import { summarizeDivision, boxSummary, fourthCrop, BOX } from '../../scripts/morning/lib/mandi.js'
+import { pickLead } from '../../scripts/morning/lib/lead.js'
 import { doubledPrices } from '../../scripts/morning/lib/printed.js'
 import { buildVoiceScript, isSpeakable } from '../../scripts/morning/voice/voiceScript.mjs'
 import { addDays } from '../../scripts/morning/lib/ist.js'
@@ -57,11 +58,9 @@ test('31F guard: the same weather every day still never repeats an advice senten
 // ---------------------------------------------------------------- B1 filler
 test('31F B1: the lint refuses filler; the checks of the simulation see it too', () => {
   for (const t of S.fillerLines) assert.ok(lint(`${S.greeting}\nutm_source=x\n${t}`).some((b) => b.startsWith('filler line')), t)
-  const bare = `${S.greeting}\nutm_source=x\n\n${S.themeRecap}\n${S.recapRemember}`
-  assert.ok(lint(bare).some((b) => b.startsWith('filler line')))
-  assert.ok(fillerIn(bare, DATA).length)
-  const dated = `${bare}\n${fmt(S.recapDeadline, { title: 'x', date: '2' })}`
-  assert.ok(!lint(dated).some((b) => b.startsWith('filler line')))
+  for (const t of S.fillerLines) assert.ok(fillerIn(`x\n${t}`, DATA).length, t)
+  assert.deepEqual(['recapRemember', 'schemeRemember', 'gyaanRemember', 'savingRemember'].filter((k) => k in S), [])
+  assert.ok(RUNS.every((r) => !r.message.includes(S.melaRemember)))
 })
 
 // ---------------------------------------------------------------- B2 rain
@@ -179,4 +178,58 @@ test('31F: MORNING_CONTENT=off still builds the old post byte for byte', async (
   const r = await generate({ date: fx.date, data: loadData(OLD_DATA_DIR), nowIso: `${fx.date}T01:00:00Z`, env: { MORNING_CONTENT: 'off' }, loaders: { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }) } })
   assert.equal(r.message, compose(r.model).text)
   assert.equal(createHash('sha256').update(r.message).digest('hex'), '9b40bfad980c0e56f057de0d2a0f9e850ef9938cd26e79670c433e575a928cb6') // the hash of this post on main before Batch 31F
+})
+
+// ---------------------------------------------------------------- 31F-2: each crop takes its own newest full day
+// Sagar division, December 2026, reporting mandis per day (read from the database by the reviewer). Maize is given for 24 and 26 only.
+const REAL = { 24: { Wheat: 30, Gram: 15, Mustard: 13, Maize: 14 }, 25: { Wheat: 8, Gram: 1, Mustard: 2 }, 26: { Wheat: 12, Gram: 6, Mustard: 4, Maize: 9 }, 27: { Wheat: 3, Gram: 1, Mustard: 2 } }
+const dec = (d) => `2026-12-${String(d).padStart(2, '0')}`
+const usualDays = (from, to, counts = { Wheat: 25, Gram: 14, Mustard: 7, Maize: 12 }) => Array.from({ length: to - from + 1 }, (_, i) => dayRows(dec(from + i), counts)).flat()
+const REAL_ROWS = [...usualDays(10, 23), ...Object.entries(REAL).flatMap(([d, c]) => dayRows(dec(Number(d)), c))]
+const view = (rows, post) => {
+  const sum = boxSummary(rows, addDays(post, -1))
+  const model = { date: post, mandi: sum.shown.length ? { ...sum, isYesterday: sum.date === addDays(post, -1), fourth: fourthCrop(rows, post) } : null }
+  return { sum, model, rows: boxRows(model, 3, true), text: mandiBox(model, { fourth: true }) }
+}
+const label = (d) => fmt(S.dataDateLabel, { d, m: S.months[11] })
+const hi = (en) => CROPS.find((c) => c.mandi_en === en).hi
+
+test('31F-2: 29 Dec shows wheat, gram and mustard from 24 Dec with their date, and maize from 26 Dec', () => {
+  const v = view(REAL_ROWS, '2026-12-29')
+  assert.deepEqual(v.rows.map((c) => [c.crop.en, c.date, c.nMandis, c.move]), [['Wheat', dec(24), 30, null], ['Gram', dec(24), 15, null], ['Mustard', dec(24), 13, null], ['Maize', dec(26), 9, null]])
+  assert.equal(v.text.split('\n').length, 1)
+  assert.ok(v.text.startsWith(fmt(S.boxHeaderOld, { date: label(26) })), v.text)
+  assert.equal(v.text.split(`(${label(24)})`).length - 1, 3)
+  assert.ok(v.text.endsWith(`${hi('Maize')} ₹3,004`), v.text) // the newest day carries no date of its own
+  assert.deepEqual(doubledPrices(v.text), [])
+})
+test('31F-2: at least 5 mandis even for a crop that is usually thin, and a day 6 days back is too old', () => {
+  const thinCrop = [...usualDays(10, 26, { Mustard: 6 }), ...dayRows(dec(28), { Mustard: 4 })]
+  assert.equal(view(thinCrop, '2026-12-29').rows[0].date, dec(26))
+  const old = [...usualDays(10, 23, { Wheat: 20 }), ...dayRows(dec(28), { Wheat: 4 })]
+  assert.equal(view(old, '2026-12-29').text, S.mandiNone)
+})
+test('31F-2: a normal fresh day is the full box; an all-thin week is the no-data line', () => {
+  const fresh = view(usualDays(10, 28), '2026-12-29')
+  assert.ok(fresh.text.startsWith(fmt(S.boxHeader, { date: label(28) })))
+  assert.ok(fresh.text.split('\n').length >= 4 && fresh.text.includes(S.boxSame))
+  assert.equal(view([...usualDays(10, 23), ...[24, 25, 26, 27, 28].flatMap((d) => dayRows(dec(d), { Wheat: 4, Gram: 3, Mustard: 2, Maize: 4 }))], '2026-12-29').text, S.mandiNone)
+})
+test('31F-2: a newest day of yesterday with an older crop keeps the plain heading, and only yesterday\'s price can lead', () => {
+  const rows = [...usualDays(10, 27), ...dayRows(dec(28), { Wheat: 25, Gram: 2 })]
+  const v = view(rows, '2026-12-29')
+  assert.ok(v.text.startsWith(fmt(S.boxHeader, { date: label(28) }) + ':'), v.text)
+  assert.ok(v.text.includes(`(${label(27)})`))
+  const move = (date) => ({ crop: { en: 'Gram' }, name: hi('Gram'), date, delta: 500, pct: 9, common: 6, prevPrice: 5000, price: 5500, nMandis: 14 })
+  const lead = (date) => pickLead({ date: '2026-12-29', schemes: [], mandi: { isYesterday: true, date: dec(28), shown: [move(date)] } }).type
+  assert.equal(lead(dec(28)), 'mandi')
+  assert.equal(lead(dec(27)), 'theme')
+})
+test('31F-2: the last days of a deadline lead every day and no two of them read alike', () => {
+  const sch = { id: 'x', title_hi: 'योजना', who_hi: 'किसान', deadline: '2026-12-31', howto: { where_hi: 'बैंक' }, source_name: 'स्रोत-क', verified: true }
+  const posts = [28, 29, 30, 31].map((d) => pickLead({ date: dec(d), schemes: [sch] }))
+  assert.ok(posts.every((p) => p.type === 'deadline'))
+  const lines = posts.flatMap((p) => p.text_lines)
+  assert.equal(new Set(lines).size, lines.length)
+  assert.ok(posts.every((p) => p.text_lines.at(-1).includes('स्रोत-क')))
 })

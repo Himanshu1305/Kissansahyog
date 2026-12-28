@@ -65,7 +65,13 @@ export const S = {
   leadDeadlineOne: '{title}: आख़िरी तारीख़ कल है',
   leadDeadlineLast: '{title}: आज आख़िरी दिन है',
   leadDeadlineDate: 'आख़िरी तारीख़: {date}',
-  leadLastDay: '{who}: आज ही आवेदन करें ({where})।',       // Batch 31F: the last day
+  leadCountdown: [                                        // the one line of the last days, by days left: 0, 1, 2, 3
+    '{who}: आज ही आवेदन करें ({where})।',
+    '{who}: हो सके तो आज ही आवेदन कर दें ({where})।',
+    '{who}: {date} तक {where} जाकर आवेदन पूरा करें।',
+    '{who} {date} तक आवेदन कर दें ({where})।',
+  ],
+  leadLineSource: '{line} स्रोत: {source}',
   // one reminder line under the day's block, on the days a deadline does not lead
   reminderDays: '⏳ *{title}:* आख़िरी तारीख़ {date}, अभी {days} दिन बाकी',
   reminderOne: '⏳ *{title}:* आख़िरी तारीख़ कल है ({date})',
@@ -91,14 +97,11 @@ export const S = {
   schemeWho: 'किसके लिए: {who}',
   schemeNext: 'अगली तारीख़: {date}',
   schemeApply: 'कहाँ जाएँ: {where}',
-  schemeRemember: '👉 अपने कागज़ अभी से तैयार रखें।',
   festivalDays: '{title}: {days} दिन बाद ({date})',
   sawaalQuestion: '"{text}"',
   sawaalMore: '👉 पूरा जवाब नीचे के लिंक पर पढ़ें।',
-  gyaanRemember: '👉 इसे अपने खेत में देखकर अपनाएँ।',
   pestSee: 'क्या देखें: {text}',
   pestDo: 'क्या करें: {text}',
-  savingRemember: '👉 इस हफ़्ते अपने खेत पर यह आज़माएँ।',
   kahawatMeaningLine: 'मतलब: {meaning}',
   kahawatLesson: '🌾 खेत में भी यही बात है: {lesson}',
   kahawatFolk: 'लोक कहावत',
@@ -106,9 +109,8 @@ export const S = {
   kahawatNotForecast: '(लोक कहावत, मौसम की भविष्यवाणी नहीं)',
   recapDeadline: '📌 {title}: {date} तक',
   recapFact: '🏛️ {text}',                                   // Batch 31F: one money or scheme fact, never only a title and an audience
-  recapRemember: '👉 आने वाले हफ़्ते की तारीख़ें नोट कर लें।',
   // Batch 31F: sentences with no fact in them; the lint refuses a post that holds one
-  fillerLines: ['आज मौसम से कोई ख़ास ख़तरा नहीं; खेत के रोज़ के काम करें।', 'आज का मौसम खेत के काम के लिए सामान्य है; रोज़ के काम करें।', 'मौसम से आज कोई बड़ी चिंता नहीं; खेत का एक चक्कर ज़रूर लगाएँ।', '👉 इसे अपने खेत में देखकर अपनाएँ।', '👉 इस हफ़्ते अपने खेत पर यह आज़माएँ।'],
+  fillerLines: ['आज मौसम से कोई ख़ास ख़तरा नहीं; खेत के रोज़ के काम करें।', 'आज का मौसम खेत के काम के लिए सामान्य है; रोज़ के काम करें।', 'मौसम से आज कोई बड़ी चिंता नहीं; खेत का एक चक्कर ज़रूर लगाएँ।', '👉 इसे अपने खेत में देखकर अपनाएँ।', '👉 इस हफ़्ते अपने खेत पर यह आज़माएँ।', '👉 अपने कागज़ अभी से तैयार रखें।', '👉 आने वाले हफ़्ते की तारीख़ें नोट कर लें।', 'तारीख़ नोट कर लें।'],
   // ---- crop line, mandi box, teaser, nearby
   cropLineHeading: '🌱 *आज का काम*',
   boxHeader: '🛒 *मंडी भाव · सागर संभाग* ({date} के दर्ज भाव)',
@@ -116,6 +118,7 @@ export const S = {
   boxLine: '▪️ {crop} ₹{price} · {n} मंडियों का औसत{change}',
   boxChange: ' · {arrow}₹{delta}',
   boxSame: ' · ▬',
+  boxOldDated: '{crop} ₹{price} ({date})',                      // a crop priced on an earlier day than the heading says so
   boxOldItem: '{crop} ₹{price}',                             // Batch 31F: one price of the short old-price line
   boxWeekChange: ' · हफ़्ते भर में {arrow}₹{delta}',         // Batch 31F: Sunday
   boxWeekSame: ' · हफ़्ते भर में वैसा ही',
@@ -158,6 +161,7 @@ export const S = {
   voicePricesYesterday: 'अब कल के दर्ज मंडी भाव सुनिए।',
   voicePrices: 'अब {date} के दर्ज मंडी भाव सुनिए।',
   voicePrice: '{crop}, {price}',
+  voicePriceDated: '{crop}, {price}, {date} का भाव',       // Batch 31F: an older price in a mixed box
   voiceChangeUp: '{delta} ऊपर',
   voiceChangeDown: '{delta} नीचे',
   voiceWeekUp: 'हफ़्ते भर में {delta} ऊपर',                 // Batch 31F: Sunday

@@ -8,7 +8,7 @@ import { buildLink } from './links.js'
 import { DEADLINE, reminderLine } from './lead.js'
 import { compose as composeLegacy } from './composeLegacy.js'
 import { sharedKeys, doubledPrices } from './printed.js'
-import { weekday } from './ist.js'
+import { weekday, addDays } from './ist.js'
 
 // The KVK Sagar number is the site's own constant (src/lib/i18n/strings.js res_card_offices_1); never retyped here.
 export const KVK_PHONE = (strings.res_card_offices_1.hi.match(/\d{5}-\d{6}/) || [''])[0]
@@ -109,7 +109,7 @@ export function themeBlock(model) {
 }
 
 // Batch 31F: the crops of the price box, one list for the message, the voice and the card. A crop the mandi-move lead already prices is
-// not printed again. On a Sunday the change shown is the week's (the recap block no longer repeats the prices). Old prices carry no change.
+// not printed again. On a Sunday the change shown is the week's (the recap block no longer repeats the prices). Each row has its own date.
 export function boxRows(model, crops = 3, fourth = false) {
   const m = model.mandi
   if (!m || !m.shown.length) return []
@@ -117,24 +117,36 @@ export function boxRows(model, crops = 3, fourth = false) {
   const sunday = weekday(model.date) === 0
   const list = [...m.shown, ...(m.extra || [])].filter((c) => c.crop.en !== led)
   const picked = list.slice(0, crops)
-  // a fourth crop only when asked for (compose() asks when there is room) and only with yesterday's prices
-  if (fourth && m.isYesterday !== false && m.fourth && m.fourth.crop.en !== led && !picked.some((c) => c.crop.en === m.fourth.crop.en)) picked.push(m.fourth)
+  // a fourth crop only when asked for (compose() asks when there is room)
+  if (fourth && m.fourth && m.fourth.crop.en !== led && !picked.some((c) => c.crop.en === m.fourth.crop.en)) picked.push(m.fourth)
+  // Batch 31F: the full box (mandi counts, changes) only when every row is yesterday's; anything older is the short form, without changes
+  const full = picked.every((c) => c.date === addDays(model.date, -1))
   return picked.map((c) => {
-    const week = sunday && m.isYesterday && c.weekDelta != null
-    return { ...c, week, move: m.isYesterday === false ? null : week ? c.weekDelta : c.delta }
+    const week = sunday && full && c.weekDelta != null
+    return { ...c, week, move: !full ? null : week ? c.weekDelta : c.delta }
   })
+}
+
+// the newest day among the rows of the box, and whether rows older than it have to carry their own date
+export function boxDates(model, rows) {
+  const newest = rows.map((c) => c.date).sort().at(-1)
+  const mixed = rows.some((c) => c.date !== newest)
+  return { newest, mixed, full: !mixed && newest === addDays(model.date, -1) }
 }
 
 const boxChange = (c) => (c.move == null ? '' : c.move === 0 ? (c.week ? S.boxWeekSame : S.boxSame)
   : fmt(c.week ? S.boxWeekChange : S.boxChange, { arrow: c.move > 0 ? S.mandiArrowUp : S.mandiArrowDown, delta: rupees(Math.abs(c.move)) }))
 
 export function mandiBox(model, opts = {}) {
-  const m = model.mandi
   const rows = boxRows(model, opts.crops ?? 3, !!opts.fourth)
   if (!rows.length) return S.mandiNone
-  // Batch 31F: prices older than yesterday are one short line: no arrows, no mandi counts
-  if (!m.isYesterday) return `${fmt(S.boxHeaderOld, { date: dateLabel(m.date) })}: ${rows.map((c) => fmt(S.boxOldItem, { crop: c.name, price: rupees(c.price) })).join(' · ')}`
-  const out = [fmt(S.boxHeader, { date: dateLabel(m.date) })]
+  const { newest, full } = boxDates(model, rows)
+  // Batch 31F: the short form: one line, no arrows, no mandi counts; a crop older than the heading says its own date
+  if (!full) {
+    const head = fmt(newest === addDays(model.date, -1) ? S.boxHeader : S.boxHeaderOld, { date: dateLabel(newest) })
+    return `${head}: ${rows.map((c) => fmt(c.date < newest ? S.boxOldDated : S.boxOldItem, { crop: c.name, price: rupees(c.price), date: dateLabel(c.date) })).join(' · ')}`
+  }
+  const out = [fmt(S.boxHeader, { date: dateLabel(newest) })]
   for (const c of rows) out.push(fmt(S.boxLine, { crop: c.name, price: rupees(c.price), n: c.nMandis, change: boxChange(c) }))
   return out.join('\n')
 }
@@ -223,14 +235,7 @@ export function lintWords(text, { warning = false, expert = false } = {}) {
 
 // Batch 31F: the sentences that carried no fact. They are listed so they can never come back.
 export function fillerLines(text) {
-  const bad = S.fillerLines.filter((t) => text.includes(t)).map((t) => `filler line: ${t}`)
-  const dated = [S.recapDeadline, S.recapMelaLine].map((t) => t.split('{')[0])
-  for (const block of text.split('\n\n')) {
-    const lines = block.split('\n')
-    const i = lines.indexOf(S.recapRemember)
-    if (i >= 0 && !lines.slice(i + 1).some((l) => dated.some((d) => l.startsWith(d)))) bad.push(`filler line: ${S.recapRemember}`)
-  }
-  return bad
+  return S.fillerLines.filter((t) => text.includes(t)).map((t) => `filler line: ${t}`)
 }
 
 export function lint(text, opts = {}) {

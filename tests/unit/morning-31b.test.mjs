@@ -109,10 +109,10 @@ test('B2: manual, then warning, then deadline, then a real mandi move, then the 
   assert.equal(lead({}).type, 'theme')
 })
 
-test('B2: a deadline leads at 14, 7, 3, 1 and 0 days; on the other days up to the date it is a reminder line', () => {
+test('B2: a deadline leads at 14, 7, 5, 3, 2, 1 and 0 days; on the other days up to the date it is a reminder line', () => {
   //        days left, lead,       reminder
-  const table = [[20, 'theme', false], [14, 'deadline', false], [13, 'theme', true], [8, 'theme', true], [7, 'deadline', false], [6, 'theme', true],
-    [4, 'theme', true], [3, 'deadline', false], [2, 'theme', true], [1, 'deadline', false], [0, 'deadline', false], [-1, 'theme', false]]
+  const table = [[20, 'theme', false], [14, 'deadline', false], [13, 'theme', true], [8, 'theme', true], [7, 'deadline', false], [6, 'theme', true], [5, 'deadline', false],
+    [4, 'theme', true], [3, 'deadline', false], [2, 'deadline', false], [1, 'deadline', false], [0, 'deadline', false], [-1, 'theme', false]]
   for (const [n, type, reminder] of table) {
     const r = lead({ schemes: [sch(addDays(JAN, n))] })
     assert.equal(r.type, type, `lead at ${n}`); assert.equal(r.reminders.length, reminder ? 1 : 0, `reminder at ${n}`)
@@ -127,7 +127,7 @@ test('B2: several deadlines - the nearest lead day leads, the others get at most
   const at = (id, n) => sch(addDays(JAN, n), { id, title_hi: id })
   const r = lead({ schemes: [at('far', 7), at('near', 3)] })
   assert.equal(r.type, 'deadline'); assert.equal(r.items[0].id, 'near'); assert.deepEqual(r.reminders.map((x) => x.id), ['far'])
-  assert.deepEqual(lead({ schemes: [at('a', 12), at('b', 2), at('c', 5)] }).reminders.map((x) => x.id), ['b', 'c'])
+  assert.deepEqual(lead({ schemes: [at('a', 12), at('b', 2), at('c', 6)] }).reminders.map((x) => x.id), ['c', 'a']) // b leads
 })
 
 test('B2: a warning or a manual lead on the last day does not lose the deadline', () => {
@@ -148,7 +148,7 @@ test('B2: no reminder line when the theme block already is that scheme; the line
 })
 
 test('B1: over the limit the reminder line is the last thing to be dropped', async () => {
-  const r = await simulateDay('2026-12-26', { data: { ...DATA, manualLeads: [] } })
+  const r = await simulateDay('2026-12-27', { data: { ...DATA, manualLeads: [] } }) // 4 days left: a reminder, not the lead
   assert.equal(r.model.reminders.length, 1); assert.ok(r.message.includes('⏳') && r.message.length <= HARD_CHARS)
   const grown = (extra) => compose({ ...r.model, theme: { ...r.model.theme, lines: [...r.model.theme.lines, 'क'.repeat(extra)] } })
   const some = grown(HARD_CHARS - r.message.length + 10)
@@ -157,11 +157,11 @@ test('B1: over the limit the reminder line is the last thing to be dropped', asy
   assert.equal(huge.dropped.at(-1), 'reminder'); assert.ok(!huge.text.includes('⏳'))
 })
 
-test('F: the crop-insurance week of 31 Dec 2026 - leads on 24, 28, 30, 31; reminder lines between; nothing after', async () => {
+test('F: the crop-insurance week of 31 Dec 2026 - leads on 24, 26 and 28 to 31; reminder lines between; nothing after', async () => {
   const all = await sim()
   const got = all.filter((r) => r.date <= '2027-01-02').map((r) => [r.date.slice(5), r.model.lead.type === 'deadline' ? 'lead' : r.model.theme.kind, r.model.reminders.length])
-  assert.deepEqual(got, [['12-24', 'lead', 0], ['12-25', 'pest', 1], ['12-26', 'kahawat', 1], ['12-27', 'recap', 1], ['12-28', 'lead', 0],
-    ['12-29', 'mela', 1], ['12-30', 'lead', 0], ['12-31', 'lead', 0], ['01-01', 'pest', 0], ['01-02', 'kahawat', 0]])
+  assert.deepEqual(got, [['12-24', 'lead', 0], ['12-25', 'pest', 1], ['12-26', 'lead', 0], ['12-27', 'recap', 1], ['12-28', 'lead', 0],
+    ['12-29', 'lead', 0], ['12-30', 'lead', 0], ['12-31', 'lead', 0], ['01-01', 'pest', 0], ['01-02', 'kahawat', 0]])
   assert.ok(all.find((r) => r.date === '2026-12-31').message.includes(S.leadDeadlineLast.replace('{title}: ', '')))
 })
 

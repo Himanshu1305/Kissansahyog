@@ -54,7 +54,6 @@ const builders = {
       if (it.action_hi) lines.push(it.action_hi)
       if (it.deadline) lines.push(fmt(S.schemeNext, { date: human(it.deadline) }))
       if (it.howto?.where_hi) lines.push(fmt(S.schemeApply, { where: it.howto.where_hi }))
-      lines.push(S.schemeRemember)
     }
     lines.push(fmt(S.slotSchemeSource, { source: it.source_name }))
     return { title: S.themeScheme, lines, linkKey: it.lines_hi && it.id === 'm01' ? 'msp' : 'scheme', items: [it] }
@@ -68,12 +67,11 @@ const builders = {
         first.days === 0 ? fmt(S.melaRunning, { title: first.title, date: human(first.to) }) : fmt(S.melaDaysLeft, { days: first.days })]
       if (first.why) lines.push(fmt(S.melaWhy, { why: first.why }))
       if (next) lines.push(fmt(S.melaNext, { title: next.title, place: next.place, date: human(next.from) }))
-      lines.push(S.melaRemember)
       return { title: S.themeMela, lines, linkKey: 'mela', items: [], shown: items.slice(0, 2).map((i) => ({ id: i.id, source: 'events.json' })), unreviewed: items.slice(0, 2).filter((i) => i.unrev).map((i) => i.id) }
     }
     // no fair within 30 days: a reviewed festival with a farming angle, else fall through
     const f = (ctx.data.events || []).find((e) => e.kind === 'festival' && e.why_hi && e.scope !== 'far' && e.date > date && daysBetween(date, e.date) <= 30 && ok(e, date, ctx.draft))
-    return f ? { title: S.themeFestival, lines: [fmt(S.festivalDays, { title: f.title_hi, days: daysBetween(date, f.date), date: human(f.date) }), f.why_hi, S.melaRemember], linkKey: 'mela', items: [], shown: [src(f)] } : null
+    return f ? { title: S.themeFestival, lines: [fmt(S.festivalDays, { title: f.title_hi, days: daysBetween(date, f.date), date: human(f.date) }), f.why_hi], linkKey: 'mela', items: [], shown: [src(f)] } : null
   },
   sawaal(date, ctx, used) {
     const pool = keyed('sawaal', (ctx.sawaal || []).filter((q) => q.slug && (!q.season || ['rabi', 'all'].includes(q.season)) && quotableAnswer(q)))
@@ -115,13 +113,13 @@ const builders = {
     for (const m of melas) lines.push(fmt(S.recapMelaLine, { title: m.title, days: m.days, date: human(m.from) }))
     const due = (ctx.data.schemes || []).filter((x) => ok(x, date, ctx.draft) && x.deadline && x.deadline >= date && daysBetween(date, x.deadline) <= 7 && !reminded(x))
     for (const s of due) lines.push(fmt(S.recapDeadline, { title: s.title_hi, date: human(s.deadline) }))
-    // Batch 31F: the "note the dates" line only with dated lines under it, and one fact that says something (never just title + audience)
+    // Batch 31F: one fact that says something (never just title + audience), then the dated lines
     const dated = lines.splice(lines.length - melas.length - due.length, melas.length + due.length)
     const pool = moneyPool(ctx.data, date, ctx.draft).filter((p) => !reminded(p.it)).map((p) => ({ ...p.it, text: p.text, key: `${p.it.lines_hi ? 'money' : 'scheme'}:${p.it.id}` }))
       .sort((a, b) => Number(!!a.lines_hi) - Number(!!b.lines_hi)) // a scheme before a money fact when both are equally unused
     const one = leastRecent(pool, used, date)
     if (one) lines.push(fmt(S.recapFact, { text: one.text }))
-    if (dated.length) lines.push(S.recapRemember, ...dated)
+    lines.push(...dated)
     if (!lines.length) return null
     return { title: S.themeRecap, lines, linkKey: 'mandi', items: one ? [one] : [], shown: [...melas.map((m) => ({ id: m.id, source: 'events.json' })), ...due.map(src), ...(one ? [src(one)] : [])], unreviewed: melas.filter((m) => m.unrev).map((m) => m.id) }
   },

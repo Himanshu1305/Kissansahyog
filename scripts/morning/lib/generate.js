@@ -26,7 +26,7 @@ import { pickSecond } from './secondBlock.js'
 import { keysOf, printedBlocks } from './printed.js'
 import { loadSawaal } from './supa.js'
 import { runway } from './freshness.js'
-import { summarizeDivision, fourthCrop, BOX } from './mandi.js'
+import { boxSummary, fourthCrop, BOX } from './mandi.js'
 import { getSkyDays } from './weather.js'
 import { weekday, daysBetween } from './ist.js'
 
@@ -114,13 +114,24 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
   try {
     const got = await loaders.mandi(date)
     flag = got.flag
-    const pick = chooseDate(got.rows, yesterday)
-    if (!pick) mandiNote = `OMITTED: no Sagar-division price rows in the last 3 days up to ${yesterday} (rows read: ${got.rows.length}, filter ${flag})`
-    else {
-      const sum = (off ? summarize : summarizeDivision)(got.rows, pick.date)
+    if (off) {
+      const pick = chooseDate(got.rows, yesterday)
+      if (!pick) mandiNote = `OMITTED: no Sagar-division price rows in the last 3 days up to ${yesterday} (rows read: ${got.rows.length}, filter ${flag})`
+      else {
+        const sum = summarize(got.rows, pick.date)
+        suspect = sum.suspect; skipped = sum.skipped
+        if (!sum.shown.length) mandiNote = `OMITTED: data date ${pick.date} had no crop with prices from ${MIN_MANDIS}+ mandis that passed the checks`
+        else { mandi = { ...sum, date: pick.date, isYesterday: pick.isYesterday, fourth: null }; mandiNote = `OK: data date ${pick.date}${pick.isYesterday ? ' (yesterday)' : ' (OLDER than yesterday, labelled in the message)'}, filter ${flag}, ${sum.shown.length} crop(s) shown` }
+      }
+    } else {
+      // Batch 31F: every crop takes its own newest day with enough mandis
+      const sum = boxSummary(got.rows, yesterday)
       suspect = sum.suspect; skipped = sum.skipped
-      if (!sum.shown.length) mandiNote = `OMITTED: data date ${pick.date} had no crop with prices from ${MIN_MANDIS}+ mandis that passed the checks`
-      else { mandi = { ...sum, date: pick.date, isYesterday: pick.isYesterday, fourth: off || !pick.isYesterday ? null : fourthCrop(got.rows, date) }; mandiNote = `OK: data date ${pick.date}${pick.isYesterday ? ' (yesterday)' : ' (OLDER than yesterday, labelled in the message)'}, filter ${flag}, ${sum.shown.length} crop(s) shown` }
+      if (!sum.shown.length) mandiNote = `OMITTED: no crop had enough mandis on any of the last ${BOX.lookbackDays} days up to ${yesterday} (rows read: ${got.rows.length}, filter ${flag})`
+      else {
+        mandi = { ...sum, isYesterday: sum.date === yesterday, fourth: fourthCrop(got.rows, date) }
+        mandiNote = `OK: newest data date ${sum.date}${mandi.isYesterday ? ' (yesterday)' : ' (OLDER than yesterday, labelled in the message)'}, filter ${flag}, ${sum.shown.length} crop(s) shown; per crop: ${[...sum.shown, ...sum.extra].map((c) => `${c.crop.en} ${c.date} (${c.nMandis})`).join(', ')}`
+      }
     }
   } catch (e) { mandiNote = `OMITTED: could not read mandi data (${e.message})` }
   notes.push(`mandi: ${mandiNote}`)

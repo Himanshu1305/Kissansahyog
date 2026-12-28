@@ -112,6 +112,8 @@ export const BOX = {
   minCommon: 3,        // fewer common markets = no change figure
   prevDays: 3,         // the previous reported day may be at most this many days back
   thinRatio: 0.5,      // Batch 31F: a crop with fewer mandis than this share of its own usual count is left out
+  minMandis: 5,        // ... and never fewer than this many, however thin the crop usually is
+  lookbackDays: 5,     // each crop takes its own newest day within this many days that has enough mandis
   usualDays: 14,       // ... the usual count is the median over this many of its last reported days
   fourth: ['masoor', 'makka', 'soyabean'], // a fourth line rotates among these when there is room
   outlierFactor: 1.6,  // a single market above this times the day's median is suspect (listed, never named)
@@ -152,44 +154,83 @@ export function usualMandis(rows, crop, date) {
   return counts.length ? median(counts) : 0
 }
 
-// Batch 31F: the fourth crop of the post of `postDate`: of BOX.fourth, the one with the most mandis that day, never the previous day's.
-// No database state: the last week's posts are replayed from the price rows. -> a summarizeDivision() item or null
+// Batch 31F: the fourth crop of the post of `postDate`: BOX.fourth takes turns by the calendar date, never the previous day's; a crop
+// with no other to take turns with shows every other day. No database state: the last week's posts are replayed from the price rows.
 export function fourthCrop(rows, postDate) {
   let got = null
   for (let k = 6; k >= 0; k--) {
-    const pick = chooseDate(rows, addDays(postDate, -k - 1))
     const last = got?.crop.slug
-    got = null
-    if (!pick || !pick.isYesterday) continue // old prices are printed as one short line, without a fourth crop
-    const { extra } = summarizeDivision(rows, pick.date)
-    got = extra.filter((c) => BOX.fourth.includes(c.crop.slug) && c.crop.slug !== last).sort((a, b) => b.nMandis - a.nMandis)[0] || null
+    const { extra } = boxSummary(rows, addDays(postDate, -k - 1))
+    const pool = extra.filter((c) => BOX.fourth.includes(c.crop.slug)).sort((a, b) => (a.crop.slug < b.crop.slug ? -1 : 1))
+    const n = Math.floor(Date.parse(`${addDays(postDate, -k)}T00:00:00Z`) / 86400000) // the date of the post being replayed
+    const turn = pool.length === 1 ? (n % 2 === 0 ? [pool[0]] : []) : pool.map((_, i) => pool[(n + i) % pool.length])
+    got = turn.find((c) => c.crop.slug !== last) || null
   }
   return got
 }
 
-export function summarizeDivision(rows, date) {
+// the fewest mandis a crop's price of `date` may come from: half its own usual count, and never under the floor
+export const mandiFloor = (rows, crop, date) => Math.max(BOX.minMandis, Math.ceil(BOX.thinRatio * usualMandis(rows, crop, date)))
+const tooFew = (rows, crop, date, n) => (n >= mandiFloor(rows, crop, date) ? null
+  : { crop: crop.en, reason: `thin: ${n} mandi(s) on ${date}, needs ${mandiFloor(rows, crop, date)} (usually ${usualMandis(rows, crop, date)})` })
+
+// one crop on one day that has enough mandis -> a box item, or null with the reason pushed to `suspect`
+function boxItem(rows, crop, date, suspect) {
   const from = windowStart(WINDOW_DAYS, `${date}T12:00:00Z`)
-  const all = [], suspect = [], skipped = []
-  for (const crop of eligibleCrops(date)) {
-    const today = marketPrices(rows, crop, date)
-    if (today.size < MIN_MANDIS) { skipped.push({ crop: crop.en, reason: `only ${today.size} mandi(s) on ${date}` }); continue }
-    const usual = usualMandis(rows, crop, date)
-    if (today.size < BOX.thinRatio * usual) { skipped.push({ crop: crop.en, reason: `thin: ${today.size} mandi(s) on ${date}, usually ${usual}` }); continue }
-    const price = median([...today.values()])
-    const past = [...new Set((rows || []).filter((r) => r.commodity_en === crop.mandi_en && r.price_date >= from && r.price_date < date).map((r) => r.price_date))]
-      .map((d) => marketPrices(rows, crop, d)).filter((m) => m.size >= MIN_MANDIS).map((m) => median([...m.values()]))
-    if (past.length >= 3) {
-      const med = median(past)
-      if (price < MEDIAN_BAND[0] * med || price > MEDIAN_BAND[1] * med) { suspect.push({ crop: crop.en, reason: `price ${price} outside ${MEDIAN_BAND[0]}x-${MEDIAN_BAND[1]}x of 30-day median ${med}` }); continue }
-    }
-    for (const [market, p] of today) if (p > BOX.outlierFactor * price) suspect.push({ crop: crop.en, reason: `${market} ${p} is above ${BOX.outlierFactor}x the day's median ${price}; not used in any named-mandi line` })
-    let change = commonChange(rows, crop, date, today, 1)
-    if (change && Math.abs(change.pct) > MAX_MOVE_PCT) { suspect.push({ crop: crop.en, reason: `change ${change.pct.toFixed(1)}% over common markets vs ${change.prevDate} (limit ${MAX_MOVE_PCT}%); not shown` }); change = null }
-    let week = commonChange(rows, crop, date, today, 7)
-    if (week && Math.abs(week.pct) > MAX_MOVE_PCT) week = null
-    all.push({ crop, name: crop.hi, price: Math.round(price), nMandis: today.size, date, prevDate: change?.prevDate ?? null, delta: change ? Math.round(change.delta) : null, pct: change?.pct ?? null, prevPrice: change ? Math.round(change.prevPrice) : null, common: change?.common ?? 0, weekDelta: week ? Math.round(week.delta) : null })
+  const today = marketPrices(rows, crop, date)
+  const price = median([...today.values()])
+  const past = [...new Set((rows || []).filter((r) => r.commodity_en === crop.mandi_en && r.price_date >= from && r.price_date < date).map((r) => r.price_date))]
+    .map((d) => marketPrices(rows, crop, d)).filter((x) => x.size >= MIN_MANDIS).map((x) => median([...x.values()]))
+  if (past.length >= 3) {
+    const med = median(past)
+    if (price < MEDIAN_BAND[0] * med || price > MEDIAN_BAND[1] * med) { suspect.push({ crop: crop.en, reason: `price ${price} outside ${MEDIAN_BAND[0]}x-${MEDIAN_BAND[1]}x of 30-day median ${med}` }); return null }
   }
+  for (const [market, p] of today) if (p > BOX.outlierFactor * price) suspect.push({ crop: crop.en, reason: `${market} ${p} is above ${BOX.outlierFactor}x the day's median ${price}; not used in any named-mandi line` })
+  let change = commonChange(rows, crop, date, today, 1)
+  if (change && Math.abs(change.pct) > MAX_MOVE_PCT) { suspect.push({ crop: crop.en, reason: `change ${change.pct.toFixed(1)}% over common markets vs ${change.prevDate} (limit ${MAX_MOVE_PCT}%); not shown` }); change = null }
+  let week = commonChange(rows, crop, date, today, 7)
+  if (week && Math.abs(week.pct) > MAX_MOVE_PCT) week = null
+  return { crop, name: crop.hi, price: Math.round(price), nMandis: today.size, date, prevDate: change?.prevDate ?? null, delta: change ? Math.round(change.delta) : null, pct: change?.pct ?? null, prevPrice: change ? Math.round(change.prevPrice) : null, common: change?.common ?? 0, weekDelta: week ? Math.round(week.delta) : null }
+}
+
+// गेहूं, चना, सरसों first, then by the number of mandis
+function ordered(all, suspect, skipped) {
   const rank = (c) => { const i = BOX.preferred.indexOf(c.crop.slug); return i < 0 ? BOX.preferred.length : i }
   all.sort((a, b) => rank(a) - rank(b) || b.nMandis - a.nMandis || (a.crop.slug < b.crop.slug ? -1 : 1))
   return { shown: all.slice(0, BOX.crops), extra: all.slice(BOX.crops), suspect, skipped }
+}
+
+// the crops of ONE day
+export function summarizeDivision(rows, date) {
+  const all = [], suspect = [], skipped = []
+  for (const crop of eligibleCrops(date)) {
+    const n = marketPrices(rows, crop, date).size
+    const thin = tooFew(rows, crop, date, n)
+    if (thin) { skipped.push(thin); continue }
+    const item = boxItem(rows, crop, date, suspect)
+    if (item) all.push(item)
+  }
+  return ordered(all, suspect, skipped)
+}
+
+// The price box of the post after `yesterday`: every crop takes its own newest day, up to BOX.lookbackDays back, with enough mandis
+// (weekends, holidays and the latest day arrive thin). `date` is the newest of the chosen days, null when no crop qualifies.
+export function boxSummary(rows, yesterday) {
+  const all = [], suspect = [], skipped = []
+  for (const crop of eligibleCrops(yesterday)) {
+    let why = null, found = false
+    for (let i = 0; i < BOX.lookbackDays && !found; i++) {
+      const d = addDays(yesterday, -i)
+      const n = marketPrices(rows, crop, d).size
+      if (!n) continue
+      const thin = tooFew(rows, crop, d, n)
+      if (thin) { why = why || thin; continue }
+      found = true
+      const item = boxItem(rows, crop, d, suspect)
+      if (item) all.push(item)
+    }
+    if (!found) skipped.push(why || { crop: crop.en, reason: `no price in the last ${BOX.lookbackDays} days` })
+  }
+  const out = ordered(all, suspect, skipped)
+  return { ...out, date: [...out.shown, ...out.extra].map((c) => c.date).sort().at(-1) || null }
 }

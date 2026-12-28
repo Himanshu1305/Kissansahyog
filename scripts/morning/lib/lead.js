@@ -6,7 +6,7 @@ import { hasStaleDeadline, approvalExpired } from './freshness.js'
 
 export const MOVE = { pct: 3, rupees: 75, minCommon: 3 }
 // A scheme deadline LEADS only on these days-left; on the other days of the window it is one reminder line under the day's block.
-export const DEADLINE = { leadDays: [14, 7, 3, 1, 0], windowDays: 14, maxReminders: 2 }
+export const DEADLINE = { leadDays: [14, 7, 5, 3, 2, 1, 0], windowDays: 14, maxReminders: 2 }
 export const MANUAL_MAX_LINES = 3
 const ROUTES = ['/', '/mausam', '/msp', '/yojana', '/kisan-mela', '/sawaal', '/browse', '/pashupalan', '/post']
 
@@ -78,19 +78,21 @@ export function pickLead(model, { lintText = null } = {}) {
     const { s, days } = due[0]
     log.push(`deadline: ${s.id} in ${days} days`)
     const lines = [headFor(s.title_hi, days)]
-    // Batch 31F: the last day follows the day-before post, so it says who and where in one new line and no date ("today" is in the headline)
-    if (days === 0 && s.who_hi && s.howto?.where_hi) lines.push(fmt(S.leadLastDay, { who: s.who_hi, where: s.howto.where_hi }))
+    // Batch 31F: the last days lead every day, so from 3 days left the who/where is ONE line that reads differently each day
+    const where = s.howto?.where_hi
+    if (days <= 3 && s.who_hi && where) lines.push(fmt(S.leadLineSource, { line: fmt(S.leadCountdown[days], { who: s.who_hi, where, date: human(s.deadline) }), source: s.source_name }))
     else {
       if (s.who_hi) lines.push(fmt(S.schemeWho, { who: s.who_hi }))
       lines.push(fmt(S.leadDeadlineDate, { date: human(s.deadline) }))
-      if (s.howto?.where_hi) lines.push(fmt(S.leadWhere, { where: s.howto.where_hi }))
+      if (where) lines.push(fmt(S.leadWhere, { where }))
+      lines.push(fmt(S.leadSource, { source: s.source_name }))
     }
-    lines.push(fmt(S.leadSource, { source: s.source_name }))
     return done('deadline', lines, 'scheme', { title: s.title_hi, items: [{ id: s.id, source: s.source_name }] })
   }
   log.push(`deadline: no verified scheme date ${DEADLINE.leadDays.join(', ')} days away`)
 
-  const move = mandiMove(model.mandi?.isYesterday === false ? null : model.mandi) // Batch 31F: an old price move is not today's news
+  // Batch 31F: an old price move is not today's news, so only crops priced on the newest day, and only when that day is yesterday
+  const move = mandiMove(!model.mandi || model.mandi.isYesterday === false ? null : { shown: model.mandi.shown.filter((c) => !model.mandi.date || c.date === model.mandi.date) })
   if (move) {
     log.push(`mandi move: ${move.crop.en} ${move.delta > 0 ? '+' : '-'}${Math.abs(move.delta)} (${move.pct.toFixed(1)}%) over ${move.common} common markets`)
     return done('mandi', [fmt(S.leadMove, { crop: move.name, from: money(move.prevPrice), to: money(move.prevPrice + move.delta) }), fmt(S.leadMoveBasis, { n: move.common }), S.leadMoveNote], 'mandi', { items: [{ id: `mandi:${move.crop.en}`, source: 'mandi_prices (government feed)' }] })
