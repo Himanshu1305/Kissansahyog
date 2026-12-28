@@ -18,7 +18,7 @@ export const morningStrings = {
   mp_card_missing: { hi: 'इस दिन का कार्ड नहीं बना।', en: 'No card was made for this day.' },
   mp_download: { hi: 'कार्ड डाउनलोड करें', en: 'Download card' },
   mp_share: { hi: 'कार्ड शेयर करें', en: 'Share card' },
-  mp_voice: { hi: 'आवाज़ वाला संदेश (Raju)', en: 'Voice note (Raju)' },
+  mp_voice: { hi: 'आवाज़ वाला संदेश', en: 'Voice note' },
   mp_voice_player: { hi: 'आवाज़ वाला संदेश सुनें', en: 'Play the voice note' },
   mp_voice_download: { hi: 'आवाज़ डाउनलोड करें (MP3)', en: 'Download voice (MP3)' },
   mp_voice_script: { hi: 'आवाज़ में क्या बोला गया है', en: 'Voice script' },
