@@ -86,7 +86,7 @@ export function pickLead(model, { lintText = null } = {}) {
   }
   log.push(`deadline: no verified scheme date ${DEADLINE.leadDays.join(', ')} days away`)
 
-  const move = mandiMove(model.mandi)
+  const move = mandiMove(model.mandi?.isYesterday === false ? null : model.mandi) // Batch 31F: an old price move is not today's news
   if (move) {
     log.push(`mandi move: ${move.crop.en} ${move.delta > 0 ? '+' : '-'}${Math.abs(move.delta)} (${move.pct.toFixed(1)}%) over ${move.common} common markets`)
     return done('mandi', [fmt(S.leadMove, { crop: move.name, from: money(move.prevPrice), to: money(move.prevPrice + move.delta) }), fmt(S.leadMoveBasis, { n: move.common }), S.leadMoveNote], 'mandi', { items: [{ id: `mandi:${move.crop.en}`, source: 'mandi_prices (government feed)' }] })

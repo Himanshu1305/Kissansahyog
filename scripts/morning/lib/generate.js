@@ -26,7 +26,7 @@ import { pickSecond } from './secondBlock.js'
 import { keysOf, printedBlocks } from './printed.js'
 import { loadSawaal } from './supa.js'
 import { runway } from './freshness.js'
-import { summarizeDivision, BOX } from './mandi.js'
+import { summarizeDivision, fourthCrop, BOX } from './mandi.js'
 import { getSkyDays } from './weather.js'
 import { weekday, daysBetween } from './ist.js'
 
@@ -120,7 +120,7 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
       const sum = (off ? summarize : summarizeDivision)(got.rows, pick.date)
       suspect = sum.suspect; skipped = sum.skipped
       if (!sum.shown.length) mandiNote = `OMITTED: data date ${pick.date} had no crop with prices from ${MIN_MANDIS}+ mandis that passed the checks`
-      else { mandi = { ...sum, date: pick.date, isYesterday: pick.isYesterday }; mandiNote = `OK: data date ${pick.date}${pick.isYesterday ? ' (yesterday)' : ' (OLDER than yesterday, labelled in the message)'}, filter ${flag}, ${sum.shown.length} crop(s) shown` }
+      else { mandi = { ...sum, date: pick.date, isYesterday: pick.isYesterday, fourth: off || !pick.isYesterday ? null : fourthCrop(got.rows, date) }; mandiNote = `OK: data date ${pick.date}${pick.isYesterday ? ' (yesterday)' : ' (OLDER than yesterday, labelled in the message)'}, filter ${flag}, ${sum.shown.length} crop(s) shown` }
     }
   } catch (e) { mandiNote = `OMITTED: could not read mandi data (${e.message})` }
   notes.push(`mandi: ${mandiNote}`)

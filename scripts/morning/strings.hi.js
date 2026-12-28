@@ -115,6 +115,7 @@ export const S = {
   boxLine: '▪️ {crop} ₹{price} · {n} मंडियों का औसत{change}',
   boxChange: ' · {arrow}₹{delta}',
   boxSame: ' · ▬',
+  boxOldItem: '{crop} ₹{price}',                             // Batch 31F: one price of the short old-price line
   boxWeekChange: ' · हफ़्ते भर में {arrow}₹{delta}',         // Batch 31F: Sunday
   boxWeekSame: ' · हफ़्ते भर में वैसा ही',
   teaser: '👉 *कल:* {text}',

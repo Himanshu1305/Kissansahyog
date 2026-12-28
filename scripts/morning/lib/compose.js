@@ -110,12 +110,16 @@ export function themeBlock(model) {
 
 // Batch 31F: the crops of the price box, one list for the message, the voice and the card. A crop the mandi-move lead already prices is
 // not printed again. On a Sunday the change shown is the week's (the recap block no longer repeats the prices). Old prices carry no change.
-export function boxRows(model, crops = 3) {
+export function boxRows(model, crops = 3, fourth = false) {
   const m = model.mandi
   if (!m || !m.shown.length) return []
   const led = model.lead?.type === 'mandi' ? String(model.lead.items?.[0]?.id || '').replace(/^mandi:/, '') : null
   const sunday = weekday(model.date) === 0
-  return [...m.shown, ...(m.extra || [])].filter((c) => c.crop.en !== led).slice(0, crops).map((c) => {
+  const list = [...m.shown, ...(m.extra || [])].filter((c) => c.crop.en !== led)
+  const picked = list.slice(0, crops)
+  // a fourth crop only when asked for (compose() asks when there is room) and only with yesterday's prices
+  if (fourth && m.isYesterday !== false && m.fourth && m.fourth.crop.en !== led && !picked.some((c) => c.crop.en === m.fourth.crop.en)) picked.push(m.fourth)
+  return picked.map((c) => {
     const week = sunday && m.isYesterday && c.weekDelta != null
     return { ...c, week, move: m.isYesterday === false ? null : week ? c.weekDelta : c.delta }
   })
@@ -126,9 +130,11 @@ const boxChange = (c) => (c.move == null ? '' : c.move === 0 ? (c.week ? S.boxWe
 
 export function mandiBox(model, opts = {}) {
   const m = model.mandi
-  const rows = boxRows(model, opts.crops ?? 3)
+  const rows = boxRows(model, opts.crops ?? 3, !!opts.fourth)
   if (!rows.length) return S.mandiNone
-  const out = [fmt(m.isYesterday ? S.boxHeader : S.boxHeaderOld, { date: dateLabel(m.date) })]
+  // Batch 31F: prices older than yesterday are one short line: no arrows, no mandi counts
+  if (!m.isYesterday) return `${fmt(S.boxHeaderOld, { date: dateLabel(m.date) })}: ${rows.map((c) => fmt(S.boxOldItem, { crop: c.name, price: rupees(c.price) })).join(' · ')}`
+  const out = [fmt(S.boxHeader, { date: dateLabel(m.date) })]
   for (const c of rows) out.push(fmt(S.boxLine, { crop: c.name, price: rupees(c.price), n: c.nMandis, change: boxChange(c) }))
   return out.join('\n')
 }
@@ -169,9 +175,10 @@ export function render(model, opts) {
 export const DROP_STEPS = ['second', 'cropLine', 'teaser', 'crop3', 'dont']
 export function compose(model) {
   if (model.legacy) return composeLegacy(model) // MORNING_CONTENT=off: the whole post as it was before Batch 31
-  const opts = { second: true, cropLine: true, teaser: true, crops: 3, dont: true, also: true, reminders: DEADLINE.maxReminders }
+  const opts = { second: true, cropLine: true, teaser: true, crops: 3, fourth: true, dont: true, also: true, reminders: DEADLINE.maxReminders }
   const dropped = []
   let text = render(model, opts)
+  if (text.length > TARGET_CHARS) { opts.fourth = false; text = render(model, opts) } // the fourth crop only fills spare room
   for (const step of DROP_STEPS) {
     if (text.length <= HARD_CHARS) break
     if (step === 'crop3') opts.crops = 2
