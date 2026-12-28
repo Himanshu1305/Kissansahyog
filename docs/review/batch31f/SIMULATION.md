@@ -6,13 +6,13 @@ Schemes, money facts, fairs, crop lines and advice are the real data files. BEFO
 
 | number | BEFORE | AFTER |
 |---|---|---|
-| 1. Posts with a filler sentence | 17 |  |
-| 2. Posts with a rain or irrigation warning for under 5 mm | 4 |  |
-| 3. Posts where the same crop price is printed twice | 2 |  |
-| 4a. Highest repeats of one line in any 7 posts | 3 |  |
-| 4b. Consecutive pairs sharing 2 or more lines | 8 |  |
-| 5a. Posts under 600 characters | 0 |  |
-| 5b. Posts over 1,100 characters | 1 |  |
-| 5c. Posts over 1,400 characters | 0 |  |
-| 6. Posts with a mandi line from too few mandis | 3 |  |
-| 7. Posts with a mandi date older than yesterday | 7 |  |
+| 1. Posts with a filler sentence | 17 | 0 |
+| 2. Posts with a rain or irrigation warning for under 5 mm | 4 | 0 |
+| 3. Posts where the same crop price is printed twice | 2 | 0 |
+| 4a. Highest repeats of one line in any 7 posts | 3 | 2 |
+| 4b. Consecutive pairs sharing 2 or more lines | 8 | 0 |
+| 5a. Posts under 600 characters | 0 | 0 |
+| 5b. Posts over 1,100 characters | 1 | 1 |
+| 5c. Posts over 1,400 characters | 0 | 0 |
+| 6. Posts with a mandi line from too few mandis | 3 | 0 |
+| 7. Posts with a mandi date older than yesterday | 7 | 7 |

@@ -10,5 +10,17 @@
   "5c. Posts over 1,400 characters": 0,
   "6. Posts with a mandi line from too few mandis": 3,
   "7. Posts with a mandi date older than yesterday": 7
+ },
+ "after": {
+  "1. Posts with a filler sentence": 0,
+  "2. Posts with a rain or irrigation warning for under 5 mm": 0,
+  "3. Posts where the same crop price is printed twice": 0,
+  "4a. Highest repeats of one line in any 7 posts": 2,
+  "4b. Consecutive pairs sharing 2 or more lines": 0,
+  "5a. Posts under 600 characters": 0,
+  "5b. Posts over 1,100 characters": 1,
+  "5c. Posts over 1,400 characters": 0,
+  "6. Posts with a mandi line from too few mandis": 0,
+  "7. Posts with a mandi date older than yesterday": 7
  }
 }
