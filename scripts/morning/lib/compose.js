@@ -65,6 +65,13 @@ const RAINY = ['light', 'moderate', 'heavy']
 // The tithi is on the date line only on Ekadashi, Purnima, Amavasya and on a verified festival day.
 export const showTithi = (tithi, festival) => !!tithi && (!!festival || tithi.n === 15 || tithi.n === 30 || tithi.idx === 10)
 
+// Batch 31F: the rain part of the weather line (the message and the voice). Rain too small to matter is said to be so, with no amount.
+export function rainText(d) {
+  if (d.rainDay == null) return S.divisionDry
+  if (!d.rainReal) return d.rainDay === 0 ? S.divisionMinorToday : S.divisionMinorTomorrow
+  return fmt(d.rainDay === 0 ? S.divisionRainToday : S.divisionRainTomorrow, { word: S.districtWord[d.level], mm: Math.max(1, Math.round(d.mm || 1)) })
+}
+
 // Batch 31 (Part W): the expert block. It is always there: the real weather in one line, one risk, what to do, and what not to do.
 export function weatherBlock(model, opts = {}) {
   const d = divisionWeather(model)
@@ -74,8 +81,7 @@ export function weatherBlock(model, opts = {}) {
   else {
     const sky = d.code == null ? null : S.sky[neutralSky(d.code)]
     const temp = fmt(sky ? S.divisionLine : S.divisionTemp, { sky, tmin: d.tmin, tmax: d.tmax })
-    const rain = d.rainDay == null ? S.divisionDry
-      : fmt(d.rainDay === 0 ? S.divisionRainToday : S.divisionRainTomorrow, { word: S.districtWord[d.level], mm: Math.max(1, Math.round(d.mm || 1)) })
+    const rain = rainText(d)
     lines.push(fmt(S.divisionSentence, { temp, rain }))
     if (d.coldest) lines.push(fmt(S.divisionColdest, { name: d.coldest.nameHi, tmin: d.coldest.tmin }))
   }

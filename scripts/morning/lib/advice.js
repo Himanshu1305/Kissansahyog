@@ -1,10 +1,10 @@
 // Batch 31 (Part W) - the weather advice block: the real weather, ONE main risk, what to do and (only when a source supports it)
 // what not to do. Rules and every Hindi sentence live in data/morning/weather-advice.json. A rule whose input is missing never fires.
-import { divisionWeather } from './division.js'
+import { divisionWeather, RAIN_WARN_MM } from './division.js'
 import { addDays } from './ist.js'
 
 export const THRESHOLDS = {
-  frostMin: 4, coldMin: 8, rainMm: 2.5,
+  frostMin: 4, coldMin: 8, rainMm: RAIN_WARN_MM,
   rustMaxTemp: 22, rustMinTemp: 12, rustHumidity: 85, rustDays: 2,
   aphidCloud: 70, aphidDays: 2,
   repeatDays: 3, // the same rule on more days than this in a row shows as a one-line reminder
@@ -40,8 +40,8 @@ export function firing(series, i, over = {}) {
   return PRECEDENCE.filter((r) => out.includes(r))
 }
 
-// a district can have the rain while the Sagar amount is 0: "light" or more is at least the threshold
-const rainOf = (d) => (d.rainDay == null ? 0 : d.level === 'drizzle' ? d.mm ?? 0 : Math.max(d.mm ?? 0, THRESHOLDS.rainMm))
+// Batch 31F: a district can have real rain ("moderate" or more) while the Sagar amount is small; a "light" district alone is not enough
+const rainOf = (d) => (d.rainReal ? Math.max(d.sagarMm, THRESHOLDS.rainMm) : d.sagarMm)
 const usableRule = (r, date, draft) => r && (r.reviewed === true || draft) && (!r.season_months || r.season_months.includes(Number(date.slice(5, 7))))
 
 // model: { date, weather, districts, officialWarning, skyDays? }  rules: data/morning/weather-advice.json

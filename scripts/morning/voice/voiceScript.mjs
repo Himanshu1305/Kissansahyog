@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { S, fmt } from '../strings.hi.js'
 import { weatherPhrase } from '../lib/weatherLine.js'
 import { divisionWeather } from '../lib/division.js'
+import { rainText } from '../lib/compose.js'
 import { levelIndex } from '../../../src/lib/weather/rainVerdict.js'
 import { toHindiWords, rupeesPerQuintal, rupees, degrees, percent, dayMonth, weekdayDate } from './hindiNumber.mjs'
 
@@ -100,8 +101,7 @@ function newScript(model) {
   const wx = [S.voiceWeather]
   if (d) {
     wx.push(`${fmt(S.divisionTemp, { tmin: degrees(d.tmin), tmax: degrees(d.tmax) })}।`.replace(/\u00b0C?/g, ''))
-    if (d.rainDay == null) wx.push(`${S.divisionDry}।`)
-    else wx.push(`${fmt(d.rainDay === 0 ? S.divisionRainToday : S.divisionRainTomorrow, { word: S.districtWord[d.level], mm: Math.max(1, Math.round(d.mm || 1)) })}।`)
+    wx.push(`${rainText(d)}।`)
   }
   const dontLine = a && a.risk && !a.reminder && a.dont ? fmt(S.voiceDont, { text: a.dont }) : null
   if (a && a.risk && a.ruleId !== 'calm') {

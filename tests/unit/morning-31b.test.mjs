@@ -31,7 +31,7 @@ const JAN = '2027-01-15'
 
 test('W: each rule fires at its number and not just beyond it', () => {
   assert.equal(advise(model(JAN, { tmin: 4 })).ruleId, 'frost'); assert.notEqual(advise(model(JAN, { tmin: 5 })).ruleId, 'frost')
-  assert.equal(advise(model(JAN, { rainMm: 2.5, rainProb: 80, code: 61 })).fired.includes('rain'), true); assert.equal(advise(model(JAN, { rainMm: 2.4 })).fired.includes('rain'), false)
+  assert.equal(advise(model(JAN, { rainMm: 5, rainProb: 80, code: 61 })).fired.includes('rain'), true); assert.equal(advise(model(JAN, { rainMm: 4.9 })).fired.includes('rain'), false) // Batch 31F: 5 mm
   assert.equal(advise(model(JAN, { tmin: 8 })).ruleId, 'cold_livestock'); assert.equal(advise(model(JAN, { tmin: 9 })).ruleId, 'calm')
   assert.equal(advise(model(JAN, { code: 45 })).ruleId, 'fog')
   const cloudy = (c) => ({ ...model(JAN, {}, skyOf(JAN, { cloud: c })) })
@@ -42,8 +42,9 @@ test('W: each rule fires at its number and not just beyond it', () => {
 })
 
 test('W: rain in one district counts even when Sagar is dry', () => {
-  const districts = [{ id: 'd', nameHi: 'x', available: true, today: { level: 'light', tmin: 14, tmax: 28 }, tomorrow: 'dry' }]
-  assert.equal(advise({ ...model(JAN), districts }).ruleId, 'rain')
+  const districts = (level) => [{ id: 'd', nameHi: 'x', available: true, today: { level, tmin: 14, tmax: 28 }, tomorrow: 'dry' }]
+  assert.equal(advise({ ...model(JAN), districts: districts('moderate') }).ruleId, 'rain')
+  assert.equal(advise({ ...model(JAN), districts: districts('light') }).ruleId, 'calm') // Batch 31F: "light" alone is not a warning
 })
 
 test('W: precedence warning > frost > rain > rust > aphid > cold_livestock > calm', () => {

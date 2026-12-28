@@ -41,6 +41,8 @@ export const S = {
   divisionTemp: 'तापमान {tmin}° से {tmax}°C',
   divisionDry: 'आज बारिश नहीं',
   divisionSentence: '{temp}; {rain}।',
+  divisionMinorToday: 'हल्की बूँदाबाँदी, खेत के काम पर असर नहीं',        // Batch 31F: under the rain-warning amount
+  divisionMinorTomorrow: 'कल हल्की बूँदाबाँदी, खेत के काम पर असर नहीं',
   divisionRainToday: 'आज कुछ जगह {word} हो सकती है (करीब {mm} मिमी)',
   divisionRainTomorrow: 'कल कुछ जगह {word} हो सकती है (करीब {mm} मिमी)',
   divisionColdest: 'सबसे ठंडा: {name} ({tmin}°)',
