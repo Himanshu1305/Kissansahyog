@@ -37,6 +37,8 @@ export const PRIVATE_RPCS = [
   // Batch 10G — seller / admin disable and permanent delete (writes and private reads).
   'set_my_listing_disabled', 'delete_my_listing', 'get_my_pending_photo_deletions',
   'admin_set_listing_disabled', 'admin_delete_listing', 'get_admin_listings',
+  // Batch 34 — follow-ups, renew, add photos.
+  'admin_list_followups', 'admin_save_followup', 'admin_renew_listing', 'renew_my_listing', 'add_my_listing_photos',
 ]
 export const PRIVATE_PATH_PREFIXES = ['/auth/v1/', '/storage/v1/', '/functions/v1/']
 

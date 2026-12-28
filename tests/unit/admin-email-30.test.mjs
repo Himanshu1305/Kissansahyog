@@ -18,7 +18,7 @@ const migrations = readdirSync('supabase/migrations').filter((f) => f.endsWith('
 
 test('migration 0080 exists once, ASCII only, and has a rollback', () => {
   assert.equal(migrations.filter((f) => f.startsWith('0080')).length, 1)
-  assert.ok(!migrations.some((f) => /^0083/.test(f)))
+  assert.ok(!migrations.some((f) => /^0085/.test(f)))
   for (const f of [MIG, ROLL]) assert.ok(!/[^\x00-\x7F]/.test(readFileSync(f, 'latin1')), `non-ASCII byte in ${f}`)
   for (const fn of ['app_register_email', 'admin_grant_admin', 'ks_admin_needs_email']) assert.match(src(ROLL), new RegExp(`drop function if exists public\\.${fn}`), fn)
   assert.match(src(ROLL), /alter table public\.app_sessions drop column if exists via/)

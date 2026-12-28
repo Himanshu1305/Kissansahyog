@@ -46,6 +46,20 @@ export function LocationProvider({ children }) {
     setLoc({ ...p, label: p.label || (near && near.km <= NAME_WITHIN_KM ? placeName(near.place, langRef.current) : '') })
   }, [user, location, places])
 
+  // Batch 34 - a saved place without a name showed "Your location". Name it once (nearest listed place, else the
+  // map service, asked with the position rounded to about 1 km). A failure keeps the general label.
+  useEffect(() => {
+    if (!location || location.label || !places.length) return undefined
+    let alive = true
+    const near = nearestPlace(location.lat, location.lng, places)
+    const local = near && near.km <= NAME_WITHIN_KM ? placeName(near.place, langRef.current) : null
+    const round = (n) => Math.round(n * 100) / 100
+    Promise.resolve(local || reverseGeocode(round(location.lat), round(location.lng), langRef.current)).then((label) => {
+      if (alive && label) setLoc((cur) => (cur && !cur.label && cur.lat === location.lat && cur.lng === location.lng ? { ...cur, label } : cur))
+    }).catch(() => {})
+    return () => { alive = false }
+  }, [location, places])
+
   const setLocation = useCallback((loc) => {
     const clean = loc && makeLocation(loc.lat, loc.lng, loc.label, loc.source)
     if (!clean) return null
@@ -66,7 +80,7 @@ export function LocationProvider({ children }) {
       const list = placesRef.current.length ? placesRef.current : await fetchPlaces().catch(() => [])
       const near = nearestPlace(pos.lat, pos.lng, list)
       let label = near && near.km <= NAME_WITHIN_KM ? placeName(near.place, lang) : null
-      if (!label) label = await reverseGeocode(pos.lat, pos.lng).catch(() => null)
+      if (!label) label = await reverseGeocode(pos.lat, pos.lng, lang).catch(() => null)
       setShareDeclined(false); setDeclined(false); setPermission('granted')
       setLocation({ lat: pos.lat, lng: pos.lng, label: label || '', source: 'device' })
       return 'ok'

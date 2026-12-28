@@ -16,6 +16,7 @@ import MorningLink from './admin/MorningLink'
 // Route-gated to authenticated users; a non-admin sees Access Denied here. All data comes from is_admin-checked RPCs.
 const TAB_VIEWS = {
   overview: lazy(() => import('./admin/tabs/OverviewTab')),
+  followups: lazy(() => import('./admin/tabs/FollowupsTab')),
   content: lazy(() => import('./admin/tabs/ContentTab')),
   mandi: lazy(() => import('./admin/tabs/MandiTab')),
   kvk: lazy(() => import('./admin/tabs/KvkTab')),

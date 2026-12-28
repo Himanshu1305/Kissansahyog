@@ -10,7 +10,7 @@
 export { termsOfUse, termsNote } from './termsContent.js'
 
 // Batch 33: rewritten for the Android app, OTP login and account deletion. It must say the same as docs/store/data-safety-answers.md.
-export const PRIVACY_UPDATED = { hi: 'अपडेट: 25 दिसंबर 2026', en: 'Updated: 25 December 2026' }
+export const PRIVACY_UPDATED = { hi: 'अपडेट: 26 दिसंबर 2026', en: 'Updated: 26 December 2026' }
 
 export const privacyPolicy = [
   {
@@ -30,8 +30,8 @@ export const privacyPolicy = [
   },
   {
     title: { hi: 'इसका उपयोग कैसे होता है', en: 'How it is used' },
-    hi: 'खाता चलाने, आपकी लिस्टिंग दूसरों को दिखाने, आपके पास के ऑफ़र, मंडी भाव और मौसम दिखाने, आपके संदेश का जवाब देने और गलत इस्तेमाल रोकने के लिए। आपकी लिस्टिंग और उसकी फ़ोटो सबको दिखती है। आपका नाम और नंबर तभी दिखता है जब कोई उपयोगकर्ता सूचना पढ़कर संपर्क करना चुनता है, और तब नहीं जब आपने इसे छिपाने का विकल्प चुना हो। छिपाने पर भी, जिस लिस्टिंग पर आपने नंबर दिखाने की सहमति दी है, उसमें नंबर दिखेगा।',
-    en: 'To run your account, show your listing to others, show offers, mandi prices and weather near you, reply to your messages and prevent misuse. Your listing and its photos are visible to everyone. Your name and number are shown only when a user reads the notice and chooses to make contact, and not if you chose to keep them hidden. Even then, a listing on which you agreed to show your number will show it.',
+    hi: 'खाता चलाने, आपकी लिस्टिंग दूसरों को दिखाने, आपके पास के ऑफ़र, मंडी भाव और मौसम दिखाने, आपके संदेश का जवाब देने और गलत इस्तेमाल रोकने के लिए। आपकी लिस्टिंग और उसकी फ़ोटो सबको दिखती है। आपका नाम और नंबर तभी दिखता है जब कोई उपयोगकर्ता सूचना पढ़कर संपर्क करना चुनता है, और तब नहीं जब आपने इसे छिपाने का विकल्प चुना हो। आपकी लिस्टिंग के बारे में मदद के लिए हम या हमारे किसान मित्र (गाँव में काम करने वाले साथी) आपसे फ़ोन या WhatsApp पर संपर्क कर सकते हैं; इसके लिए उन्हें आपका नाम, गाँव और नंबर दिया जाता है। छिपाने पर भी, जिस लिस्टिंग पर आपने नंबर दिखाने की सहमति दी है, उसमें नंबर दिखेगा।',
+    en: 'To run your account, show your listing to others, show offers, mandi prices and weather near you, reply to your messages and prevent misuse. Your listing and its photos are visible to everyone. Your name and number are shown only when a user reads the notice and chooses to make contact, and not if you chose to keep them hidden. To help with your listing, we or our Kisan Mitras (our helpers in the villages) may contact you by phone or WhatsApp; for this they are given your name, village and number. Even then, a listing on which you agreed to show your number will show it.',
   },
   {
     title: { hi: 'मोबाइल नंबर और OTP', en: 'Mobile number and OTP' },

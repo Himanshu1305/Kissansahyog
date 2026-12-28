@@ -41,6 +41,7 @@ export default function BuyerComplianceGate() {
   useEffect(() => {
     function onClick(e) {
       if (hasAgreed()) return
+      if (window.location.pathname.startsWith('/admin')) return // an admin following up is not a buyer (Batch 34)
       const hit = isContactLink(e.target)
       if (!hit) return
       // Block the tap and remember it so we can resume after acceptance.

@@ -26,7 +26,7 @@ const fns = functions(code)
 test('the migration is the next free number and is pure ASCII (with its rollback)', () => {
   assert.equal(migrations.filter((f) => f.startsWith('0075')).length, 1)
   assert.ok(migrations.includes('0074_morning_video.sql'))
-  assert.ok(!migrations.some((f) => /^0083/.test(f)), 'Batch 22 adds 0076 and 0077; Batch 25 adds 0078; Batch 29 adds 0079, Batch 30 adds 0080, Batch 32 adds 0081, Batch 33 adds 0082 only')
+  assert.ok(!migrations.some((f) => /^0085/.test(f)), 'Batch 22 adds 0076 and 0077; Batch 25 adds 0078; Batch 29 adds 0079, Batch 30 adds 0080, Batch 32 adds 0081, Batch 33 adds 0082, Batch 34 adds 0083 and 0084 only')
   for (const f of [MIG, ROLL]) assert.ok(!/[^\x00-\x7F]/.test(readFileSync(f, 'latin1')), `non-ASCII byte in ${f}`)
 })
 
@@ -108,9 +108,11 @@ test('set_my_mitra: once, 15 minutes, active Mitra only, and it never raises for
 })
 
 test('profile-update functions never write mitra_* (no old migration mentions it; update_profile sets an explicit column list)', () => {
-  for (const f of migrations.filter((x) => !x.startsWith('0075') && !x.startsWith('0076') && !x.startsWith('0077'))) {
+  for (const f of migrations.filter((x) => !x.startsWith('0075') && !x.startsWith('0076') && !x.startsWith('0077') && !x.startsWith('0083'))) {
     assert.ok(!/mitra_/.test(readFileSync(`supabase/migrations/${f}`, 'utf8')), `${f} mentions mitra_`)
   }
+  // 0083 (follow-ups) has its own mitra_id column; it only READS profiles
+  assert.doesNotMatch(readFileSync('supabase/migrations/0083_followups.sql', 'utf8'), /(update|insert into) public\.profiles/)
   const up = readFileSync('supabase/migrations/0011_p3_profile.sql', 'utf8')
   assert.match(up, /update public\.profiles set\s+full_name\s+= trim\(p_full_name\),[\s\S]*?preferred_language = v_lang\s+where id = p_actor_id/)
 })
