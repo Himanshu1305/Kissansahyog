@@ -46,7 +46,7 @@ test('A3: the MSP date is 30 September 2026 in the data and on the site, never 1
 test('A4: a dry day is one line with sky and the real minimum and maximum; no district lines', async () => {
   const r = await day('2026-12-28', { loaders: { districts: async () => [] } })
   const block = weatherBlock(await withDistricts([9, 10, 11]))
-  assert.equal(block.split('\n').length, 3, 'heading, the weather line, one calm line')
+  assert.equal(block.split('\n').length, 2, 'Batch 31F: heading and the weather line, no filler sentence')
   assert.ok(block.includes('9') && block.includes('24'))
   assert.ok(!block.includes('ज़िला'), 'a spread under 4 degrees names no district')
   assert.ok(!r.message.includes(S.districtHeading))

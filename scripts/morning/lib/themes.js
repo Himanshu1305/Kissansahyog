@@ -4,6 +4,7 @@ import { S, fmt } from '../strings.hi.js'
 import { addDays, daysBetween, weekday } from './ist.js'
 import { hasStaleDeadline, approvalExpired } from './freshness.js'
 import { melaItems } from './content.js'
+import { moneyPool } from './secondBlock.js'
 import { BANNED } from './lintWords.js'
 
 export const ANCHOR = '2026-12-01'
@@ -83,7 +84,7 @@ const builders = {
   gyaan(date, ctx, used) {
     const it = leastRecent(keyed('gyaan', (ctx.data.gyaanFarm || []).filter((g) => ok(g, date, ctx.draft))), used, date)
     if (!it) return null
-    return { title: S.themeGyaan, lines: [it.text_hi, S.gyaanRemember, fmt(S.slotSchemeSource, { source: it.source_short || it.source_name })], linkKey: 'sawaal', items: [it] }
+    return { title: S.themeGyaan, lines: [it.text_hi, fmt(S.slotSchemeSource, { source: it.source_short || it.source_name })], linkKey: 'sawaal', items: [it] }
   },
   pest(date, ctx, used) {
     const it = leastRecent(keyed('pest', (ctx.data.pests || []).filter((p) => ok(p, date, ctx.draft))), used, date)
@@ -93,7 +94,7 @@ const builders = {
   saving(date, ctx, used) {
     const it = leastRecent(keyed('tip', (ctx.data.savingTips || []).filter((t) => ok(t, date, ctx.draft))), used, date)
     if (!it) return null
-    return { kind: 'saving', title: S.themeSaving, lines: [it.text_hi, S.savingRemember], linkKey: 'browse', items: [it] }
+    return { kind: 'saving', title: S.themeSaving, lines: [it.text_hi], linkKey: 'browse', items: [it] }
   },
   kahawat(date, ctx, used) {
     // Batch 31C: a saying of this month (season_months) comes first; when none is free, a general one. 28-day no-repeat as before.
@@ -119,10 +120,15 @@ const builders = {
     for (const m of melas) lines.push(fmt(S.recapMelaLine, { title: m.title, days: m.days, date: human(m.from) }))
     const due = (ctx.data.schemes || []).filter((x) => ok(x, date, ctx.draft) && x.deadline && x.deadline >= date && daysBetween(date, x.deadline) <= 7 && !reminded(x))
     for (const s of due) lines.push(fmt(S.recapDeadline, { title: s.title_hi, date: human(s.deadline) }))
-    const one = leastRecent(keyed('scheme', (ctx.data.schemes || []).filter((s) => ok(s, date, ctx.draft) && s.who_hi && (!s.deadline || s.deadline >= date) && !reminded(s))), used, date)
-    if (one) lines.push(fmt(S.recapScheme, { title: one.title_hi, who: one.who_hi }))
+    // Batch 31F: the "note the dates" line only with dated lines under it, and one fact that says something (never just title + audience)
+    const dated = lines.splice(lines.length - melas.length - due.length, melas.length + due.length)
+    const pool = moneyPool(ctx.data, date, ctx.draft).filter((p) => !reminded(p.it)).map((p) => ({ ...p.it, text: p.text, key: `${p.it.lines_hi ? 'money' : 'scheme'}:${p.it.id}` }))
+      .sort((a, b) => Number(!!a.lines_hi) - Number(!!b.lines_hi)) // a scheme before a money fact when both are equally unused
+    const one = leastRecent(pool, used, date)
+    if (one) lines.push(fmt(S.recapFact, { text: one.text }))
+    if (dated.length) lines.push(S.recapRemember, ...dated)
     if (!lines.length) return null
-    return { title: S.themeRecap, lines: [...lines, S.recapRemember], linkKey: 'mandi', items: one ? [one] : [], shown: [...melas.map((m) => ({ id: m.id, source: 'events.json' })), ...due.map(src), ...(one ? [src(one)] : [])], unreviewed: melas.filter((m) => m.unrev).map((m) => m.id) }
+    return { title: S.themeRecap, lines, linkKey: 'mandi', items: one ? [one] : [], shown: [...melas.map((m) => ({ id: m.id, source: 'events.json' })), ...due.map(src), ...(one ? [src(one)] : [])], unreviewed: melas.filter((m) => m.unrev).map((m) => m.id) }
   },
 }
 

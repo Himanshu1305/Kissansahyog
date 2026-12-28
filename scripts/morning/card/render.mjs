@@ -77,7 +77,7 @@ function newBoxes(model) {
   const lead = model.lead && model.lead.type !== 'theme' ? { title: S.leadTitle, lines: model.lead.text_lines } : model.theme ? { title: model.theme.title, lines: model.theme.lines } : null
   const scheme = lead ? { icon: '', title: plain(lead.title), body: lead.lines.slice(0, 2).map(plain).join(' \u00b7 ') } : null
   const a = model.advice
-  const advice = a && a.risk ? [a.risk, a.reminder ? '' : a.do].filter(Boolean).join(' ') : ''
+  const advice = a && a.risk && a.ruleId !== 'calm' ? [a.risk, a.reminder ? '' : a.do].filter(Boolean).join(' ') : ''
   const tip = advice ? { icon: '', title: plain(S.adviceHeading), body: advice } : null
   return { scheme, tip }
 }

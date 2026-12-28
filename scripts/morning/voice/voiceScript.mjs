@@ -104,8 +104,8 @@ function newScript(model) {
     else wx.push(`${fmt(d.rainDay === 0 ? S.divisionRainToday : S.divisionRainTomorrow, { word: S.districtWord[d.level], mm: Math.max(1, Math.round(d.mm || 1)) })}।`)
   }
   const dontLine = a && a.risk && !a.reminder && a.dont ? fmt(S.voiceDont, { text: a.dont }) : null
-  if (a && a.risk) {
-    wx.push(a.ruleId === 'calm' ? a.risk : fmt(S.voiceRisk, { text: a.risk }))
+  if (a && a.risk && a.ruleId !== 'calm') {
+    wx.push(fmt(S.voiceRisk, { text: a.risk }))
     if (!a.reminder && a.do) wx.push(fmt(S.voiceDo, { text: a.do }))
   }
   const lead = model.lead && model.lead.type !== 'theme' ? [S.leadTitle, ...model.lead.text_lines] : model.theme ? [model.theme.title, ...model.theme.lines] : []

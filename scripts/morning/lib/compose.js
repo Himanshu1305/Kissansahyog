@@ -79,10 +79,10 @@ export function weatherBlock(model, opts = {}) {
     lines.push(fmt(S.divisionSentence, { temp, rain }))
     if (d.coldest) lines.push(fmt(S.divisionColdest, { name: d.coldest.nameHi, tmin: d.coldest.tmin }))
   }
-  if (a && a.risk) {
+  if (a && a.risk && a.ruleId !== 'calm') { // Batch 31F: a calm day prints the weather facts only, no filler sentence
     if (a.reminder) lines.push(fmt(S.adviceRemember, { text: a.risk }))
     else {
-      lines.push(a.ruleId === 'calm' ? a.risk : fmt(S.adviceRisk, { text: a.risk }))
+      lines.push(fmt(S.adviceRisk, { text: a.risk }))
       if (a.do) lines.push(fmt(S.adviceDo, { text: a.do }))
       if (a.dont && opts.dont !== false) lines.push(fmt(S.adviceDont, { text: a.dont }))
       if (a.also && opts.also !== false) lines.push(fmt(S.adviceAlso, { text: a.also.risk }))
@@ -193,6 +193,18 @@ export function lintWords(text, { warning = false, expert = false } = {}) {
   return bad
 }
 
+// Batch 31F: the sentences that carried no fact. They are listed so they can never come back.
+export function fillerLines(text) {
+  const bad = S.fillerLines.filter((t) => text.includes(t)).map((t) => `filler line: ${t}`)
+  const dated = [S.recapDeadline, S.recapMelaLine].map((t) => t.split('{')[0])
+  for (const block of text.split('\n\n')) {
+    const lines = block.split('\n')
+    const i = lines.indexOf(S.recapRemember)
+    if (i >= 0 && !lines.slice(i + 1).some((l) => dated.some((d) => l.startsWith(d)))) bad.push(`filler line: ${S.recapRemember}`)
+  }
+  return bad
+}
+
 export function lint(text, opts = {}) {
   const legacy = !text.includes('utm_source=') // the kill-switch post keeps its old shape and old rules
   const bad = lintWords(text, opts).filter((b) => !legacy || /^(banned phrase|standalone ji)/.test(b))
@@ -204,5 +216,6 @@ export function lint(text, opts = {}) {
   const limit = legacy ? 1500 : HARD_CHARS
   if (text.length > limit) bad.push(`over hard limit (${text.length} > ${limit})`)
   bad.push(...sharedKeys(opts.blocks)) // Batch 31D: nothing is printed twice
+  if (!legacy) bad.push(...fillerLines(text)) // Batch 31F
   return bad
 }

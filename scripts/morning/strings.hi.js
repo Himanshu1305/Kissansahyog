@@ -105,8 +105,10 @@ export const S = {
   recapSameLine: '{crop}: ₹{price}, हफ़्ते भर में लगभग वैसा ही',
   recapPriceLine: '{crop}: ₹{price}',
   recapDeadline: '📌 {title}: {date} तक',
-  recapScheme: '🏛️ {title}: {who}',
+  recapFact: '🏛️ {text}',                                   // Batch 31F: one money or scheme fact, never only a title and an audience
   recapRemember: '👉 आने वाले हफ़्ते की तारीख़ें नोट कर लें।',
+  // Batch 31F: sentences with no fact in them; the lint refuses a post that holds one
+  fillerLines: ['आज मौसम से कोई ख़ास ख़तरा नहीं; खेत के रोज़ के काम करें।', 'आज का मौसम खेत के काम के लिए सामान्य है; रोज़ के काम करें।', 'मौसम से आज कोई बड़ी चिंता नहीं; खेत का एक चक्कर ज़रूर लगाएँ।', '👉 इसे अपने खेत में देखकर अपनाएँ।', '👉 इस हफ़्ते अपने खेत पर यह आज़माएँ।'],
   // ---- crop line, mandi box, teaser, nearby
   cropLineHeading: '🌱 *आज का काम*',
   boxHeader: '🛒 *मंडी भाव · सागर संभाग* ({date} के दर्ज भाव)',
