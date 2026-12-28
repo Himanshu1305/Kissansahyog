@@ -1,7 +1,8 @@
 // Batch 31 (Part W) - the weather advice block: the real weather, ONE main risk, what to do and (only when a source supports it)
 // what not to do. Rules and every Hindi sentence live in data/morning/weather-advice.json. A rule whose input is missing never fires.
 import { divisionWeather, RAIN_WARN_MM } from './division.js'
-import { addDays } from './ist.js'
+import { addDays, daysBetween } from './ist.js'
+import { ANCHOR } from './themes.js'
 
 export const THRESHOLDS = {
   frostMin: 4, coldMin: 8, rainMm: RAIN_WARN_MM,
@@ -14,7 +15,6 @@ const PRECEDENCE = ['frost', 'rain', 'rust', 'aphid', 'cold_livestock', 'fog']
 const FOG = [45, 48]
 const WINTER_CHECK = 3 // days looked at for rust and aphid (today and the next two)
 
-const epochDays = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86400000)
 const num = (v) => (v === null || v === undefined || Number.isNaN(Number(v)) ? null : Number(v))
 
 // series: [{ date, tmin, tmax, rainMm, code, rh, cloud }] - which rules fire for the day at series[i]
@@ -49,8 +49,10 @@ const usableRule = (r, date, draft) => r && (r.reviewed === true || draft) && (!
 export function buildAdvice(model, rules, { draft = false } = {}) {
   const byId = Object.fromEntries((rules || []).map((r) => [r.id, r]))
   const date = model.date
-  const v = epochDays(date) % 3
-  const pick = (list) => (Array.isArray(list) && list.length ? list[v % list.length] : null)
+  // Batch 31F: the wording of the day. Past weather is not stored, so which days a rule fired cannot be replayed; instead the days since
+  // ANCHOR are counted through the whole list. That is the least-recently-used order, and with 7 or more wordings none returns within 7 days.
+  const days = daysBetween(ANCHOR, date)
+  const pick = (list) => (Array.isArray(list) && list.length ? list[((days % list.length) + list.length) % list.length] : null)
   const d = divisionWeather(model)
   const sky = model.skyDays || [] // [{date, tmin, tmax, rainMm, code, rh, cloud}] of the Sagar centre point, past days included
   const at = (day) => sky.find((x) => x.date === day) || {}
