@@ -67,11 +67,15 @@
    "बारिश से ठीक पहले छिड़काव न करें।",
    "बारिश के आसार रहते खेत में पानी न लगाएँ।"
   ],
-  "source_name": "ICAR-CRIDA National Agromet Advisory Bulletin, 5 Feb 2021; IMD Bhopal agromet bulletin",
+  "source_name": "ICAR-CRIDA National Agromet Advisory Bulletins, 5 Feb 2021 and 23 Mar 2026",
   "source_url": "https://www.icar-crida.res.in/wdu/archives/NAAS%20Bulletin%20-%2005.Feb.2021.pdf",
-  "last_checked": "2026-12-24",
+  "evidence_quote": "Due to the chances of light rainfall, it is advised to postpone the irrigation and use of chemicals/fertilizers in the crops.",
+  "more_sources": [
+   {"url": "https://icar-crida.res.in/WDU/2026/MAR_2026/NAAS-Bulletin-23-March-2026.pdf", "evidence_quote": "Considering the possibility of rainfall, the harvested crops should be properly covered for protection from rain."}
+  ],
+  "last_checked": "2026-12-28",
   "reviewed": true,
-  "note": "Postpone irrigation and chemicals before light rain (NAAS); cover harvested produce (IMD Bhopal, mausam.imd.gov.in/bhopal/mcdata/aas_english.pdf)."
+  "note": "Postpone irrigation and chemicals before light rain (NAAS); cover harvested produce (NAAS 23 Mar 2026)."
  },
  {
   "id": "rust",
@@ -179,9 +183,14 @@
    "बछड़ों को ठंडी हवा में न रखें।",
    "सुबह-शाम बर्फ़ जैसा ठंडा पानी न पिलाएँ।"
   ],
-  "source_name": "ICAR-CRIDA agromet bulletins (2025-26); IMD cold wave FAQ",
-  "source_url": "https://mausam.imd.gov.in/pdfs/heatcolduser/faq.pdf",
-  "last_checked": "2026-12-24",
+  "source_name": "ICAR-CRIDA agromet bulletins (8 Dec 2025, 16 Feb 2026); IMD cold wave FAQ",
+  "source_url": "https://internal.imd.gov.in/section/nhac/dynamic/faq.pdf",
+  "evidence_quote": "Apply some bedding materials such as dry straw under animals during winters. Avoid giving cold feed and cold water to the animals. Do not keep the animals in open during night and cold hours.",
+  "more_sources": [
+   {"url": "https://icar-crida.res.in/WDU/Dec_2025/NAAS-Bulletin-08-December-2025.pdf", "evidence_quote": "Also, provide them with lukewarm water for drinking."},
+   {"url": "https://icar-crida.res.in/WDU/2026/FEB_2026/NAAS-Bulletin-16-February-2026.pdf", "evidence_quote": "Keep the animals in a dry place and change the bedding material as and when required."}
+  ],
+  "last_checked": "2026-12-28",
   "reviewed": true,
   "note": "Bedding, shed at night, lukewarm water and no cold water are sourced (NAAS 16 Feb 2026, NAAS 8 Dec 2025, IMD). The 8 C trigger is the batch decision."
  },
