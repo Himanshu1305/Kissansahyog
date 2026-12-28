@@ -78,9 +78,13 @@ export function pickLead(model, { lintText = null } = {}) {
     const { s, days } = due[0]
     log.push(`deadline: ${s.id} in ${days} days`)
     const lines = [headFor(s.title_hi, days)]
-    if (s.who_hi) lines.push(fmt(S.schemeWho, { who: s.who_hi }))
-    lines.push(fmt(S.leadDeadlineDate, { date: human(s.deadline) }))
-    if (s.howto?.where_hi) lines.push(fmt(S.leadWhere, { where: s.howto.where_hi }))
+    // Batch 31F: the last day follows the day-before post, so it says who and where in one new line and no date ("today" is in the headline)
+    if (days === 0 && s.who_hi && s.howto?.where_hi) lines.push(fmt(S.leadLastDay, { who: s.who_hi, where: s.howto.where_hi }))
+    else {
+      if (s.who_hi) lines.push(fmt(S.schemeWho, { who: s.who_hi }))
+      lines.push(fmt(S.leadDeadlineDate, { date: human(s.deadline) }))
+      if (s.howto?.where_hi) lines.push(fmt(S.leadWhere, { where: s.howto.where_hi }))
+    }
     lines.push(fmt(S.leadSource, { source: s.source_name }))
     return done('deadline', lines, 'scheme', { title: s.title_hi, items: [{ id: s.id, source: s.source_name }] })
   }

@@ -15,7 +15,7 @@ const LETTERS = { A: 'ए', B: 'बी', C: 'सी', D: 'डी', E: 'ई', F: 
 // longest first; applied before the generic clean-up
 const PRONOUNCE = [
   ['kissansahyog.com', 'किसान सहयोग डॉट कॉम'],
-  ['मिमी', 'मिलीमीटर'],
+  S.voiceMillimetre,
   ['पीएम-किसान', 'पी एम किसान'],
   ['ई-केवाईसी', 'ई के वाई सी'],
   ['MSP', 'एम एस पी'],
@@ -31,7 +31,7 @@ function safeWords(d) {
 export function speakable(text) {
   let t = String(text ?? '').normalize('NFC')
   for (const [from, to] of PRONOUNCE) t = t.split(from).join(to)
-  t = t.replace(/(\d+)\.(\d+)/g, (_, a, b) => ` ${safeWords(a)} दशमलव ${[...b].map(safeWords).join(' ')} `) // Batch 31F: 7.5 is not "seven five"
+  t = t.replace(/(\d+)\.(\d+)/g, (_, a, b) => ` ${safeWords(a)} ${S.voiceDecimal} ${[...b].map(safeWords).join(' ')} `) // Batch 31F: 7.5 is not "seven five"
     .replace(/₹\s*(\d[\d,]*)/g, (_, d) => ` ${safeWords(d)} रुपये `)
     .replace(/(\d[\d,]*)\s*%/g, (_, d) => ` ${safeWords(d)} प्रतिशत `)
     .replace(/\d[\d,]*/g, (d) => ` ${safeWords(d)} `)

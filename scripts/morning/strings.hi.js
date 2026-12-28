@@ -65,6 +65,7 @@ export const S = {
   leadDeadlineOne: '{title}: आख़िरी तारीख़ कल है',
   leadDeadlineLast: '{title}: आज आख़िरी दिन है',
   leadDeadlineDate: 'आख़िरी तारीख़: {date}',
+  leadLastDay: '{who}: आज ही आवेदन करें ({where})।',       // Batch 31F: the last day
   // one reminder line under the day's block, on the days a deadline does not lead
   reminderDays: '⏳ *{title}:* आख़िरी तारीख़ {date}, अभी {days} दिन बाकी',
   reminderOne: '⏳ *{title}:* आख़िरी तारीख़ कल है ({date})',
@@ -147,6 +148,8 @@ export const S = {
   bestPriceWords: ['सबसे ऊँचा भाव', 'सबसे अच्छा भाव', 'सबसे ऊंचा भाव', 'highest price', 'best price'],
   imdWords: ['IMD', 'आईएमडी'],
   // ---- voice (new post)
+  voiceMillimetre: ['मिमी', 'मिलीमीटर'],                 // Batch 31F: the short form as written -> as spoken
+  voiceDecimal: 'दशमलव',
   voiceHello: 'सीताराम किसान भाइयो!',
   voiceToday: 'आज {date} है।',
   voiceRisk: 'ध्यान दें, {text}',
