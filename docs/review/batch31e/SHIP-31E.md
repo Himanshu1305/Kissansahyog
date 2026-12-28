@@ -30,7 +30,8 @@ Also look at `lead:`, `second block:`, `mandi date used:`, `lint: passed`, and s
 If `voice:` says `kept the stored one`, or the run says the post is already marked as posted, today's voice was not replaced. That is not a fault:
 check `report.txt` of the next morning's run instead.
 
-**Step 4. A few days later**, after 3 clean mornings with a voice saved each day:
+**Step 4. A few days later**, after 3 clean mornings with a voice saved each day **and `voice: edge` in each `report.txt`**.
+If any of them says `voice: elevenlabs`, do not delete or cancel anything: Edge is not working from GitHub; send Claude that line.
 
 1. GitHub, Settings, Secrets and variables, Actions: delete `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL`.
 2. ElevenLabs dashboard: check Usage by API key, to be sure no other project uses the key.
