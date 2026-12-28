@@ -7,7 +7,8 @@ import { divisionWeather } from './division.js'
 import { buildLink } from './links.js'
 import { DEADLINE, reminderLine } from './lead.js'
 import { compose as composeLegacy } from './composeLegacy.js'
-import { sharedKeys } from './printed.js'
+import { sharedKeys, doubledPrices } from './printed.js'
+import { weekday } from './ist.js'
 
 // The KVK Sagar number is the site's own constant (src/lib/i18n/strings.js res_card_offices_1); never retyped here.
 export const KVK_PHONE = (strings.res_card_offices_1.hi.match(/\d{5}-\d{6}/) || [''])[0]
@@ -107,14 +108,28 @@ export function themeBlock(model) {
   return model.theme ? [model.theme.title, ...model.theme.lines].join('\n') : null
 }
 
+// Batch 31F: the crops of the price box, one list for the message, the voice and the card. A crop the mandi-move lead already prices is
+// not printed again. On a Sunday the change shown is the week's (the recap block no longer repeats the prices). Old prices carry no change.
+export function boxRows(model, crops = 3) {
+  const m = model.mandi
+  if (!m || !m.shown.length) return []
+  const led = model.lead?.type === 'mandi' ? String(model.lead.items?.[0]?.id || '').replace(/^mandi:/, '') : null
+  const sunday = weekday(model.date) === 0
+  return [...m.shown, ...(m.extra || [])].filter((c) => c.crop.en !== led).slice(0, crops).map((c) => {
+    const week = sunday && m.isYesterday && c.weekDelta != null
+    return { ...c, week, move: m.isYesterday === false ? null : week ? c.weekDelta : c.delta }
+  })
+}
+
+const boxChange = (c) => (c.move == null ? '' : c.move === 0 ? (c.week ? S.boxWeekSame : S.boxSame)
+  : fmt(c.week ? S.boxWeekChange : S.boxChange, { arrow: c.move > 0 ? S.mandiArrowUp : S.mandiArrowDown, delta: rupees(Math.abs(c.move)) }))
+
 export function mandiBox(model, opts = {}) {
   const m = model.mandi
-  if (!m || !m.shown.length) return S.mandiNone
+  const rows = boxRows(model, opts.crops ?? 3)
+  if (!rows.length) return S.mandiNone
   const out = [fmt(m.isYesterday ? S.boxHeader : S.boxHeaderOld, { date: dateLabel(m.date) })]
-  for (const c of m.shown.slice(0, opts.crops ?? 3)) {
-    const change = c.delta == null ? '' : c.delta === 0 ? S.boxSame : fmt(S.boxChange, { arrow: c.delta > 0 ? S.mandiArrowUp : S.mandiArrowDown, delta: rupees(Math.abs(c.delta)) })
-    out.push(fmt(S.boxLine, { crop: c.name, price: rupees(c.price), n: c.nMandis, change }))
-  }
+  for (const c of rows) out.push(fmt(S.boxLine, { crop: c.name, price: rupees(c.price), n: c.nMandis, change: boxChange(c) }))
   return out.join('\n')
 }
 
@@ -222,6 +237,6 @@ export function lint(text, opts = {}) {
   const limit = legacy ? 1500 : HARD_CHARS
   if (text.length > limit) bad.push(`over hard limit (${text.length} > ${limit})`)
   bad.push(...sharedKeys(opts.blocks)) // Batch 31D: nothing is printed twice
-  if (!legacy) bad.push(...fillerLines(text)) // Batch 31F
+  if (!legacy) bad.push(...fillerLines(text), ...doubledPrices(text).map((p) => `price printed twice: ${p}`)) // Batch 31F
   return bad
 }

@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import { chromium } from '@playwright/test'
 import { divisionWeather } from '../lib/division.js'
 import { S, fmt } from '../strings.hi.js'
+import { boxRows } from '../lib/compose.js'
 import { skyGroup } from '../lib/weather.js'
 import { weatherPhrase } from '../lib/weatherLine.js'
 import { DRY_BELOW_MM } from '../../../src/lib/weather/rainVerdict.js'
@@ -91,7 +92,9 @@ const districtsDiffer = (model) => { const d = divisionWeather(model); return !!
 // model = the compose model (see run.mjs); only sections with data are included, the layout stays complete without them.
 export function cardData(model) {
   const m = model.mandi
-  const prices = (m && m.shown.length ? [...m.shown, ...(m.extra || [])].slice(0, MAX_ROWS) : []).map((it) => {
+  // Batch 31F: the new post's card shows the same rows and changes as the message (none for old prices, the week's on a Sunday)
+  const rows = !m || !m.shown.length ? [] : model.legacy ? [...m.shown, ...(m.extra || [])].slice(0, MAX_ROWS) : boxRows(model, MAX_ROWS).map((c) => ({ ...c, delta: c.move }))
+  const prices = rows.map((it) => {
     const dir = it.delta == null || it.delta === 0 ? 'flat' : it.delta > 0 ? 'up' : 'down'
     const arrow = dir === 'up' ? S.mandiArrowUp : dir === 'down' ? S.mandiArrowDown : ''
     return {
@@ -99,7 +102,7 @@ export function cardData(model) {
       change: dir === 'flat' ? '—' : `${arrow}${rupees(Math.abs(it.delta))}`,
     }
   })
-  const label = m && !m.isYesterday ? fmt(S.cardOldNote, { date: `${Number(m.date.slice(8))} ${S.months[Number(m.date.slice(5, 7)) - 1]}` }) : ''
+  const label = m && !m.isYesterday ? fmt(S.cardOldNote, { date: `${Number(m.date.slice(8))} ${S.months[Number(m.date.slice(5, 7)) - 1]}` }) : rows.some((c) => c.week) ? S.cardWeekNote : ''
   const fresh = !model.legacy && model.advice
   const { scheme, tip } = fresh ? newBoxes(model) : infoBoxes(model)
   const d = new Date(`${model.date}T00:00:00Z`)

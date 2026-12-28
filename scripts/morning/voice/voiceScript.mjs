@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { S, fmt } from '../strings.hi.js'
 import { weatherPhrase } from '../lib/weatherLine.js'
 import { divisionWeather } from '../lib/division.js'
-import { rainText } from '../lib/compose.js'
+import { rainText, boxRows } from '../lib/compose.js'
 import { levelIndex } from '../../../src/lib/weather/rainVerdict.js'
 import { toHindiWords, rupeesPerQuintal, rupees, degrees, percent, dayMonth, weekdayDate } from './hindiNumber.mjs'
 
@@ -114,8 +114,10 @@ function newScript(model) {
   const block = lead.filter((l) => !l.startsWith(sourceMark)).map((l) => (/[।?!]\s*$/.test(l) ? l : `${l}।`)).map((l) => l.replace(/;/g, ','))
   const crop = model.cropLine ? model.cropLine.text_hi : null
   const m = model.mandi
-  const prices = (n) => (m && m.shown.length ? [m.isYesterday ? S.voicePricesYesterday : fmt(S.voicePrices, { date: dayMonth(m.date) }),
-    ...m.shown.slice(0, n).map((c) => `${fmt(S.voicePrice, { crop: c.name, price: rupeesPerQuintal(c.price) })}${c.delta ? `, ${fmt(c.delta > 0 ? S.voiceChangeUp : S.voiceChangeDown, { delta: rupees(Math.abs(c.delta)) })}` : ''}।`)] : [])
+  // Batch 31F: the same rows as the price box: old prices are read without a change, a Sunday's change is the week's
+  const change = (c) => (!c.move ? '' : `, ${fmt(c.week ? (c.move > 0 ? S.voiceWeekUp : S.voiceWeekDown) : (c.move > 0 ? S.voiceChangeUp : S.voiceChangeDown), { delta: rupees(Math.abs(c.move)) })}`)
+  const prices = (n) => { const rows = boxRows(model, n); return rows.length ? [m.isYesterday ? S.voicePricesYesterday : fmt(S.voicePrices, { date: dayMonth(m.date) }),
+    ...rows.map((c) => `${fmt(S.voicePrice, { crop: c.name, price: rupeesPerQuintal(c.price) })}${change(c)}।`)] : [] }
   const opts = { dont: true, crop: true, crops: 3, block: block.length }
   const build = () => speakable([S.voiceHello, fmt(S.voiceToday, { date: weekdayDate(model.date) }), ...wx.map((l) => l.replace(/;/g, ',')), ...(opts.dont && dontLine ? [dontLine] : []),
     ...block.slice(0, opts.block), ...(opts.crop && crop ? [crop] : []), ...prices(opts.crops), CLOSING].join(' '))

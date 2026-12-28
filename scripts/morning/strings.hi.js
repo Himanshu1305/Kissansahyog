@@ -103,9 +103,6 @@ export const S = {
   kahawatFolk: 'लोक कहावत',
   kahawatBy: '— {who}',
   kahawatNotForecast: '(लोक कहावत, मौसम की भविष्यवाणी नहीं)',
-  recapMoveLine: '{crop}: ₹{price}, हफ़्ते भर में {arrow}₹{delta}',
-  recapSameLine: '{crop}: ₹{price}, हफ़्ते भर में लगभग वैसा ही',
-  recapPriceLine: '{crop}: ₹{price}',
   recapDeadline: '📌 {title}: {date} तक',
   recapFact: '🏛️ {text}',                                   // Batch 31F: one money or scheme fact, never only a title and an audience
   recapRemember: '👉 आने वाले हफ़्ते की तारीख़ें नोट कर लें।',
@@ -118,6 +115,8 @@ export const S = {
   boxLine: '▪️ {crop} ₹{price} · {n} मंडियों का औसत{change}',
   boxChange: ' · {arrow}₹{delta}',
   boxSame: ' · ▬',
+  boxWeekChange: ' · हफ़्ते भर में {arrow}₹{delta}',         // Batch 31F: Sunday
+  boxWeekSame: ' · हफ़्ते भर में वैसा ही',
   teaser: '👉 *कल:* {text}',
   teasers: {
     scheme: 'योजना और पैसे की एक काम की बात',
@@ -158,6 +157,8 @@ export const S = {
   voicePrice: '{crop}, {price}',
   voiceChangeUp: '{delta} ऊपर',
   voiceChangeDown: '{delta} नीचे',
+  voiceWeekUp: 'हफ़्ते भर में {delta} ऊपर',                 // Batch 31F: Sunday
+  voiceWeekDown: 'हफ़्ते भर में {delta} नीचे',
   // ---- aaj ka kaam
   workHeader: '🌾 *आज का काम*',
   workItem: '✅ {text}',
@@ -299,6 +300,7 @@ export const S = {
   cardDistrictHint: 'अपने गाँव का मौसम: kissansahyog.com/mausam',
   cardDistrictNone: 'जानकारी नहीं',
   cardDistrictSoon: 'कल-परसों बारिश',
+  cardWeekNote: '(बदलाव हफ़्ते भर का)',                  // Batch 31F: Sunday
   cardOldNote: '({date} के भाव)',                        // card note when the prices are older than yesterday
   cardNoData: 'आज के आँकड़े अभी नहीं आए',
 }

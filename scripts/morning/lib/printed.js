@@ -1,5 +1,7 @@
 // Batch 31D - nothing may appear twice in one post. Two data records that tell the same fact carry the same "topic".
 // keysOf: ids -> the set of those ids and their topics. printedBlocks: what each printed block shows. sharedKeys: the lint rule.
+// doubledPrices (Batch 31F): the same crop priced twice in one post.
+import { CROPS } from '../../../src/content/crops.js'
 const BANKS = ['moneyFacts', 'schemes', 'events', 'cropStage', 'gyaanFarm', 'savingTips', 'pests', 'kahawat']
 
 export function keysOf(ids, data) {
@@ -28,6 +30,19 @@ export function sharedKeys(blocks = []) {
     for (const k of new Set(b.keys)) {
       if (seen.has(k)) bad.push(`printed twice: ${k} (${seen.get(k)} and ${b.name})`)
       else seen.set(k, b.name)
+    }
+  }
+  return bad
+}
+
+// "<crop> ₹p", "<crop>: ₹p" or "<crop> ... ₹old ... ₹new" (the mandi-move line) -> the "<crop> ₹price" entries that appear twice
+export function doubledPrices(text) {
+  const seen = new Set(), bad = []
+  for (const { hi } of CROPS) {
+    for (const m of String(text).matchAll(new RegExp(`${hi}(?::)? ₹([\\d,]+)|${hi} [^\\n₹·]*₹[\\d,]+[^\\n₹·]*₹([\\d,]+)`, 'g'))) {
+      const key = `${hi} ₹${m[1] || m[2]}`
+      if (seen.has(key)) bad.push(key)
+      seen.add(key)
     }
   }
   return bad

@@ -50,7 +50,7 @@ test('headings are the exact founder text for all seven days (reviewed in-test d
 
 test('Sunday recap is still automatic (a full generate on a Sunday shows the recap heading)', async () => {
   const fx = loadFixture('normal', '2026-11-08')
-  const r = await generate({ date: '2026-11-08', data: loadData(OLD_DATA_DIR), loaders: { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }) }, nowIso: '2026-11-08T01:00:00Z', env: {} })
+  const r = await generate({ date: '2026-11-08', data: loadData(), loaders: { weather: async () => fx.weather, mandi: async () => ({ rows: fx.rows, flag: 'fixture' }) }, nowIso: '2026-11-08T01:00:00Z', env: {} }) // Batch 31F: the recap has no price lines, so it needs a date or a fact
   assert.equal(r.model.theme.kind, 'recap'); assert.ok(r.message.includes(S.themeRecap))
 })
 

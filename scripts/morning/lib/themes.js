@@ -110,12 +110,7 @@ const builders = {
   recap(date, ctx, used) {
     const lines = []
     const reminded = (s) => ctx.today === date && !!ctx.reminded?.has(s.id) // its reminder line is right below this block
-    if (ctx.today === date) {
-      for (const c of (ctx.mandi?.shown || []).slice(0, 3)) {
-        if (c.weekDelta == null) continue
-        lines.push(c.weekDelta === 0 ? fmt(S.recapSameLine, { crop: c.name, price: c.price.toLocaleString('en-IN') }) : fmt(S.recapMoveLine, { crop: c.name, price: c.price.toLocaleString('en-IN'), arrow: c.weekDelta > 0 ? S.mandiArrowUp : S.mandiArrowDown, delta: Math.abs(c.weekDelta) }))
-      }
-    }
+    // Batch 31F: no prices here; the week's change is on the price box line, so no price is printed twice
     const melas = melaItems(date, ctx.data, ctx.draft).filter((m) => m.days > 0 && m.days <= 7)
     for (const m of melas) lines.push(fmt(S.recapMelaLine, { title: m.title, days: m.days, date: human(m.from) }))
     const due = (ctx.data.schemes || []).filter((x) => ok(x, date, ctx.draft) && x.deadline && x.deadline >= date && daysBetween(date, x.deadline) <= 7 && !reminded(x))
