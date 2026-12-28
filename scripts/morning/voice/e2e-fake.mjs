@@ -9,6 +9,7 @@ import { isSpeakable } from './voiceScript.mjs'
 
 const SECRET = 'fake-secret-for-the-proof', KEY = 'sk_FAKE_ELEVENLABS_KEY'
 process.env.SUPABASE_URL = 'https://fake.invalid'; process.env.SUPABASE_ANON_KEY = 'fake-anon'; process.env.MORNING_POST_SECRET = SECRET; process.env.ELEVENLABS_API_KEY = KEY
+process.env.VOICE_PYTHON = 'edge-is-off-in-this-proof' // Batch 31E: no real Edge call; the fake ElevenLabs fallback answers
 
 const show = (v) => JSON.parse(JSON.stringify(v, (k, x) => (typeof x === 'string' && x.length > 120 ? `<${x.length} chars>` : x === SECRET ? '<secret hidden>' : x)))
 let storedScript = null, apiCalls = 0

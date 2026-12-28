@@ -127,13 +127,14 @@ test('--save end to end (fixtures + mocked global fetch): missing env refuses; w
     assert.equal(await main(['--fixtures', 'normal', '--no-image', '--save', '--out', out]), 1)
     process.env.SUPABASE_URL = 'https://x.test'; process.env.SUPABASE_ANON_KEY = 'anon'; process.env.MORNING_POST_SECRET = 'S3CR3T'
     const calls = []
+    process.env.VOICE_PYTHON = 'edge-is-off-in-tests' // Batch 31E: the free voice needs no key, so switch it off here (no real call)
     globalThis.fetch = mockFetch({ morning_post_context: { ok: true, yesterday: { poll_question_id: 'p01', poll_result_pct: 64 } }, morning_post_upsert: { ok: true } }, calls)
     assert.equal(await main(['--fixtures', 'normal', '--no-image', '--save', '--out', out]), 0)
     const up = calls.find((c) => c.name === 'morning_post_upsert')
     assert.ok(up.body.p_message.includes('कल 64% साथियों ने "सिंचाई हो गई" कहा'))
     globalThis.fetch = mockFetch({ morning_post_context: { ok: false, error: 'forbidden' }, morning_post_upsert: { ok: false, error: 'forbidden' } })
     assert.equal(await main(['--fixtures', 'normal', '--no-image', '--save', '--out', out]), 1)
-  } finally { console.log = log; console.error = errs; globalThis.fetch = keepFetch; for (const k of ['SUPABASE_URL', 'SUPABASE_ANON_KEY', 'MORNING_POST_SECRET']) { if (keep[k] === undefined) delete process.env[k]; else process.env[k] = keep[k] } }
+  } finally { console.log = log; console.error = errs; globalThis.fetch = keepFetch; for (const k of ['SUPABASE_URL', 'SUPABASE_ANON_KEY', 'MORNING_POST_SECRET', 'VOICE_PYTHON']) { if (keep[k] === undefined) delete process.env[k]; else process.env[k] = keep[k] } }
 })
 
 // ---------------------------------------------------------------- admin page: pure logic

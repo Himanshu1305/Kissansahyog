@@ -3,7 +3,8 @@
 //
 // Complete = the database holds a voice AND a video for today's IST date (migrations 0073 and 0074: morning_post_context returns
 // today.voice_sha256 and today.has_video; both are stored only after the message and card exist). Batch 17E added the video:
-// a post with a voice but no video is NOT complete, so the early tries keep trying. Anything unclear (error, timeout, no voice key,
+// a post with a voice but no video is NOT complete, so the early tries keep trying. Batch 31E: the free Edge voice needs no key, so
+// a voice is always expected, whichever provider made it. Anything unclear (error, timeout,
 // wrong answer, an old database that does not return has_video) means "not complete": fail OPEN, so a broken check can never
 // stop the post being made.
 // It only asks the database when the run is a scheduled try, or a manual run started with check_first ON.
@@ -25,7 +26,6 @@ export async function decide({ eventName, checkFirst = false, env = {}, now = ne
   const url = String(env.SUPABASE_URL || '').trim().replace(/\/+$/, '')
   const key = String(env.SUPABASE_ANON_KEY || '').trim()
   const secret = String(env.MORNING_POST_SECRET || '').trim()
-  if (!String(env.ELEVENLABS_API_KEY || '').trim()) return run('the voice is not set up (no ElevenLabs key), so the post cannot be complete.')
   if (!url || !key || !secret) return run('the database settings are missing, so the check was not possible.')
 
   const ctl = new AbortController()

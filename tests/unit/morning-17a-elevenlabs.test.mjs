@@ -12,6 +12,8 @@ import { generate, loadData } from '../../scripts/morning/lib/generate.js'
 import { loadFixture } from '../../scripts/morning/fixtures.js'
 
 const KEY = 'sk_FAKE_KEY_1234567890'
+// Batch 31E: Edge is tried first now; these tests are about the ElevenLabs fallback, so Edge always fails here (no real call).
+const edge = async () => ({ ok: false, reason: 'Edge off in this test' })
 const mp3Of = (kb = 60) => Buffer.alloc(kb * 1024, 1)
 const audio = (kb = 60, type = 'audio/mpeg') => ({ ok: true, status: 200, headers: { get: () => type }, arrayBuffer: async () => { const b = mp3Of(kb); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length) } })
 const status = (s) => ({ ok: s < 300, status: s, headers: { get: () => 'application/json' }, arrayBuffer: async () => new ArrayBuffer(0) })
@@ -82,7 +84,7 @@ function fakeWorld({ stored = null, voiceAnswer = { ok: true }, voiceStatus = 20
 
 test('voice step: makes voice.mp3, saves it with meta, never puts the key or secret in the report line', async () => {
   const d = dir(), f = fakeWorld()
-  const r = await makeVoice({ model: await model(), outDir: d, env: { ELEVENLABS_API_KEY: KEY }, save: SAVE, fetchImpl: f })
+  const r = await makeVoice({ edge, model: await model(), outDir: d, env: { ELEVENLABS_API_KEY: KEY }, save: SAVE, fetchImpl: f })
   assert.ok(existsSync(join(d, 'voice.mp3')) && existsSync(join(d, 'voice-script.txt')))
   assert.ok(r.line.includes('voice saved'))
   assert.equal(f.voiceBody.p_secret, SAVE.secret)
@@ -97,16 +99,16 @@ test('cost guard: same script already stored = no ElevenLabs call; different or 
   const { buildVoiceScript } = await import('../../scripts/morning/voice/voiceScript.mjs')
   const sha = buildVoiceScript(m).sha256
   const same = fakeWorld({ stored: sha })
-  const r1 = await makeVoice({ model: m, outDir: dir(), env: { ELEVENLABS_API_KEY: KEY }, save: SAVE, fetchImpl: same })
-  assert.ok(r1.line.includes('no new ElevenLabs call')); assert.ok(!same.log.some((u) => u.includes('elevenlabs')))
+  const r1 = await makeVoice({ edge, model: m, outDir: dir(), env: { ELEVENLABS_API_KEY: KEY }, save: SAVE, fetchImpl: same })
+  assert.ok(r1.line.includes('no new call')); assert.ok(!same.log.some((u) => u.includes('elevenlabs')))
   const other = fakeWorld({ stored: 'f'.repeat(64) })
-  await makeVoice({ model: m, outDir: dir(), env: { ELEVENLABS_API_KEY: KEY }, save: SAVE, fetchImpl: other })
+  await makeVoice({ edge, model: m, outDir: dir(), env: { ELEVENLABS_API_KEY: KEY }, save: SAVE, fetchImpl: other })
   assert.equal(other.log.filter((u) => u.includes('elevenlabs')).length, 1)
 })
 
 test('the post is never blocked: no key, --no-voice, API error, bad audio, migration 0073 missing', async () => {
   const m = await model()
-  const run = (o) => makeVoice({ model: m, outDir: dir(), save: SAVE, ...o })
+  const run = (o) => makeVoice({ edge, model: m, outDir: dir(), save: SAVE, ...o })
   assert.ok((await run({ env: {}, fetchImpl: fakeWorld() })).line.includes('no ELEVENLABS_API_KEY'))
   assert.ok((await run({ env: { ELEVENLABS_API_KEY: KEY }, noVoice: true, fetchImpl: fakeWorld() })).line.includes('--no-voice'))
   const err = fakeWorld(); const orig = err
@@ -120,7 +122,7 @@ test('the post is never blocked: no key, --no-voice, API error, bad audio, migra
 
 test('local run without --save and without --voice writes the script only and makes no call', async () => {
   const d = dir(); const f = fakeWorld()
-  const r = await makeVoice({ model: await model(), outDir: d, env: { ELEVENLABS_API_KEY: KEY }, callApi: false, fetchImpl: f })
+  const r = await makeVoice({ edge, model: await model(), outDir: d, env: { ELEVENLABS_API_KEY: KEY }, callApi: false, fetchImpl: f })
   assert.equal(f.log.length, 0); assert.ok(existsSync(join(d, 'voice-script.txt')) && !existsSync(join(d, 'voice.mp3'))); assert.ok(r.line.includes('voice-script.txt'))
 })
 

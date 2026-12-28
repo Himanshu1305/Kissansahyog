@@ -51,12 +51,13 @@ test('timeout -> false (the request is aborted)', async () => {
   assert.ok(Date.now() - t0 < 2000)
 })
 
-test('empty ELEVENLABS key -> false without calling the database', async () => {
+test('Batch 31E: no ElevenLabs key is fine - the check still asks, and any stored voice counts', async () => {
   for (const k of ['', undefined, '   ']) {
-    const f = counting(reply(200, { ok: true, today: { voice_sha256: 'abc' } }))
-    const r = await decide({ ...sched({ env: { ...ENV, ELEVENLABS_API_KEY: k } }), fetchImpl: f })
-    assert.equal(r.complete, false)
-    assert.equal(f.calls.length, 0)
+    const env = { ...ENV, ELEVENLABS_API_KEY: k }
+    const f = counting(reply(200, { ok: true, today: { voice_sha256: 'abc', has_video: true } }))
+    assert.equal((await decide({ ...sched({ env }), fetchImpl: f })).complete, true)
+    assert.equal(f.calls.length, 1)
+    assert.equal((await decide({ ...sched({ env }), fetchImpl: reply(200, { ok: true, today: { voice_sha256: null, has_video: false } }) })).complete, false)
   }
 })
 
