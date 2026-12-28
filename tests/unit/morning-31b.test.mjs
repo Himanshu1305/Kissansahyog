@@ -60,9 +60,9 @@ test('W: a missing humidity or cloud value means the rule does not fire', () => 
   assert.ok(!a.fired.includes('rust') && !a.fired.includes('aphid'))
 })
 
-test('W: the wording rotates over three variants; calm says there is no special risk', () => {
-  const texts = [0, 1, 2].map((n) => advise(model(addDays(JAN, n), { tmin: 8 })).risk)
-  assert.equal(new Set(texts).size, 3)
+test('W: the wording rotates over seven variants; calm keeps its record for the old post', () => {
+  const texts = [0, 1, 2, 3, 4, 5, 6].map((n) => advise(model(addDays(JAN, n), { tmin: 8 })).risk)
+  assert.equal(new Set(texts).size, 7)
   assert.equal(advise(model(JAN)).ruleId, 'calm'); assert.ok(advise(model(JAN)).risk.length > 10)
 })
 
@@ -76,9 +76,10 @@ test('W: no source means no "do not" line; unreviewed rules never post', () => {
 test('W: every rule text passes lint and keeps the block short', () => {
   for (const r of DATA.weatherAdvice) {
     assert.ok(r.id && r.trigger && r.source_name && r.last_checked, r.id)
-    assert.equal(r.risk_hi.length, 3, r.id); assert.equal(r.do_hi.length, r.id === 'calm' ? 0 : 3, r.id)
+    const n = r.id === 'calm' ? 3 : 7 // Batch 31F
+    assert.equal(r.risk_hi.length, n, r.id); assert.equal(r.do_hi.length, r.id === 'calm' ? 0 : n, r.id)
     for (const t of [...r.risk_hi, ...r.do_hi, ...r.dont_hi]) assert.deepEqual(lintWords(t), [], `${r.id}: ${t}`)
-    for (let v = 0; v < 3; v++) {
+    for (let v = 0; v < n; v++) {
       const block = weatherBlock({ ...model(JAN), advice: { ruleId: r.id, risk: r.risk_hi[v], do: r.do_hi[v], dont: r.dont_hi[v] || null, also: null, reminder: false } })
       assert.ok(block.length <= THRESHOLDS.blockMaxChars, `${r.id} ${block.length}`)
     }
