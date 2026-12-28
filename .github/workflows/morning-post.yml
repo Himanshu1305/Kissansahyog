@@ -8,8 +8,9 @@ name: Morning post
 # (the default branch) too, so the generator code must be on main (Batch 17A: merge release-17a into main AFTER migration 0073 and the site ship).
 # A failed scheduled run emails the repository owner through GitHub's own notifications (Settings > Notifications > Actions).
 # Secrets: SUPABASE_URL, SUPABASE_ANON_KEY (the PUBLIC anon key, never the service-role key), MORNING_POST_SECRET.
-# Voice note (17A): ELEVENLABS_API_KEY (a key restricted to Text to Speech only); optional ELEVENLABS_VOICE_ID (default is Raju) and ELEVENLABS_MODEL.
-#   Without the key, or when ElevenLabs fails, the message, card and poll are still saved and report.txt says why the voice is missing.
+# Voice note (31E): the free Microsoft Edge Hindi voices (Python package edge-tts, no key), a male or female one picked by the date.
+#   ElevenLabs is only an optional last resort, used while the secret ELEVENLABS_API_KEY exists (ELEVENLABS_VOICE_ID and ELEVENLABS_MODEL optional).
+#   When no voice can be made, the message, card and poll are still saved and report.txt says why.
 # Optional: RESEND_API_KEY + ALERT_EMAIL send one short "ready" e-mail; without them that step is skipped silently.
 
 on:
@@ -72,6 +73,13 @@ jobs:
         run: |
           command -v ffmpeg >/dev/null 2>&1 || sudo apt-get install -y ffmpeg
           ffmpeg -version | head -n 1
+
+      - name: Install the free Hindi voice (edge-tts)
+        if: steps.check.outputs.complete != 'true'
+        continue-on-error: true   # a failed install must not stop the post; the voice step says why
+        env:
+          PIP_BREAK_SYSTEM_PACKAGES: '1'   # ubuntu-latest's own python3 can refuse pip installs without this
+        run: python3 -m pip install --quiet --upgrade edge-tts
 
       - name: Make and save the morning post
         if: steps.check.outputs.complete != 'true'

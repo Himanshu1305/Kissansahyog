@@ -157,7 +157,14 @@ test('workflow: exactly one MORNING_CONTENT line, right after MORNING_DISTRICTS;
   assert.deepEqual(y.filter((l) => l.includes('cron:')), ["    - cron: '37 19 * * *'   # 01:07 IST", "    - cron: '47 20 * * *'   # 02:17 IST", "    - cron: '47 21 * * *'   # 03:17 IST", "    - cron: '37 22 * * *'   # 04:07 IST"])
   try { // against the Batch 20 merge, when the history is there: only that one line differs
     const before = crlf(execFileSync('git', ['show', 'b41e568:.github/workflows/morning-post.yml'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })).split('\n')
-    assert.deepEqual(y.filter((l, i) => i !== idx + 1), before)
+    // Batch 31E added one install step and reworded header comments; leave both out of the comparison
+    const code = (lines) => {
+      const out = lines.filter((l) => !l.startsWith('#'))
+      const s = out.findIndex((l) => l.includes('Install the free Hindi voice'))
+      if (s >= 0) out.splice(s, out.findIndex((l) => l.includes('Make and save the morning post')) - s)
+      return out
+    }
+    assert.deepEqual(code(y.filter((l, i) => i !== idx + 1)), code(before))
   } catch (e) { if (e.name === 'AssertionError') throw e }
 })
 
