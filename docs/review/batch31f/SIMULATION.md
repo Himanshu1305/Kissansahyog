@@ -1,0 +1,18 @@
+# Batch 31F - 34 posts, 2026-12-29 to 2027-01-31
+
+Made by `node scripts/morning/simulate.mjs --save before|after`, fully offline. **Weather, mandi prices and listings are invented test inputs**
+(the six rain fixtures plus "about 1 mm" and "about 6 mm", one per day in turn; a thin mandi day every 6th day, a missing one every 9th).
+Schemes, money facts, fairs, crop lines and advice are the real data files. BEFORE is the code on main when Batch 31F started.
+
+| number | BEFORE | AFTER |
+|---|---|---|
+| 1. Posts with a filler sentence | 17 |  |
+| 2. Posts with a rain or irrigation warning for under 5 mm | 4 |  |
+| 3. Posts where the same crop price is printed twice | 2 |  |
+| 4a. Highest repeats of one line in any 7 posts | 3 |  |
+| 4b. Consecutive pairs sharing 2 or more lines | 8 |  |
+| 5a. Posts under 600 characters | 0 |  |
+| 5b. Posts over 1,100 characters | 1 |  |
+| 5c. Posts over 1,400 characters | 0 |  |
+| 6. Posts with a mandi line from too few mandis | 3 |  |
+| 7. Posts with a mandi date older than yesterday | 7 |  |
