@@ -21,6 +21,7 @@
   "5b. Posts over 1,100 characters": 1,
   "5c. Posts over 1,400 characters": 0,
   "6. Posts with a mandi line from too few mandis": 0,
-  "7. Posts with a mandi date older than yesterday": 7
+  "7. Posts with a mandi date older than yesterday": 7,
+  "8. Posts whose price line carries a per-crop date (and prices so dated)": "3 (7)"
  }
 }
