@@ -21,6 +21,7 @@ import { buildAdvice, THRESHOLDS as ADVICE } from './advice.js'
 import { pickCropStage } from './cropStage.js'
 import { themeFor, repeats, NO_REPEAT_DAYS } from './themes.js'
 import { pickLead, MOVE, DEADLINE } from './lead.js'
+import { specialDayFor } from './specialDay.js'
 import { loadListings } from './nearby.js'
 import { pickSecond } from './secondBlock.js'
 import { keysOf, printedBlocks } from './printed.js'
@@ -57,6 +58,7 @@ export function loadData(dir = DATA_DIR) {
     // Batch 31: a data folder without these files (older test folders) simply has nothing for them
     weatherAdvice: opt('weather-advice.json'), cropStage: opt('crop-stage.json'), kahawat: opt('kahawat.json'), pests: opt('pest-signs.json'), gyaanFarm: opt('gyaan-farm.json'), savingTips: opt('saving-tips.json'),
     manualLeads: opt('manual-lead.json'), expert: opt('expert-advice.json'), places: opt('places.json'),
+    specialDays: opt('special-days.json'), // Batch 31NY
   }
 }
 
@@ -204,6 +206,11 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
     model.expert = expertFor(data.expert, date)
     for (const e of model.expert) shownItems.push({ id: `expert:${e.id}`, source: e.who })
 
+    model.specialDay = specialDayFor(date, data.specialDays, { draft })
+    if (model.specialDay) {
+      shownItems.push({ id: model.specialDay.id, source: model.specialDay.source_name })
+      if (model.specialDay.reviewed !== true) unreviewed.push(`special-day:${model.specialDay.id}`)
+    }
     model.schemes = data.schemes
     model.manualLeads = data.manualLeads
     model.lead = pickLead(model, { lintText: (t) => lintWords(t) })

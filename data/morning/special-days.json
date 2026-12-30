@@ -1,0 +1,4 @@
+[
+  {"id": "sd-2026-12-31", "date": "2026-12-31", "greet_hi": "🌅 साल का आख़िरी दिन है। आपकी मेहनत को प्रणाम।", "voice_hi": "साल का आख़िरी दिन है। आपकी मेहनत को प्रणाम।", "source_name": "founder", "source_url": "", "reviewed": true, "note": "wording approved by founder 2026-12-30"},
+  {"id": "sd-2027-01-01", "date": "2027-01-01", "greet_hi": "🎉 नया साल मुबारक! खेत में अच्छी फसल और घर में खुशहाली रहे।", "voice_hi": "नया साल मुबारक! खेत में अच्छी फसल और घर में खुशहाली रहे।", "lead": {"title_hi": "नए साल के पहले काम", "scheme_ids": ["pm-kisan-ekyc", "kcc-collateral", "solar-pump"]}, "source_name": "founder", "source_url": "", "reviewed": true, "note": "wording approved by founder 2026-12-30"}
+]
