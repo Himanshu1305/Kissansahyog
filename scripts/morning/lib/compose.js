@@ -163,6 +163,7 @@ export function linkFor(model) {
 export function render(model, opts) {
   const blocks = []
   const head = [S.greeting, dateLine(model.date, showTithi(model.tithi, model.festival) ? model.tithi : null)]
+  if (model.specialDay) head.push(model.specialDay.greet_hi) // Batch 31NY: never dropped for length
   if (model.festival) head.push(fmt(S.festival, { name: model.festival.name_hi }))
   if (model.pollYesterday) head.push(model.pollYesterday.label ? fmt(S.pollYesterday, { pct: model.pollYesterday.pct, answer: model.pollYesterday.label }) : fmt(S.pollYesterdayShort, { pct: model.pollYesterday.pct }))
   blocks.push(head.join('\n'))
