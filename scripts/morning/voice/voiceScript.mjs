@@ -116,7 +116,11 @@ function newScript(model) {
   const lead = model.lead && model.lead.type !== 'theme' ? model.lead.text_lines : model.theme ? model.theme.lines : []
   // source names are for reading, not for the ear; a semicolon becomes a pause
   const sourceMark = fmt(S.slotSchemeSource, { source: '' }).trim()
-  const block = lead.filter((l) => !l.startsWith(sourceMark)).map((l) => l.split(` ${sourceMark}`)[0]).map(noWebAddress).filter(Boolean).map((l) => (/[।?!]\s*$/.test(l) ? l : `${l}।`)).map((l) => l.replace(/;/g, ','))
+  const clean = (lines) => lines.filter((l) => !l.startsWith(sourceMark)).map((l) => l.split(` ${sourceMark}`)[0]).map(noWebAddress).filter(Boolean).map((l) => (/[।?!]\s*$/.test(l) ? l : `${l}।`)).map((l) => l.replace(/;/g, ','))
+  // Batch 31NY: the new year lead loses whole records, never half of one, and its app name is said as a word, not letter by letter
+  const newYear = model.lead?.type === 'newyear'
+  const block = newYear ? clean(lead).map((l) => l.split(S.voicePmKisanApp[0]).join(S.voicePmKisanApp[1])) : clean(lead)
+  const cuts = newYear ? model.lead.records.slice(1).reverse().map((r) => clean(r.lines).length) : block.slice(1).map(() => 1)
   const crop = model.cropLine ? model.cropLine.text_hi : null
   const m = model.mandi
   // Batch 31F: the same rows as the price box: old prices are read without a change, a Sunday's change is the week's
@@ -126,12 +130,12 @@ function newScript(model) {
     return [newest === addDays(model.date, -1) ? S.voicePricesYesterday : fmt(S.voicePrices, { date: dayMonth(newest) }),
       ...rows.map((c) => `${fmt(c.date < newest ? S.voicePriceDated : S.voicePrice, { crop: c.name, price: rupeesPerQuintal(c.price), date: dayMonth(c.date) })}${change(c)}।`)] }
   const opts = { dont: true, crop: true, crops: 3, block: block.length }
-  const build = () => speakable([S.voiceHello, fmt(S.voiceToday, { date: weekdayDate(model.date) }), ...wx.map((l) => l.replace(/;/g, ',')), ...(opts.dont && dontLine ? [dontLine] : []),
+  const build = () => speakable([S.voiceHello, fmt(S.voiceToday, { date: weekdayDate(model.date) }), ...(model.specialDay ? [model.specialDay.voice_hi] : []), ...wx.map((l) => l.replace(/;/g, ',')), ...(opts.dont && dontLine ? [dontLine] : []),
     ...block.slice(0, opts.block), ...(opts.crop && crop ? [crop] : []), ...prices(opts.crops), CLOSING].join(' '))
   let text = build()
   const dropped = []
   const steps = [['crop-line', () => { opts.crop = false }], ['dont', () => { opts.dont = false }], ['crop3', () => { opts.crops = 2 }],
-    ...block.slice(1).map(() => ['theme-line', () => { opts.block -= 1 }]), ['crop2', () => { opts.crops = 1 }]]
+    ...cuts.map((n) => ['theme-line', () => { opts.block -= n }]), ['crop2', () => { opts.crops = 1 }]]
   for (const [step, apply] of steps) {
     if (text.length <= VOICE_NEW_TARGET[1]) break
     apply(); dropped.push(step); text = build()

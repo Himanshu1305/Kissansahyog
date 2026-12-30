@@ -306,7 +306,7 @@ test('F: no two days in a row open the theme block alike; at least four weather 
   const all = await sim()
   for (let i = 1; i < all.length; i++) if (themeFirstLine(all[i])) assert.notEqual(themeFirstLine(all[i]), themeFirstLine(all[i - 1]), all[i].date)
   assert.ok(new Set(all.map((r) => r.model.advice.ruleId)).size >= 4)
-  assert.deepEqual([...new Set(all.map((r) => r.model.lead.type))].sort(), ['deadline', 'mandi', 'manual', 'theme', 'warning'])
+  assert.deepEqual([...new Set(all.map((r) => r.model.lead.type))].sort(), ['deadline', 'mandi', 'manual', 'newyear', 'theme', 'warning'])
   const themes = new Set(all.map((r) => r.model.theme?.kind))
   for (const t of ['scheme', 'mela', 'sawaal', 'gyaan', 'pest', 'kahawat', 'recap']) assert.ok(themes.has(t), t)
 })

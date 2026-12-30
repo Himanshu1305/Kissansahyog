@@ -153,6 +153,7 @@ export const S = {
   // ---- voice (new post)
   voiceMillimetre: ['मिमी', 'मिलीमीटर'],                 // Batch 31F: the short form as written -> as spoken
   voiceDecimal: 'दशमलव',
+  voicePmKisanApp: ['PM-Kisan', 'पी एम किसान'],         // Batch 31NY: the new year lead only
   voiceHello: 'सीताराम किसान भाइयो!',
   voiceToday: 'आज {date} है।',
   voiceRisk: 'ध्यान दें, {text}',
