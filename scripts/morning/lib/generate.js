@@ -20,7 +20,7 @@ import { BANNERS } from '../../../src/content/kamPani.js'
 import { buildAdvice, THRESHOLDS as ADVICE } from './advice.js'
 import { pickCropStage } from './cropStage.js'
 import { themeFor, repeats, NO_REPEAT_DAYS } from './themes.js'
-import { pickLead, MOVE, DEADLINE } from './lead.js'
+import { pickLead, trimNewYear, MOVE, DEADLINE } from './lead.js'
 import { specialDayFor } from './specialDay.js'
 import { loadListings } from './nearby.js'
 import { pickSecond } from './secondBlock.js'
@@ -223,8 +223,9 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
     // no reminder when that block already tells the same scheme
     model.reminders = model.lead.reminders.filter((r) => !inHead(r.id))
     // tomorrow's teaser: a manual lead is not announced; a deadline day is announced as one, not as the theme it will replace
-    const ahead = pickLead({ date: addDays(date, 1), schemes: data.schemes, manualLeads: data.manualLeads }, { lintText: (x) => lintWords(x) })
-    model.teaser = ahead.type === 'manual' ? null : ahead.type === 'deadline' ? fmt(S.teaserDeadline, { title: ahead.title }) : t.next ? S.teasers[t.next.kind] || null : null
+    const tomorrow = addDays(date, 1)
+    const ahead = pickLead({ date: tomorrow, schemes: data.schemes, manualLeads: data.manualLeads, specialDay: specialDayFor(tomorrow, data.specialDays, { draft }) }, { lintText: (x) => lintWords(x) })
+    model.teaser = ahead.type === 'manual' ? null : ahead.type === 'deadline' ? fmt(S.teaserDeadline, { title: ahead.title }) : ahead.type === 'newyear' ? ahead.title : t.next ? S.teasers[t.next.kind] || null : null
     if (model.lead.type === 'theme') {
       if (t.theme) { shownItems.push(...t.theme.shown); for (const id of t.theme.unreviewed) unreviewed.push(`${t.theme.kind}:${id}`) }
     } else shownItems.push(...(model.lead.items || []))
@@ -284,7 +285,16 @@ export async function generate({ date, draft = false, data, loaders, nowIso = nu
 
   const division = divisionWeather(model)
   notes.push(division ? `pala watch: ${division.pala ? 'ON' : 'off'} (lowest district minimum ${division.tmin}, spread ${division.spread})` : 'pala watch: unknown (no weather)')
-  const out = compose(model)
+  let out = compose(model)
+  // Batch 31NY: the new year lead gives up its last record while the post is above the target (two records at least)
+  while (model.lead?.type === 'newyear' && out.chars > TARGET_CHARS) {
+    const shorter = trimNewYear(model.lead)
+    if (!shorter) break
+    const gone = model.lead.items.at(-1).id
+    model.lead = shorter
+    out = compose(model)
+    notes.push(`new year lead: ${gone} left out, the post was above ${TARGET_CHARS} characters`)
+  }
   const violations = lint(out.text, { warning: !!officialWarning, expert: !!model.expert?.length, blocks: off ? [] : printedBlocks(model, out.opts, data) })
 
   const warn = draft && unreviewed.length ? `WARNING: --draft used ${unreviewed.length} UNREVIEWED item(s): ${unreviewed.join(', ')}. Do not post without checking them.` : null

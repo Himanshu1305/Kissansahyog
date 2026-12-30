@@ -39,6 +39,21 @@ export function quotableAnswer(q) {
   return two
 }
 
+// one scheme or money record as it is printed (the scheme theme, and the new year lead of Batch 31NY)
+export function schemeLines(it) {
+  const lines = []
+  if (it.lines_hi) lines.push(...it.lines_hi)
+  else {
+    lines.push(it.news_hi ? fmt(S.schemeNews, { title: it.title_hi, news: it.news_hi }) : it.title_hi)
+    if (it.who_hi) lines.push(fmt(S.schemeWho, { who: it.who_hi }))
+    if (it.action_hi) lines.push(it.action_hi)
+    if (it.deadline) lines.push(fmt(S.schemeNext, { date: human(it.deadline) }))
+    if (it.howto?.where_hi) lines.push(fmt(S.schemeApply, { where: it.howto.where_hi }))
+  }
+  lines.push(fmt(S.slotSchemeSource, { source: it.source_name }))
+  return lines
+}
+
 const builders = {
   scheme(date, ctx, used) {
     const { data, draft } = ctx
@@ -46,16 +61,7 @@ const builders = {
     const schemes = keyed('scheme', (data.schemes || []).filter((s) => ok(s, date, draft) && (!s.deadline || s.deadline >= date)))
     const it = leastRecent([...schemes, ...facts], used, date)
     if (!it) return null
-    const lines = []
-    if (it.lines_hi) lines.push(...it.lines_hi)
-    else {
-      lines.push(it.news_hi ? fmt(S.schemeNews, { title: it.title_hi, news: it.news_hi }) : it.title_hi)
-      if (it.who_hi) lines.push(fmt(S.schemeWho, { who: it.who_hi }))
-      if (it.action_hi) lines.push(it.action_hi)
-      if (it.deadline) lines.push(fmt(S.schemeNext, { date: human(it.deadline) }))
-      if (it.howto?.where_hi) lines.push(fmt(S.schemeApply, { where: it.howto.where_hi }))
-    }
-    lines.push(fmt(S.slotSchemeSource, { source: it.source_name }))
+    const lines = schemeLines(it)
     return { title: S.themeScheme, lines, linkKey: it.lines_hi && it.id === 'm01' ? 'msp' : 'scheme', items: [it] }
   },
   mela(date, ctx) {

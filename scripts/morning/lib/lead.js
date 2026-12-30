@@ -1,13 +1,15 @@
-// Batch 31 (Part B2) - what leads the post. First match wins: 0 manual lead, 1 official warning, 2 scheme deadline, 3 real mandi
-// move, 4 the weekday theme. Pure: everything comes in through the model; the reason log goes to report.txt.
+// Batch 31 (Part B2) - what leads the post. First match wins: 0 manual lead, 1 official warning, 2 scheme deadline, then (Batch 31NY,
+// only on a special day that has one) the new year first tasks, 3 real mandi move, 4 the weekday theme. Pure: everything comes in through the model; the reason log goes to report.txt.
 import { S, fmt } from '../strings.hi.js'
 import { daysBetween } from './ist.js'
 import { hasStaleDeadline, approvalExpired } from './freshness.js'
+import { ok, schemeLines } from './themes.js'
 
 export const MOVE = { pct: 3, rupees: 75, minCommon: 3 }
 // A scheme deadline LEADS only on these days-left; on the other days of the window it is one reminder line under the day's block.
 export const DEADLINE = { leadDays: [14, 7, 5, 3, 2, 1, 0], windowDays: 14, maxReminders: 2 }
 export const MANUAL_MAX_LINES = 3
+export const NEW_YEAR = { min: 2, max: 3 }
 const ROUTES = ['/', '/mausam', '/msp', '/yojana', '/kisan-mela', '/sawaal', '/browse', '/pashupalan', '/post']
 
 const human = (iso) => fmt(S.dataDateLabel, { d: Number(iso.slice(8)), m: S.months[Number(iso.slice(5, 7)) - 1] })
@@ -31,6 +33,21 @@ export function mandiMove(mandi) {
   const hits = (mandi?.shown || []).filter((c) => c.delta != null && c.common >= MOVE.minCommon && Math.abs(c.delta) >= MOVE.rupees && Math.abs(c.pct) >= MOVE.pct)
   hits.sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct))
   return hits[0] || null
+}
+
+// Batch 31NY: the records a special day names, only verified ones with news and an action whose window covers the day
+function newYearRecords(model) {
+  const ids = model.specialDay?.lead?.scheme_ids || []
+  return ids.map((id) => (model.schemes || []).find((s) => s.id === id))
+    .filter((s) => s && s.news_hi && s.action_hi && ok(s, model.date, false) && (!s.deadline || s.deadline >= model.date))
+    .slice(0, NEW_YEAR.max)
+    .map((s) => ({ id: s.id, source: s.source_name, lines: schemeLines(s) }))
+}
+const newYearText = (title, records) => ({ text_lines: [title, ...records.flatMap((r) => r.lines)], title, records, items: records.map(({ id, source }) => ({ id, source })) })
+// -> the lead with its last record left out, or null when it may not get shorter
+export function trimNewYear(lead) {
+  if (lead.records.length <= NEW_YEAR.min) return null
+  return { ...lead, ...newYearText(lead.title, lead.records.slice(0, -1)) }
 }
 
 // verified scheme dates from today to DEADLINE.windowDays away, the nearest first
@@ -90,6 +107,17 @@ export function pickLead(model, { lintText = null } = {}) {
     return done('deadline', lines, 'scheme', { title: s.title_hi, items: [{ id: s.id, source: s.source_name }] })
   }
   log.push(`deadline: no verified scheme date ${DEADLINE.leadDays.join(', ')} days away`)
+
+  const special = model.specialDay?.lead
+  if (special) {
+    const records = newYearRecords(model)
+    if (records.length >= NEW_YEAR.min) {
+      log.push(`new year lead: ${records.map((r) => r.id).join(', ')}`)
+      const { text_lines, ...extra } = newYearText(special.title_hi, records)
+      return done('newyear', text_lines, 'scheme', extra)
+    }
+    log.push(`new year lead: only ${records.length} record(s) qualify, not built`)
+  }
 
   // Batch 31F: an old price move is not today's news, so only crops priced on the newest day, and only when that day is yesterday
   const move = mandiMove(!model.mandi || model.mandi.isYesterday === false ? null : { shown: model.mandi.shown.filter((c) => !model.mandi.date || c.date === model.mandi.date) })
