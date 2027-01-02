@@ -17,6 +17,8 @@ import OfflineStamp from '../components/OfflineStamp'
 import OfflineNotice from '../components/OfflineNotice'
 import { useOfflineInfo } from '../lib/offline/useOffline'
 import SearchBar from '../components/SearchBar'
+import { BlockedSellersList } from '../components/BlockSeller'
+import { useBlockedSellers } from '../lib/listings/useBlockedSellers'
 import GuideHelpButton from '../features/guide/GuideHelpButton.jsx'
 
 // Browse nearby active listings. Public — no login needed to look (Batch1 item 3A);
@@ -110,6 +112,7 @@ export default function Browse() {
   // picked). A logged-in user's stored profile coordinates arrive as a 'saved' location. With
   // no location the prompt card is shown instead of results — never a default place.
   const { location, center } = useUserLocation()
+  const blocked = useBlockedSellers() // unblocking below brings the listings back at once (the lists are read again)
   const lat = center?.latitude ?? null, lon = center?.longitude ?? null
 
   // Popular teasers, filtered to the selected category (Batch1 item 3).
@@ -117,7 +120,7 @@ export default function Browse() {
     let alive = true
     fetchTopViewed({ limit: 12, category }).then((v) => alive && setTopViewed(v)).catch(() => {})
     return () => { alive = false }
-  }, [category])
+  }, [category, blocked])
 
   const load = useCallback(async () => {
     if (lat == null || lon == null) { setRows([]); setLoading(false); return }
@@ -139,7 +142,7 @@ export default function Browse() {
 
   useEffect(() => {
     load()
-  }, [load])
+  }, [load, blocked])
 
   const chip = (active) =>
     `rounded-full px-3 py-1 text-sm font-semibold border ${
@@ -349,6 +352,8 @@ export default function Browse() {
           ))}
         </div>
       )}
+
+      <BlockedSellersList className="mt-6" />
     </Screen>
   )
 }

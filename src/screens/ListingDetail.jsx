@@ -10,6 +10,9 @@ import WhatsAppShareButton from '../components/WhatsAppShareButton'
 import ContactActions from '../components/ContactActions'
 import AvailabilityCalendar from '../components/AvailabilityCalendar'
 import ReportButton from '../components/ReportButton'
+import { BlockSellerButton, BlockedNotice } from '../components/BlockSeller'
+import { useBlockedSellers } from '../lib/listings/useBlockedSellers'
+import { isBlocked } from '../lib/listings/blockedSellers'
 import SponsoredBadge from '../components/SponsoredBadge'
 import RelatedBoxes from '../components/RelatedBoxes'
 import DisclaimerBanner from '../components/DisclaimerBanner'
@@ -34,6 +37,7 @@ export default function ListingDetail() {
   const { user } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
+  const blocked = useBlockedSellers()
   // Screen's back arrow: real history when in-app, else fall back to browse (direct/shared link).
   const onBack = () => goBack(navigate, location, '/browse')
 
@@ -81,6 +85,16 @@ export default function ListingDetail() {
     return (
       <Screen title={t('detail_title')} onBack={onBack}>
         {listOffline.failed ? <OfflineNotice ageMs={listOffline.tooOld ? listOffline.ageMs : null} className="my-6" /> : <p className="py-12 text-center text-stone-500">{t('listing_not_found')}</p>}
+      </Screen>
+    )
+
+  const isOwn = !!user && user.id === listing.user_id
+  // App 0.1.5: a blocked person's listing (shared link, or right after blocking) shows only this. Admins still see it.
+  if (!isOwn && !user?.is_admin && isBlocked(listing.user_id, blocked))
+    return (
+      <Screen title={t('detail_title')} onBack={onBack}>
+        <Seo noindex path={`/listing/${listing.id}`} />
+        <BlockedNotice userId={listing.user_id} onBrowse={() => navigate(`/browse?cat=${listing.category}`)} />
       </Screen>
     )
 
@@ -249,8 +263,9 @@ export default function ListingDetail() {
       />
 
       {/* Report / complaint (§Phase 4) */}
-      <div className="mt-5 flex justify-center">
-        <ReportButton targetType="listing" targetId={listing.id} listingId={listing.id} />
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
+        <ReportButton targetType="listing" targetId={listing.id} listingId={listing.id} className="min-h-[44px]" />
+        {!isOwn && !user?.is_admin && <BlockSellerButton listing={listing} />}
       </div>
 
       <RelatedBoxes page="listing" />

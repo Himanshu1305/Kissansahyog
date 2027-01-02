@@ -6,6 +6,7 @@
 import { MANDI_TO_MSP } from '../msp/mspApi'
 import { weatherInfo } from '../weather/weatherApi'
 import { isImdAlert } from '../weather/rainAlert'
+import { rainVerdict } from '../weather/rainVerdict.js'
 import { tickerRows } from '../mandi/tickerRows.js'
 import { marketLabel } from '../mandi/marketNames.js'
 import { priceStaleness, ddmm } from '../mandi/staleness.js'
@@ -47,11 +48,18 @@ export function getTodayForFarmer({ weather, mandi, msp, alert, t }) {
     ? `${t('tf_rain_tomorrow')} (${alert.perDay?.[0] ?? alert.max48 ?? 0} ${t('mm_unit')})`
     : t('tf_rain_none')
 
-  // advice: reuse the IMD thresholds already in rainAlert.
+  // advice: rain within 48 h first (rainAlert); otherwise the SAME spray / harvest verdict as the Weather page (rainVerdict:
+  // wind and rain). App 0.1.5: it used to say "a good day for spraying" whenever no rain was coming, also on a windy day.
+  // No forecast (not loaded, none, over 24 h old): no claim about the day.
+  const known = !expired && (weather?.hourly?.length || weather?.daily?.length)
+  const v = known ? rainVerdict({ hourly: weather.hourly, daily: weather.daily }) : null
+  const word = { ok: 'aw_ok', caution: 'aw_caution', stop: 'aw_stop' }
   let advice
   if (alert && isImdAlert(alert.level)) advice = t('tf_advice_heavy')
   else if (alert) advice = t('tf_advice_rain_soon')
-  else advice = t('tf_advice_clear')
+  else if (!v) advice = t('tf_advice_check')
+  else if (v.spray.status === 'ok' && v.harvest.status === 'ok') advice = t('tf_advice_clear')
+  else advice = `${t('aw_spray')}: ${t(word[v.spray.status])} · ${t('aw_harvest')}: ${t(word[v.harvest.status])}`
 
   // priceLine: top crop with mandi + MSP, "गेहूं ₹2,580 · MSP ₹2,585 से ₹5 नीचे"
   let priceLine = null
@@ -65,9 +73,8 @@ export function getTodayForFarmer({ weather, mandi, msp, alert, t }) {
     const diff = crop.mp - crop.sp
     priceTone = diff >= 0 ? 'above' : 'below'
     const gap = rs(Math.abs(diff))
-    // "गेहूं ₹2,580 · MSP ₹2,585 से ₹5 नीचे" — t() has no interpolation, so
-    // assemble from word keys + numbers.
-    const mspPart = `MSP ${rs(crop.sp)} ${t('tf_from')} ${gap} ${t(priceTone === 'above' ? 'tf_above_word' : 'tf_below_word')}`
+    // "MSP ₹2,585 से ₹5 नीचे" / "₹5 below MSP ₹2,585": the word order differs, so each language has its own template.
+    const mspPart = t(priceTone === 'above' ? 'tf_msp_above' : 'tf_msp_below').replace('{msp}', `MSP ${rs(crop.sp)}`).replace('{gap}', gap)
     priceValue = `${t(crop.labelKey)} ${rs(crop.mp)}`
     priceNote = `${marketLabel(crop.row.market, crop.row.district, t)} · ${mspPart}`
     priceLine = `${priceValue} · ${mspPart}`

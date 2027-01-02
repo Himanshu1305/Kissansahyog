@@ -5,6 +5,8 @@
 import { supabase } from '../supabaseClient'
 import { expandQuery } from '../../content/searchSynonyms'
 import { CATEGORY_META } from '../listings/catalog'
+import { getBlocked, hideBlocked } from '../listings/blockedSellers.js'
+import { datesOver } from '../listings/listingDates.js'
 
 // Popular-search chip VALUES. ASCII only — this is a src/lib file (NOT a sanctioned
 // Devanagari location); the screen resolves these to display labels via synonyms/t().
@@ -60,6 +62,17 @@ function mapListing(row) {
   }
 }
 
+// App 0.1.5: search leaves out the same listings as Browse. The RPC does not return the poster or the end date, so they are
+// read from the public table (which also drops expired rows). If that read fails: the last-date rule alone, and nothing at all
+// when somebody is blocked (a blocked person must not come back through search).
+async function showableResults(rows) {
+  if (!rows.length) return rows
+  const { data, error } = await supabase.from('listings').select('id,user_id,expires_at').in('id', rows.map((r) => r.id))
+  if (error || !data) return getBlocked().length ? [] : rows.filter((r) => !datesOver(r))
+  const byId = new Map(data.map((r) => [r.id, r]))
+  return hideBlocked(rows.filter((r) => byId.has(r.id)).map((r) => ({ ...r, ...byId.get(r.id) }))).filter((r) => !datesOver(r))
+}
+
 // Run a full search. Returns { groups: { [type]: items[] }, total }.
 export async function searchAll(query) {
   const q = String(query || '').trim()
@@ -79,7 +92,7 @@ export async function searchAll(query) {
   try {
     const { data, error } = await supabase.rpc('search_listings', { p_query: q, p_limit: 24 })
     if (!error && Array.isArray(data)) {
-      for (const row of data) scored.push(mapListing(row))
+      for (const row of await showableResults(data)) scored.push(mapListing(row))
     }
   } catch { /* ignore live-listing failures */ }
 

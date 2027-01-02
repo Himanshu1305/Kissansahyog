@@ -62,6 +62,24 @@ export function withListingDates(details, category, form) {
 const s = (key, lang) => strings[key]?.[lang] ?? strings[key]?.hi ?? key
 const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '')
 
+// App 0.1.5 - has the listing's last date passed? Public lists leave such a listing out (never deleted; the seller still sees
+// it in "My listings"). A listing renewed AFTER its last date stays visible: the seller said it is still on, so only the old
+// dates are dropped. Renewing sets expires_at to 30 days ahead, so expires_at - 30 days = the day the seller last confirmed it.
+const DAY_MS = 86400000
+const lastDay = (listing) => listingDateParts(listing)?.to || null
+const renewedAfter = (listing, to) => {
+  const end = Date.parse(listing.expires_at)
+  return Number.isFinite(end) && todayIst(new Date(end - 30 * DAY_MS)) > to
+}
+export function datesOver(listing, now = new Date()) {
+  const to = lastDay(listing)
+  return !!to && to < todayIst(now) && !renewedAfter(listing, to)
+}
+const datesStale = (listing, now) => {
+  const to = lastDay(listing)
+  return !!to && to < todayIst(now) && renewedAfter(listing, to)
+}
+
 // What a listing says about its dates, or null (nothing to show; old listings without dates).
 //   { kind: 'offer' | 'requirement', now: true }          — old equipment "available now"
 //   { kind, from, to }                                     — from and/or to (ISO days)
@@ -92,7 +110,7 @@ export function formatDatesValue(parts, lang = 'hi', now = new Date()) {
 // One row for the detail page / summaries: { label: 'उपलब्ध' | 'चाहिए' | 'उपलब्धता', value, dates: true }.
 export function datesRow(listing, lang = 'hi', now = new Date()) {
   const parts = listingDateParts(listing)
-  if (!parts) return null
+  if (!parts || datesStale(listing, now)) return null
   const label = parts.now ? s('field_availability', lang) : s(parts.kind === 'requirement' ? 'dates_label_req' : 'dates_label_offer', lang)
   return { label, value: formatDatesValue(parts, lang, now), dates: true }
 }

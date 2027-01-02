@@ -3,10 +3,15 @@
 // directly, pre-filtered by a bounding box, then refined by exact Haversine.
 import { supabase } from '../supabaseClient'
 import { toAppError } from '../errors'
+import { hideBlocked } from './blockedSellers.js'
+import { datesOver } from './listingDates.js'
 import {
   boundingBox, haversineKm, RADIUS_KM, FALLBACK_RADIUS_KM, WIDE_RADIUS_KM,
   WIDE_ELIGIBLE_CATEGORIES, partitionByRadius,
 } from '../distance'
+
+// App 0.1.5: what the public lists leave out - people this phone has blocked, and listings whose last date has passed.
+const showable = (rows) => hideBlocked(rows).filter((r) => !datesOver(r))
 
 // --- lookups (cached in-memory for the session) ---
 let cropsCache = null
@@ -144,7 +149,7 @@ export async function fetchNearby({ category, listingType = null, center, sort =
   const { data, error } = await q
   if (error) throw toAppError(error)
 
-  const withDistance = (data || []).map((row) => ({
+  const withDistance = showable(data).map((row) => ({
     ...row,
     distanceKm: haversineKm(center.latitude, center.longitude, row.latitude, row.longitude),
   }))
@@ -179,7 +184,7 @@ export async function fetchNearbyRows({ category, center }) {
     .gte('longitude', box.minLon)
     .lte('longitude', box.maxLon)
   if (error) throw toAppError(error)
-  return (data || []).map((row) => ({
+  return showable(data).map((row) => ({
     ...row,
     distanceKm: haversineKm(center.latitude, center.longitude, row.latitude, row.longitude),
   }))
@@ -194,14 +199,14 @@ export async function fetchNearbyRows({ category, center }) {
 export async function fetchRecentListings(limit = 12) {
   const { data, error } = await supabase
     .from('listings')
-    .select('id,listing_type,category,pincode,details,created_at,listing_source,is_test_data,is_sponsored')
+    .select('id,user_id,listing_type,category,pincode,details,created_at,expires_at,listing_source,is_test_data,is_sponsored')
     .eq('status', 'active')
     .eq('is_available', true) // Phase 3e: hide owner-marked-unavailable listings
     .gt('expires_at', new Date().toISOString())
     .order('created_at', { ascending: false })
     .limit(limit)
   if (error) throw toAppError(error)
-  const rows = data || []
+  const rows = showable(data)
 
   const pins = [...new Set(rows.map((r) => r.pincode).filter(Boolean))]
   let placeByPin = {}
@@ -231,7 +236,7 @@ export async function fetchRecentListings(limit = 12) {
 export async function fetchHomeFeed({ center = null, limit = 8, pool = 40, category = null } = {}) {
   let query = supabase
     .from('listings')
-    .select('id,listing_type,category,pincode,village_town:village_name,latitude,longitude,geocoding_status,details,created_at,listing_source,is_test_data,wide_visibility,is_sponsored')
+    .select('id,user_id,listing_type,category,pincode,village_town:village_name,latitude,longitude,geocoding_status,details,created_at,expires_at,listing_source,is_test_data,wide_visibility,is_sponsored')
     .eq('status', 'active')
     .eq('is_available', true) // Phase 3e: hide owner-marked-unavailable listings
     .gt('expires_at', new Date().toISOString())
@@ -240,7 +245,7 @@ export async function fetchHomeFeed({ center = null, limit = 8, pool = 40, categ
     .order('created_at', { ascending: false })
     .limit(pool)
   if (error) throw toAppError(error)
-  const rows = data || []
+  const rows = showable(data)
 
   // District for the display label only (from the listing's pincode, if any).
   const pins = [...new Set(rows.map((r) => r.pincode).filter(Boolean))]
@@ -428,7 +433,7 @@ export async function incrementListingView(listingId) {
 export async function fetchTopViewed({ limit = 6, category = null } = {}) {
   let q = supabase
     .from('listings')
-    .select('id,listing_type,category,pincode,village_town:village_name,latitude,longitude,details,created_at,listing_source,is_sponsored,view_count')
+    .select('id,user_id,listing_type,category,pincode,village_town:village_name,latitude,longitude,details,created_at,expires_at,listing_source,is_sponsored,view_count')
     .eq('status', 'active')
     .gt('view_count', 0)
   if (category) q = q.eq('category', category)
@@ -436,7 +441,7 @@ export async function fetchTopViewed({ limit = 6, category = null } = {}) {
     .order('view_count', { ascending: false })
     .limit(limit)
   if (error) return []
-  return data || []
+  return showable(data)
 }
 
 export async function getAvailabilityNudges(actorId) {

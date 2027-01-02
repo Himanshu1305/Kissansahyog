@@ -31,9 +31,9 @@ test('the tile uses the strip row, not the cheapest first row', () => {
 
 test('MSP gap is computed on the shown price (above and below)', () => {
   const up = run('en', { rows: ROWS, date: isoDaysAgo(0) })
-  assert.equal(up.priceTone, 'above'); assert.match(up.priceNote, /MSP ₹2,585 is ₹115 above/)
+  assert.equal(up.priceTone, 'above'); assert.match(up.priceNote, /₹115 above MSP ₹2,585$/)
   const low = run('en', { rows: [row('Wheat', 'Sagar APMC', 2500)], date: isoDaysAgo(0) })
-  assert.equal(low.priceTone, 'below'); assert.match(low.priceNote, /₹85 below/)
+  assert.equal(low.priceTone, 'below'); assert.match(low.priceNote, /₹85 below MSP ₹2,585$/)
 })
 
 test('wheat missing -> soybean; both missing -> no tile; no MSP -> no tile', () => {
@@ -55,7 +55,7 @@ test('caption: today / yesterday / older, with dd/mm', () => {
 })
 
 test('every string the tile uses has hi and en', () => {
-  for (const k of ['tf_price_cap', 'tf_from', 'tf_above_word', 'tf_below_word', 'hl_crop_wheat', 'hl_crop_soybean', 'mandi_price_yesterday', 'mandi_price_older', 'home_msp_link']) {
+  for (const k of ['tf_price_cap', 'tf_msp_above', 'tf_msp_below', 'hl_crop_wheat', 'hl_crop_soybean', 'mandi_price_yesterday', 'mandi_price_older', 'home_msp_link']) {
     assert.ok(strings[k]?.hi && strings[k]?.en, k)
   }
 })

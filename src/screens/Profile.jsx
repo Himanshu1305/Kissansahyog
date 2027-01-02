@@ -9,6 +9,7 @@ import { getMyListings } from '../lib/listings/listingsApi'
 import { CATEGORY_META, CATEGORIES } from '../lib/listings/catalog'
 import { CatIcon } from '../components/CatIcon'
 import WhatsAppChannelCard from '../components/WhatsAppChannelCard'
+import { BlockedSellersList } from '../components/BlockSeller'
 
 // Authenticated user profile: edit info, listings summary, account management.
 export default function Profile() {
@@ -209,6 +210,9 @@ export default function Profile() {
           </button>
         </section>
       )}
+
+      {/* App 0.1.5 - blocked sellers, with Unblock (only when there are any). */}
+      <BlockedSellersList className="mb-6" />
 
       {/* 3c — account management */}
       <section className="mb-6">

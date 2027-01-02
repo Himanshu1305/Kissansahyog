@@ -51,8 +51,8 @@ export const privacyPolicy = [
   },
   {
     title: { hi: 'आपके फ़ोन में क्या रहता है', en: 'What stays on your phone' },
-    hi: 'आपका लॉगिन, चुनी हुई जगह और भाषा। ऐप मंडी भाव, मौसम और लिस्टिंग जैसी सार्वजनिक जानकारी की एक छोटी कॉपी भी रखता है, ताकि नेटवर्क न होने पर वह दिखे। लॉगआउट करने पर लॉगिन हट जाता है और ऐप हटाने पर यह सब हट जाता है।',
-    en: 'Your login, chosen place and language. The app also keeps a small copy of public information, such as mandi prices, weather and listings, so it can be shown without a network. Logging out removes the login, and uninstalling the app removes all of it.',
+    hi: 'आपका लॉगिन, चुनी हुई जगह, भाषा और जिन लोगों को आपने ब्लॉक किया है उनकी सूची। ऐप मंडी भाव, मौसम और लिस्टिंग जैसी सार्वजनिक जानकारी की एक छोटी कॉपी भी रखता है, ताकि नेटवर्क न होने पर वह दिखे। लॉगआउट करने पर लॉगिन हट जाता है और ऐप हटाने पर यह सब हट जाता है।',
+    en: 'Your login, chosen place, language, and the list of people you have blocked. The app also keeps a small copy of public information, such as mandi prices, weather and listings, so it can be shown without a network. Logging out removes the login, and uninstalling the app removes all of it.',
   },
   {
     title: { hi: 'हम क्या नहीं करते', en: 'What we do not do' },

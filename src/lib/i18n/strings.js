@@ -1102,6 +1102,7 @@ export const strings = {
   // Batch 34 - admin follow-ups, and the owner's own renew / photo buttons
   mine_renew: { hi: '✅ 30 दिन और चालू रखें', en: '✅ Keep for 30 more days' },
   mine_renew_done: { hi: 'लिस्टिंग 30 दिन के लिए चालू है।', en: 'Your listing is live for 30 more days.' },
+  mine_dates_over: { hi: 'आपकी दी हुई आख़िरी तारीख़ निकल गई है, इसलिए यह लिस्टिंग अब दूसरों को नहीं दिख रही। चालू रखने के लिए नई तारीख़ के साथ दोबारा पोस्ट करें।', en: 'The last date you gave has passed, so others no longer see this listing. To keep it on, post it again with new dates.' },
   mine_photo: { hi: '📷 फ़ोटो जोड़ें', en: '📷 Add photos' },
   mine_photo_done: { hi: 'फ़ोटो जुड़ गई।', en: 'Photo added.' },
   browse_cat_change: { hi: 'बदलें', en: 'Change' },
@@ -1464,9 +1465,9 @@ export const strings = {
   tf_advice_heavy: { hi: 'भारी बारिश की चेतावनी — छिड़काव और कटाई बारिश रुकने के बाद करें', en: 'Heavy-rain warning — spray and harvest after the rain stops' },
   tf_advice_rain_soon: { hi: 'आज कटाई पूरी करें, अनाज खुले में न छोड़ें', en: 'Finish harvest today; do not leave grain in the open' },
   tf_advice_clear: { hi: 'छिड़काव और कटाई के लिए अच्छा दिन', en: 'A good day for spraying and harvest' },
-  tf_from: { hi: 'से', en: 'is' },
-  tf_above_word: { hi: 'ऊपर', en: 'above' },
-  tf_below_word: { hi: 'नीचे', en: 'below' },
+  tf_advice_check: { hi: 'छिड़काव और कटाई से पहले मौसम देखें', en: 'Check the weather before spraying or harvest' },
+  tf_msp_above: { hi: '{msp} से {gap} ऊपर', en: '{gap} above {msp}' },
+  tf_msp_below: { hi: '{msp} से {gap} नीचे', en: '{gap} below {msp}' },
   cta_need: { hi: 'मुझे कुछ चाहिए', en: 'I need something' },
   cta_need_sub: { hi: 'खोजें, संपर्क करें, किराये पर लें', en: 'Search, connect, rent' },
   cta_have: { hi: 'मेरे पास कुछ है', en: 'I have something' },
@@ -2183,6 +2184,19 @@ export const strings = {
   err_report_rate_limited: { hi: 'आपने बहुत शिकायतें भेज दीं — थोड़ी देर बाद फिर कोशिश करें।', en: 'Too many reports — please try again later.' },
   err_report_failed: { hi: 'शिकायत भेजने में समस्या — फिर कोशिश करें।', en: 'Could not send the complaint — please try again.' },
 
+  // --- App 0.1.5: block a seller (kept on this phone only) ---
+  block_seller: { hi: 'इस विक्रेता को ब्लॉक करें', en: 'Block this seller' },
+  block_person: { hi: 'इस व्यक्ति को ब्लॉक करें', en: 'Block this person' },
+  block_intro: { hi: 'इनकी सभी लिस्टिंग इस फ़ोन पर दिखना बंद हो जाएँगी। उन्हें इसकी सूचना नहीं जाएगी। आप बाद में अनब्लॉक कर सकते हैं।', en: 'All their listings will stop showing on this phone. They are not told. You can unblock them later.' },
+  block_yes: { hi: 'हाँ, ब्लॉक करें', en: 'Yes, block' },
+  block_done_title: { hi: 'आपने इन्हें ब्लॉक किया है', en: 'You have blocked this person' },
+  block_done_text: { hi: 'इनकी लिस्टिंग इस फ़ोन पर नहीं दिखेंगी।', en: 'Their listings will not show on this phone.' },
+  block_see_others: { hi: 'दूसरी लिस्टिंग देखें', en: 'See other listings' },
+  block_undo: { hi: 'अनब्लॉक करें', en: 'Unblock' },
+  block_list_title: { hi: 'ब्लॉक किए गए लोग', en: 'Blocked people' },
+  block_list_note: { hi: 'इनकी लिस्टिंग इस फ़ोन पर नहीं दिखतीं।', en: 'Their listings do not show on this phone.' },
+  block_list_unknown: { hi: 'विक्रेता', en: 'Seller' },
+
   // --- Phase 4: sponsored (built, no ads live) ---
   sponsored_label: { hi: 'प्रायोजित', en: 'Sponsored' },
 
@@ -2481,7 +2495,7 @@ export const strings = {
   // Batch 19: Pashupalan (animal husbandry) section links.
   home_open_pashu: { hi: 'पशुपालन', en: 'Animal husbandry' },
   pashu_nav: { hi: 'पशुपालन योजनाएँ', en: 'Animal husbandry schemes' },
-  terms_updated: { hi: 'आख़िरी बदलाव: 12 अक्टूबर 2026 · संस्करण 1.2', en: 'Last updated: 12 October 2026 · Version 1.2' },
+  terms_updated: { hi: 'आख़िरी बदलाव: 2 जनवरी 2027 · संस्करण 1.3', en: 'Last updated: 2 January 2027 · Version 1.3' },
   terms_contents: { hi: 'विषय सूची', en: 'Contents' },
   post_declare_provider: { hi: 'मैं इसका असली प्रदाता हूँ और इसकी ज़िम्मेदारी मेरी है।', en: 'I am the genuine provider and I take responsibility for it.' },
   post_declare_owner: { hi: 'यह ज़मीन मेरी है या इसे देने का हक़ मुझे है।', en: 'This land is mine or I am authorised to offer it.' },

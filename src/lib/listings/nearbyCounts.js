@@ -5,6 +5,8 @@
 // chip renders (0 included). Degrades to all-zero on any error.
 import { supabase } from '../supabaseClient'
 import { boundingBox, haversineKm } from '../distance'
+import { hideBlocked } from './blockedSellers.js'
+import { datesOver } from './listingDates.js'
 
 // The chips, in display order.
 export const NEARBY_CATEGORIES = ['equipment', 'labor', 'bhusa', 'agri_inputs', 'building_materials', 'drone_didi', 'warehouse', 'land']
@@ -18,7 +20,7 @@ export async function fetchNearbyCounts(center, km = 30) {
     const box = boundingBox(center.latitude, center.longitude, km)
     const { data, error } = await supabase
       .from('listings')
-      .select('category,latitude,longitude')
+      .select('user_id,category,listing_type,latitude,longitude,expires_at,available_to:details->>available_to,available_now:details->>available_now')
       .eq('status', 'active')
       .eq('is_available', true)
       .gt('expires_at', new Date().toISOString())
@@ -28,7 +30,9 @@ export async function fetchNearbyCounts(center, km = 30) {
       .limit(2000)
     if (error) return zero
     const out = { ...zero }
-    for (const r of data || []) {
+    for (const r of hideBlocked(data)) {
+      // the same rule as the lists themselves, so a count never promises a listing that is not shown
+      if (datesOver({ ...r, details: { available_to: r.available_to, available_now: r.available_now === 'true' } })) continue
       if (r.latitude == null || r.longitude == null || !(r.category in out)) continue
       if (haversineKm(center.latitude, center.longitude, Number(r.latitude), Number(r.longitude)) <= km) out[r.category] += 1
     }

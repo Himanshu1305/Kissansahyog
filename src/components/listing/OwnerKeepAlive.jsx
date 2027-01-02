@@ -6,6 +6,7 @@ import { Spinner } from '../ui'
 import { renewMyListing, addMyListingPhotos, listingErrorKey } from '../../lib/listings/listingsApi'
 import { uploadPhotos } from '../../lib/listings/photos'
 import { PHOTO_LIMITS } from '../../lib/listings/catalog'
+import { datesOver } from '../../lib/listings/listingDates'
 
 const DAY = 86_400_000
 export function canRenew(l, now = Date.now()) {
@@ -22,7 +23,8 @@ export default function OwnerKeepAlive({ listing, actorId, onDone, onError }) {
   const [busy, setBusy] = useState(false)
   const renew = canRenew(listing)
   const photo = wantsPhoto(listing)
-  if (!renew && !photo) return null
+  const over = listing.status === 'active' && !listing.admin_disabled && datesOver(listing)
+  if (!renew && !photo && !over) return null
   const run = async (fn, ok) => {
     setBusy(true)
     try { await fn(); await onDone(t(ok)) } catch (e) { onError(t(e.i18nKey || (e.code === 'not_authenticated' ? 'err_not_authenticated' : listingErrorKey(e)))) } finally { setBusy(false) }
@@ -40,6 +42,7 @@ export default function OwnerKeepAlive({ listing, actorId, onDone, onError }) {
   if (busy) return <Spinner />
   return (
     <div>
+      {over && <p data-testid="dates-over" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-base font-semibold text-amber-900">{t('mine_dates_over')}</p>}
       {renew && <button type="button" data-testid="renew-listing" onClick={() => run(() => renewMyListing({ actorId, listingId: listing.id }), 'mine_renew_done')} className={`${big} bg-green-700 text-white`}>{t('mine_renew')}</button>}
       {photo && <button type="button" data-testid="add-photo" onClick={() => input.current?.click()} className={`${big} border-2 border-green-700 bg-white text-green-800`}>{t('mine_photo')}</button>}
       <input ref={input} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-label={t('mine_photo')} onChange={pick} />
