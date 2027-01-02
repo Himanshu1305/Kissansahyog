@@ -16,6 +16,7 @@ import { useUserLocation } from '../lib/location/LocationProvider'
 import OfflineStamp from '../components/OfflineStamp'
 import OfflineNotice from '../components/OfflineNotice'
 import { useOfflineInfo } from '../lib/offline/useOffline'
+import SearchBar from '../components/SearchBar'
 import GuideHelpButton from '../features/guide/GuideHelpButton.jsx'
 
 // Browse nearby active listings. Public — no login needed to look (Batch1 item 3A);
@@ -185,6 +186,8 @@ export default function Browse() {
     >
       {/* Browse + listings are noindex for now (SEO for listings is a later batch). */}
       <Seo noindex path="/browse" />
+      {/* App 0.1.4: the search box with the mic, first on phones (wider screens have it in the header). */}
+      <div className="mb-3 md:hidden"><SearchBar variant="hero" /></div>
       {/* Batch 34: on phones the categories are ONE row (the chosen one + "Change"); it opens into a
           3-column grid and closes again after a choice. From 640 px the chips are always shown. */}
       <div className="mb-2" data-testid="browse-cats">

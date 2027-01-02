@@ -187,6 +187,13 @@ export default function Homepage() {
   return (
     <div className="min-h-screen" style={{ background: 'var(--ks-bg)' }}>
       <NavBar />
+      {/* App 0.1.4: search by typing or speaking, first thing on the page (it used to sit below the WhatsApp card). */}
+      <section id="search" aria-labelledby="home-search-h" style={{ background: 'var(--ks-bg-soft)', padding: '12px var(--ks-gutter)' }}>
+        <h2 id="home-search-h" className="sr-only">{t('home_search_title')}</h2>
+        <div className="md:mx-auto md:max-w-3xl">
+          <SearchBar variant="hero" />
+        </div>
+      </section>
       {/* Phase 7 — slim install banner below nav, above hero (self-hides in standalone). */}
       <PwaInstallBanner />
       <MandiTicker />
@@ -270,16 +277,6 @@ export default function Homepage() {
 
       {/* Batch 17F: install help for someone whose own Install button fails (QR from 768 px, share link on phones). */}
       <InstallQrBlock />
-
-      <Section bg="var(--ks-bg-soft)">
-        <CollapsibleSection page="home" id="search" primary h2Class="text-[22px] font-extrabold md:text-[26px]" title={t('home_search_title')}>
-        <p className="text-[14px] font-semibold" style={{ color: 'var(--ks-ink-2)' }}>{t('home_search_subtitle')}</p>
-        <div className="mt-3"><SearchBar variant="hero" /></div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {['home_search_chip_mandi', 'home_search_chip_scheme', 'home_search_chip_machine', 'home_search_chip_place'].map((key) => <button key={key} type="button" onClick={() => navigate(`/search?q=${encodeURIComponent(t(key))}`)} className="rounded-full border border-[var(--ks-border-strong)] bg-white px-3 py-1.5 text-sm font-bold text-[var(--ks-green-dark)]">{t(key)}</button>)}
-        </div>
-        </CollapsibleSection>
-      </Section>
 
       {/* Pest/disease "recently reported" banner (Phase 6) — only when a group qualifies */}
       {pest && (

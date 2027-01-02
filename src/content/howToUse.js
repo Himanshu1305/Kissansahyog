@@ -181,7 +181,7 @@ export const howToUse = {
       { hi: 'पहले 30 किमी के अंदर की लिस्टिंग दिखती है। वहाँ कुछ न हो तो 30–50 किमी दूर की लिस्टिंग अलग से दिखती है।', en: 'Listings within 30 km are shown first. If there are none, listings 30–50 km away are shown separately.' },
       { hi: 'किसी लिस्टिंग को दबाकर खोलें: पूरी जानकारी, फोटो और "Google Maps में खोलें" का बटन मिलेगा।', en: 'Tap a listing to open it: you get the full details, photos and an “Open in Google Maps” button.' },
       { hi: '"कॉल करें" या "WhatsApp करें" दबाएँ। लॉगिन नहीं है तो पहले लॉगिन माँगा जाएगा और उसके बाद आप उसी लिस्टिंग पर लौट आएँगे। फिर विक्रेता का नाम और नंबर दिखता है।', en: 'Tap “Call” or “WhatsApp”. If you are not logged in you are asked to log in first, and then you return to the same listing. The seller’s name and number are then shown.' },
-      { hi: 'पूरी वेबसाइट में खोजने के लिए ऊपर का खोज बॉक्स (फ़ोन में 🔍) इस्तेमाल करें। माइक दबाकर बोलकर भी खोज सकते हैं। होम पेज पर बड़ा खोज बॉक्स है।', en: 'To search the whole website, use the search box at the top (🔍 on a phone). You can also tap the mic and speak. The home page has a large search box.' },
+      { hi: 'पूरी वेबसाइट में खोजने के लिए ऊपर का खोज बॉक्स (फ़ोन में 🔍) इस्तेमाल करें। माइक दबाकर बोलकर भी खोज सकते हैं। होम और खोजें पेज पर खोज बॉक्स सबसे ऊपर है।', en: 'To search the whole website, use the search box at the top (🔍 on a phone). You can also tap the mic and speak. On the Home and Browse pages the search box is at the very top.' },
     ],
     safety_title: { hi: 'सावधानी', en: 'Stay safe' },
     safety: {

@@ -264,7 +264,7 @@ export default function NavBar() {
         {/* Right cluster. Below sm the gaps are tighter (gap-1) so the गाइड pill fits
             at 360px without truncating the brand name (Batch 10C task D). */}
         <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 lg:ml-0 lg:gap-1.5 2xl:gap-2">
-          {location.pathname !== '/' && <SearchBar />}
+          {location.pathname !== '/' && <SearchBar hideOnPhone={['/browse', '/search'].includes(location.pathname)} />}
           {/* गाइड — always visible at every width (founder ask): a turmeric pill with a
               play icon. The link is the 44px-tall hit area; the pill inside is smaller. */}
           <Link

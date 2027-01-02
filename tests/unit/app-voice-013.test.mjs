@@ -25,3 +25,10 @@ test('version in build.gradle and in the Android checks match', () => {
   assert.equal(g.match(/versionCode (\d+)/)[1], e.match(/VERSION_CODE = '(\d+)'/)[1])
   assert.equal(g.match(/versionName "([^"]+)"/)[1], e.match(/VERSION_NAME = '([^']+)'/)[1])
 })
+test('results open once, after the person has finished speaking', () => {
+  const b = rd('src/components/VoiceSearchButton.jsx')
+  assert.match(b, /rec\.onend = \(\) => \{\s*setActive\(false\)\s*if \(heard\) done\(heard\)/)
+  const s = rd('src/components/SearchBar.jsx')
+  assert.equal((s.match(/<VoiceSearchButton/g) || []).length, (s.match(/onFinal=\{go\}/g) || []).length)
+  assert.match(rd('src/screens/Search.jsx'), /onFinal=\{setQuery\}/)
+})

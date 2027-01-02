@@ -10,7 +10,8 @@ import { useNativeBack } from '../lib/useNativeBack'
 // one row. Mobile: a 🔍 button that opens a full-screen overlay with a large input +
 // mic. All of them submit to /search?q=.
 // No hardcoded Devanagari — all copy via t().
-export default function SearchBar({ variant = 'nav' }) {
+// `hideOnPhone`: the page has its own search box at the top, so the phone button is left out.
+export default function SearchBar({ variant = 'nav', hideOnPhone = false }) {
   const { t } = useLang()
   const navigate = useNavigate()
   const [q, setQ] = useState('')
@@ -50,9 +51,9 @@ export default function SearchBar({ variant = 'nav' }) {
 
   if (variant === 'hero') {
     return (
-      <form onSubmit={onSubmit} className="flex flex-wrap items-center gap-2 rounded-2xl border-2 border-[var(--ks-border-strong)] bg-white p-2 shadow-sm">
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('home_search_placeholder')} aria-label={t('home_search_placeholder')} className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base outline-none sm:px-3" />
-        <VoiceSearchButton onTranscript={(txt) => { setQ(txt); go(txt) }} className="shrink-0" />
+      <form onSubmit={onSubmit} role="search" data-testid="top-search" className="flex items-center gap-2 rounded-2xl border-2 border-[var(--ks-border-strong)] bg-white p-2 shadow-sm">
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search_hint_short')} aria-label={t('home_search_placeholder')} className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base outline-none sm:px-3" />
+        <VoiceSearchButton onTranscript={setQ} onFinal={go} className="shrink-0" />
         <button type="submit" aria-label={t('search_open')} className="grid h-12 min-w-12 shrink-0 place-items-center rounded-xl bg-[var(--ks-primary)] font-bold text-white sm:px-5">
           <span className="sm:hidden"><SearchIcon /></span>
           <span className="max-sm:hidden">{t('search_open')}</span>
@@ -76,7 +77,7 @@ export default function SearchBar({ variant = 'nav' }) {
             className="w-64 bg-transparent px-2 text-sm outline-none xl:w-72"
           />
         </div>
-        <VoiceSearchButton compact onTranscript={(txt) => { setQ(txt); setWide(true) }} />
+        <VoiceSearchButton compact onTranscript={(txt) => { setQ(txt); setWide(true) }} onFinal={go} />
         <button
           ref={toggleRef}
           type={wide ? 'submit' : 'button'}
@@ -101,7 +102,7 @@ export default function SearchBar({ variant = 'nav' }) {
           aria-label={t('search_placeholder')}
           className="w-28 bg-transparent px-2 text-sm outline-none lg:w-44"
         />
-        <VoiceSearchButton onTranscript={(txt) => setQ(txt)} />
+        <VoiceSearchButton onTranscript={setQ} onFinal={go} />
         <button
           type="submit"
           aria-label={t('search_open')}
@@ -112,14 +113,14 @@ export default function SearchBar({ variant = 'nav' }) {
       </form>
 
       {/* Mobile: icon button opens overlay */}
-      <button
+      {!hideOnPhone && <button
         type="button"
         onClick={() => setOpen(true)}
         aria-label={t('search_open')}
         className="md:hidden grid h-11 w-9 shrink-0 place-items-center rounded-full text-green-700 hover:bg-green-50"
       >
         <SearchIcon />
-      </button>
+      </button>}
 
       {open && (
         <div className="ks-overlay fixed inset-0 z-50 flex flex-col bg-white md:hidden">
@@ -138,11 +139,11 @@ export default function SearchBar({ variant = 'nav' }) {
                 autoFocus
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder={t('search_placeholder')}
+                placeholder={t('search_hint_short')}
                 aria-label={t('search_placeholder')}
                 className="h-11 min-w-0 flex-1 rounded-xl border border-stone-300 px-3 text-base outline-none focus:border-green-500"
               />
-              <VoiceSearchButton onTranscript={(txt) => setQ(txt)} />
+              <VoiceSearchButton onTranscript={setQ} onFinal={go} />
               <button
                 type="submit"
                 aria-label={t('search_open')}

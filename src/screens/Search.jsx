@@ -80,7 +80,7 @@ export default function Search() {
           aria-label={t('search_placeholder')}
           className="h-11 min-w-0 flex-1 rounded-xl border border-stone-300 px-3 text-base outline-none focus:border-green-500"
         />
-        <VoiceSearchButton onTranscript={(txt) => setInput(txt)} />
+        <VoiceSearchButton onTranscript={setInput} onFinal={setQuery} />
         <button type="submit" aria-label={t('search_open')} className="grid h-11 w-12 shrink-0 place-items-center rounded-xl bg-[var(--ks-primary)] text-white">
           <SearchIcon />
         </button>

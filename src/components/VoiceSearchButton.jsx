@@ -15,8 +15,10 @@ import { MicIcon, StopIcon } from './SearchIcons'
 // function reports a key is configured. If neither path is usable the mic is not shown,
 // leaving the normal text input untouched. Failures never leave the button stuck.
 // In the Android app (App 0.1.3) the mic opens the phone's own voice box instead; nothing is recorded in the page.
+// onTranscript(text) may be called many times while the person is still speaking; onFinal(text) is called once, when
+// they have finished - search boxes use it to show the results without another tap.
 // `compact` is the smaller button used in the one-row desktop header.
-export default function VoiceSearchButton({ onTranscript, lang = 'hi-IN', className = '', compact = false }) {
+export default function VoiceSearchButton({ onTranscript, onFinal, lang = 'hi-IN', className = '', compact = false }) {
   const { t } = useLang()
   // 'pending' until we know; 'native' | 'webspeech' | 'gemini' | 'none'. Web Speech is known sync.
   const [mode, setMode] = useState(() => (speechRecognitionSupported() ? 'webspeech' : 'pending'))
@@ -28,6 +30,7 @@ export default function VoiceSearchButton({ onTranscript, lang = 'hi-IN', classN
   const streamRef = useRef(null)
   const msgTimer = useRef(null)
   const stopTimer = useRef(null)
+  const gone = useRef(false) // left the page: a late answer must not search
 
   useEffect(() => {
     let alive = true
@@ -36,13 +39,20 @@ export default function VoiceSearchButton({ onTranscript, lang = 'hi-IN', classN
   }, [mode])
 
   // Cleanup on unmount — never leave a recogniser/recorder/stream running.
-  useEffect(() => () => {
+  useEffect(() => { gone.current = false; return () => {
+    gone.current = true
     try { recRef.current?.abort?.() } catch { /* ignore */ }
     try { mrRef.current?.stop?.() } catch { /* ignore */ }
     try { streamRef.current?.getTracks?.().forEach((tr) => tr.stop()) } catch { /* ignore */ }
     if (msgTimer.current) clearTimeout(msgTimer.current)
     if (stopTimer.current) clearTimeout(stopTimer.current)
-  }, [])
+  } }, [])
+
+  function done(text) {
+    if (gone.current) return
+    onTranscript(text)
+    onFinal?.(text)
+  }
 
   function flash(key) {
     setMsg(t(key))
@@ -60,13 +70,15 @@ export default function VoiceSearchButton({ onTranscript, lang = 'hi-IN', classN
     rec.interimResults = true
     rec.continuous = false
     rec.maxAlternatives = 1
+    let heard = ''
     rec.onresult = (e) => {
       let txt = ''
       for (let i = 0; i < e.results.length; i += 1) txt += e.results[i][0].transcript
       const cleaned = cleanTranscript(txt)
-      if (cleaned) onTranscript(cleaned)
+      if (cleaned && !gone.current) { heard = cleaned; onTranscript(cleaned) }
     }
     rec.onerror = (e) => {
+      heard = ''
       const err = e?.error
       if (err === 'not-allowed' || err === 'service-not-allowed') flash('voice_err_denied')
       else if (err === 'no-speech' || err === 'aborted') flash('voice_err_nomatch')
@@ -74,7 +86,11 @@ export default function VoiceSearchButton({ onTranscript, lang = 'hi-IN', classN
       setActive(false)
     }
     rec.onnomatch = () => { flash('voice_err_nomatch'); setActive(false) }
-    rec.onend = () => setActive(false)
+    rec.onend = () => {
+      setActive(false)
+      if (heard) done(heard)
+      heard = ''
+    }
     try {
       rec.start()
       setMsg(null)
@@ -126,7 +142,7 @@ export default function VoiceSearchButton({ onTranscript, lang = 'hi-IN', classN
         if (!res.ok) { flash('voice_err_unavailable'); return }
         const j = await res.json()
         const text = cleanTranscript(j && j.text ? j.text : '')
-        if (text) onTranscript(text)
+        if (text) done(text)
         else flash('voice_err_nomatch')
       } catch {
         flash('voice_err_unavailable')
@@ -156,7 +172,7 @@ export default function VoiceSearchButton({ onTranscript, lang = 'hi-IN', classN
     setActive(true)
     const { status, text } = await nativeListen(lang, t('voice_search_aria'))
     setActive(false)
-    if (status === 'ok') onTranscript(text)
+    if (status === 'ok') done(text)
     else if (status === 'nomatch') flash('voice_err_nomatch')
     else if (status === 'unavailable') flash('voice_err_unavailable')
     // 'cancelled': the person closed the box - nothing to say.
