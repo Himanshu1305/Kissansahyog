@@ -4,6 +4,7 @@ import {
   getSpeechRecognition, speechRecognitionSupported, resolveVoiceMode, recorderMimeType, cleanTranscript, nativeListen,
 } from '../lib/voice/voiceSearch'
 import { apiUrl } from '../lib/apiBase'
+import { MicIcon, StopIcon } from './SearchIcons'
 
 // A mic button attached to a search input. On tap it captures speech and calls
 // onTranscript(text) so the field fills live (primary) or on completion (fallback).
@@ -191,7 +192,7 @@ export default function VoiceSearchButton({ onTranscript, lang = 'hi-IN', classN
         {busy ? (
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
         ) : (
-          <span className="text-lg leading-none" aria-hidden="true">{active ? '⏹' : '🎤'}</span>
+          active ? <StopIcon /> : <MicIcon size={compact ? 20 : 24} />
         )}
       </button>
       {(active || busy || msg) && (

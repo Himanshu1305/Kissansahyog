@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useLang } from '../lib/i18n/LanguageProvider'
 import VoiceSearchButton from './VoiceSearchButton'
+import { SearchIcon } from './SearchIcons'
 import { useNativeBack } from '../lib/useNativeBack'
 
 // Phase 10 — NavBar search. Tablet (md–lg): inline input + mic. Desktop (lg+, Batch 7H):
@@ -50,9 +51,12 @@ export default function SearchBar({ variant = 'nav' }) {
   if (variant === 'hero') {
     return (
       <form onSubmit={onSubmit} className="flex flex-wrap items-center gap-2 rounded-2xl border-2 border-[var(--ks-border-strong)] bg-white p-2 shadow-sm">
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('home_search_placeholder')} aria-label={t('home_search_placeholder')} className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base outline-none" />
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('home_search_placeholder')} aria-label={t('home_search_placeholder')} className="min-w-0 flex-1 bg-transparent px-2 py-3 text-base outline-none sm:px-3" />
         <VoiceSearchButton onTranscript={(txt) => { setQ(txt); go(txt) }} className="shrink-0" />
-        <button type="submit" className="rounded-xl bg-[var(--ks-primary)] px-5 py-3 font-bold text-white">{t('search_open')}</button>
+        <button type="submit" aria-label={t('search_open')} className="grid h-12 min-w-12 shrink-0 place-items-center rounded-xl bg-[var(--ks-primary)] font-bold text-white sm:px-5">
+          <span className="sm:hidden"><SearchIcon /></span>
+          <span className="max-sm:hidden">{t('search_open')}</span>
+        </button>
       </form>
     )
   }
@@ -83,7 +87,7 @@ export default function SearchBar({ variant = 'nav' }) {
           data-testid="nav-search-toggle"
           className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[var(--ks-border-strong)] bg-white text-green-700 hover:bg-green-50"
         >
-          🔍
+          <SearchIcon />
         </button>
       </form>
 
@@ -103,7 +107,7 @@ export default function SearchBar({ variant = 'nav' }) {
           aria-label={t('search_open')}
           className="rounded-full p-1 text-green-700 hover:bg-green-50"
         >
-          🔍
+          <SearchIcon />
         </button>
       </form>
 
@@ -112,9 +116,9 @@ export default function SearchBar({ variant = 'nav' }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={t('search_open')}
-        className="md:hidden rounded-full px-1 py-2 text-green-700 hover:bg-green-50"
+        className="md:hidden grid h-11 w-9 shrink-0 place-items-center rounded-full text-green-700 hover:bg-green-50"
       >
-        🔍
+        <SearchIcon />
       </button>
 
       {open && (
@@ -128,7 +132,7 @@ export default function SearchBar({ variant = 'nav' }) {
             >
               ✕
             </button>
-            <form onSubmit={onSubmit} className="flex flex-1 items-center gap-2">
+            <form onSubmit={onSubmit} className="flex min-w-0 flex-1 items-center gap-2">
               <input
                 type="search"
                 autoFocus
@@ -136,15 +140,15 @@ export default function SearchBar({ variant = 'nav' }) {
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={t('search_placeholder')}
                 aria-label={t('search_placeholder')}
-                className="flex-1 rounded-xl border border-stone-300 px-3 py-2 text-base outline-none focus:border-green-500"
+                className="h-11 min-w-0 flex-1 rounded-xl border border-stone-300 px-3 text-base outline-none focus:border-green-500"
               />
               <VoiceSearchButton onTranscript={(txt) => setQ(txt)} />
               <button
                 type="submit"
                 aria-label={t('search_open')}
-                className="rounded-xl bg-green-600 px-4 py-2 font-semibold text-white"
+                className="grid h-11 w-12 shrink-0 place-items-center rounded-xl bg-[var(--ks-primary)] text-white"
               >
-                🔍
+                <SearchIcon />
               </button>
             </form>
           </div>

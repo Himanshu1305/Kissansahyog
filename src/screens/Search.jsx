@@ -4,6 +4,7 @@ import { useLang } from '../lib/i18n/LanguageProvider'
 import { PageShell, Seo } from '../components/layout'
 import { searchAll, logSearchMiss, POPULAR_SEARCHES } from '../lib/search/searchApi'
 import VoiceSearchButton from '../components/VoiceSearchButton'
+import { SearchIcon } from '../components/SearchIcons'
 import { CATEGORY_META } from '../lib/listings/catalog'
 import { useUserLocation } from '../lib/location/LocationProvider'
 import { haversineKm } from '../lib/distance'
@@ -77,11 +78,11 @@ export default function Search() {
           onChange={(e) => setInput(e.target.value)}
           placeholder={t('search_placeholder')}
           aria-label={t('search_placeholder')}
-          className="flex-1 rounded-xl border border-stone-300 px-3 py-2 text-base outline-none focus:border-green-500"
+          className="h-11 min-w-0 flex-1 rounded-xl border border-stone-300 px-3 text-base outline-none focus:border-green-500"
         />
         <VoiceSearchButton onTranscript={(txt) => setInput(txt)} />
-        <button type="submit" className="rounded-xl bg-green-600 px-4 py-2 font-semibold text-white">
-          🔍
+        <button type="submit" aria-label={t('search_open')} className="grid h-11 w-12 shrink-0 place-items-center rounded-xl bg-[var(--ks-primary)] text-white">
+          <SearchIcon />
         </button>
       </form>
 
