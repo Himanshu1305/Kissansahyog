@@ -43,12 +43,14 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- "Share my location" (navigator.geolocation in the WebView). Approximate only (Batch 33): see MainActivity.java. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <!-- Voice search fallback records audio (getUserMedia). Capacitor's WebChromeClient asks for
-         RECORD_AUDIO together with MODIFY_AUDIO_SETTINGS and denies the request unless both are held. -->
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- No microphone permission: voice search opens Android's own voice box (KsVoicePlugin.java). -->
     <!-- No CAMERA: the photo picker is <input type=file accept=image/*> without capture. -->
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
-    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <!-- Lets the app see whether the phone has a voice box (Android 11+ hides other apps by default). -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
 </manifest>

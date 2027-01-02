@@ -29,6 +29,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(KsVoicePlugin.class); // before super: the bridge is built there
         super.onCreate(savedInstanceState);
         if (getBridge() == null) return;
         getBridge()

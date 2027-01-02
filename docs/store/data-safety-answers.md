@@ -1,3 +1,5 @@
+> **App 0.1.3 (Jan 2027): re-check the "Voice recordings" answer before filling the form.** The app no longer records or sends audio; the phone's own voice service returns text only.
+
 # Play Console - Data safety form answers (updated 25 Dec 2026, Batch 33)
 
 App: Kissan Sahyog, `com.kissansahyog.app`. Not yet pasted into Play Console.

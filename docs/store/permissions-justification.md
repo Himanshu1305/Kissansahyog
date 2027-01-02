@@ -1,3 +1,5 @@
+> **App 0.1.3 (Jan 2027): `RECORD_AUDIO` and `MODIFY_AUDIO_SETTINGS` were removed.** Voice search opens Android's own voice box (`KsVoicePlugin.java`) and receives only text. Ignore the microphone rows and section below for 0.1.3 and later.
+
 # Android permissions — what each one is for (DRAFT)
 
 Source of truth: `android/app/src/main/AndroidManifest.xml:39-54` (production and staging builds

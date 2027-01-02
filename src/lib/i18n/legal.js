@@ -46,8 +46,8 @@ export const privacyPolicy = [
   },
   {
     title: { hi: 'माइक और बोलकर खोज', en: 'Microphone and voice search' },
-    hi: 'माइक सिर्फ़ तब चलता है जब आप बोलकर खोजने का बटन दबाते हैं। ऐप में छोटी रिकॉर्डिंग हमारे सर्वर से होकर Google की Gemini सेवा को जाती है, जो उसे शब्दों में बदलती है। वेबसाइट पर यह काम आपके फ़ोन या ब्राउज़र की अपनी सेवा (जैसे Google या Apple) भी कर सकती है। हम रिकॉर्डिंग सेव नहीं करते।',
-    en: 'The microphone works only when you press the voice search button. In the app, the short recording goes through our server to Google’s Gemini service, which turns it into words. On the website, your phone or browser’s own service (for example Google or Apple) may do this instead. We do not save the recording.',
+    hi: 'माइक सिर्फ़ तब चलता है जब आप बोलकर खोजने का बटन दबाते हैं। ऐप में आपके फ़ोन की अपनी आवाज़ सेवा (आमतौर पर Google) सुनकर शब्द लिखती है; रिकॉर्डिंग हमारे पास नहीं आती। वेबसाइट पर यह काम आपके फ़ोन या ब्राउज़र की सेवा (जैसे Google या Apple) करती है, या छोटी रिकॉर्डिंग हमारे सर्वर से होकर Google की Gemini सेवा को जाती है। हम रिकॉर्डिंग सेव नहीं करते।',
+    en: 'The microphone works only when you press the voice search button. In the app, your phone’s own voice service (usually Google) listens and writes the words; the recording does not come to us. On the website, your phone or browser’s service (for example Google or Apple) does this, or the short recording goes through our server to Google’s Gemini service. We do not save the recording.',
   },
   {
     title: { hi: 'आपके फ़ोन में क्या रहता है', en: 'What stays on your phone' },

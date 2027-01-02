@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../lib/i18n/LanguageProvider'
 import {
-  getSpeechRecognition, speechRecognitionSupported, resolveVoiceMode, recorderMimeType, cleanTranscript,
+  getSpeechRecognition, speechRecognitionSupported, resolveVoiceMode, recorderMimeType, cleanTranscript, nativeListen,
 } from '../lib/voice/voiceSearch'
 import { apiUrl } from '../lib/apiBase'
 
@@ -13,10 +13,11 @@ import { apiUrl } from '../lib/apiBase'
 // same-origin /transcribe function (Gemini, key server-side) — offered ONLY when that
 // function reports a key is configured. If neither path is usable the mic is not shown,
 // leaving the normal text input untouched. Failures never leave the button stuck.
+// In the Android app (App 0.1.3) the mic opens the phone's own voice box instead; nothing is recorded in the page.
 // `compact` is the smaller button used in the one-row desktop header.
 export default function VoiceSearchButton({ onTranscript, lang = 'hi-IN', className = '', compact = false }) {
   const { t } = useLang()
-  // 'pending' until we know; 'webspeech' | 'gemini' | 'none'. Web Speech is known sync.
+  // 'pending' until we know; 'native' | 'webspeech' | 'gemini' | 'none'. Web Speech is known sync.
   const [mode, setMode] = useState(() => (speechRecognitionSupported() ? 'webspeech' : 'pending'))
   const [active, setActive] = useState(false) // listening / recording
   const [busy, setBusy] = useState(false) // transcribing (fallback)
@@ -148,11 +149,24 @@ export default function VoiceSearchButton({ onTranscript, lang = 'hi-IN', classN
     try { mrRef.current?.stop?.() } catch { /* ignore */ }
   }
 
+  // ---- App: the phone's own voice box ----
+  async function startNative() {
+    setMsg(null)
+    setActive(true)
+    const { status, text } = await nativeListen(lang, t('voice_search_aria'))
+    setActive(false)
+    if (status === 'ok') onTranscript(text)
+    else if (status === 'nomatch') flash('voice_err_nomatch')
+    else if (status === 'unavailable') flash('voice_err_unavailable')
+    // 'cancelled': the person closed the box - nothing to say.
+  }
+
   function toggle() {
     if (busy) return
     // Both paths need the network (Web Speech routes audio to the OS/cloud; the Gemini
     // fallback POSTs to /transcribe). Fail with a clear message rather than a stuck mic.
     if (!active && typeof navigator !== 'undefined' && navigator.onLine === false) { flash('voice_err_offline'); return }
+    if (mode === 'native') { if (!active) startNative(); return }
     if (mode === 'webspeech') { active ? stopWebSpeech() : startWebSpeech(); return }
     if (mode === 'gemini') { active ? stopRecording() : startRecording() }
   }
