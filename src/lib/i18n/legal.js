@@ -10,7 +10,7 @@
 export { termsOfUse, termsNote } from './termsContent.js'
 
 // Batch 33: rewritten for the Android app, OTP login and account deletion. It must say the same as docs/store/data-safety-answers.md.
-export const PRIVACY_UPDATED = { hi: 'अपडेट: 26 दिसंबर 2026', en: 'Updated: 26 December 2026' }
+export const PRIVACY_UPDATED = { hi: 'अपडेट: 2 जनवरी 2027', en: 'Updated: 2 January 2027' }
 
 export const privacyPolicy = [
   {
